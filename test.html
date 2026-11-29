@@ -14,13 +14,13 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=11"></script>
-<script src="js/data/words.js?v=26"></script>
+<script src="js/data/words.js?v=27"></script>
 <script src="js/data/sentences.js?v=6"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=5"></script>
-<script src="js/data/audio-extra.js?v=1"></script>
+<script src="js/data/audio-extra.js?v=2"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=21"></script>
+<script src="js/engine/generator.js?v=22"></script>
 <script>
 (function () {
   const out = [];
@@ -785,7 +785,7 @@
   check('Frasi: mai la stessa frase due volte di seguito', !sRepeat);
 
   // UNISCI LE SILLABE: solo parole italiane reali, interamente leggibili,
-  // 2-4 sillabe, con preferenza per le voci di almeno 3 sillabe.
+  // 2-5 sillabe, con preferenza per le voci di almeno 3 sillabe.
   const pBlendFew = sentenceProfile(['P','M']);
   const pBlend = sentenceProfile(['P','M','N','L','T']);
   const pBlendMPTL = sentenceProfile(['M','P','T','L']);
@@ -793,15 +793,15 @@
   const blendList = E.blendPool(pBlend);
   check('Unisci le sillabe: bacino non vuoto con lettere studiate (' + blendList.length + ')',
     blendList.length > 0);
-  check('Unisci le sillabe: solo voci con 2-4 sillabe e lettere attive',
+  check('Unisci le sillabe: solo voci con 2-5 sillabe e lettere attive',
     blendList.length > 0 && blendList.every(function (e) {
       return !!IAL.WORDS_BY_KEY[e.w] &&
-        e.s.length >= 2 && e.s.length <= 4 && e.s.join('') === e.w;
+        e.s.length >= 2 && e.s.length <= 5 && e.s.join('') === e.w;
     }));
   const blendComplex = E.complexBlendPool(pBlend);
   check('Unisci le sillabe: bacino complesso 3+ sillabe (' + blendComplex.length + ')',
     blendComplex.length >= 40 && blendComplex.every(function (e) {
-      return e.s.length >= 3 && e.s.length <= 4 && !!IAL.WORDS_BY_KEY[e.w];
+      return e.s.length >= 3 && e.s.length <= 5 && !!IAL.WORDS_BY_KEY[e.w];
     }));
   const blendMPTL = E.complexBlendPool(pBlendMPTL);
   check('Unisci le sillabe: con tutte le vocali + M/P/T/L ci sono ' + blendMPTL.length + ' voci da 3+ sillabe',
@@ -821,6 +821,34 @@
   }
   check('Unisci le sillabe: 100 estrazioni da 3+ sillabe senza ripetizioni consecutive',
     blendOk && blendCount === 100 && !blendRepeat);
+
+  // Le parole delle liste fornite dall'utente devono essere nell'archivio,
+  // sillabate correttamente e raggiungere UNISCI LE SILLABE.
+  const pList = sentenceProfile(IAL.CONFIG.CONSONANTS.slice());
+  // Le parole complesse studiate (doppie, gruppi, SC/GN/GLI) devono essere
+  // raggiungibili quando il percorso ha sbloccato tutte le combinazioni.
+  pList.flags = { doppie:true, gruppi:true, sc:true, gn:true, gli:true };
+  const listPool = E.blendPool(pList).map(function (e) { return e.w; });
+  const listWanted = ('MELONE MELONI LAMPONE LAMPONI LIMONE LIMONI LIMONATA LIMONATE '
+    + 'POLENTA POLENTINA PANTALONE MANTELLO ANIMALE MONUMENTO PIANETA POMPELMO '
+    + 'PALLAMANO PENTOLA POLPETTA MATEMATICA MATEMATICO').split(' ');
+  const listMissing = listWanted.filter(function (w) { return listPool.indexOf(w) === -1; });
+  check('Unisci le sillabe: parole illustrate delle liste raggiungono il gioco' +
+    (listMissing.length ? ' → mancano ' + listMissing.join(',') : ''), listMissing.length === 0);
+  const listSyll = {
+    PALOMA:'PA-LO-MA', PAPAIA:'PA-PA-IA', PEPERONE:'PE-PE-RO-NE',
+    MATEMATICA:'MA-TE-MA-TI-CA', MATEMATICO:'MA-TE-MA-TI-CO',
+    LAMPONE:'LAM-PO-NE', LIMONATA:'LI-MO-NA-TA', POLENTA:'PO-LEN-TA',
+    PANTALONE:'PAN-TA-LO-NE', POMPELMO:'POM-PEL-MO', PIANETA:'PI-A-NE-TA'
+  };
+  const listWrong = Object.keys(listSyll).filter(function (w) {
+    const e = IAL.WORDS_BY_KEY[w];
+    return !e || !e.s || e.s.join('-') !== listSyll[w];
+  });
+  check('Unisci le sillabe: sillabazione esatta delle parole aggiunte' +
+    (listWrong.length ? ' → ' + listWrong.join(',') : ''), listWrong.length === 0);
+  check('Unisci le sillabe: archivio ampliato con la seconda lista (' + IAL.WORDS.length + ')',
+    IAL.WORDS.length >= 2321);
 
   out.push('');
   out.push(fail === 0 ? 'TUTTI I TEST SUPERATI (' + pass + ')' : 'TEST FALLITI: ' + fail + ' su ' + (pass + fail));

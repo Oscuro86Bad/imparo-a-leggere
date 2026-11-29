@@ -2,8 +2,9 @@
 """Genera con un'unica voce gli audio non coperti da audio/w.
 
 Copre sillabe, coppie di vocali, frasi e parole usate solo in esercizi
-laterali: tutto ciò che l'app pronuncia con IAL.UI.say ma che non è
-presente nel manifesto delle parole.
+laterali (più le parole nuove dell'archivio non ancora in audio/w):
+tutto ciò che l'app pronuncia con IAL.UI.say ma che non è presente nel
+manifesto delle parole.
 
 Uso:
     python tools/generate_extra_audio.py                 # genera i file mancanti
@@ -138,12 +139,20 @@ def complete_extra_words() -> list:
     return re.findall(r"\{\s*w:\s*'([A-Z]+)'", block_source("IAL.COMPLETE_EXTRA"))
 
 
+def archive_words() -> list:
+    """Tutte le parole dell'archivio: quasi tutte sono già in audio/w."""
+    words = re.findall(r"\{\s*w:\s*'([A-Z]+)'", block_source("IAL.WORDS"))
+    words += complete_extra_words()
+    return words
+
+
 def desired_keys() -> list:
     base = base_audio_keys()
     extras = set()
     extras.update(all_syllables())
     extras.update(sentences())
     extras.update(complete_extra_words())
+    extras.update(archive_words())
     extras.add("TETTOIA")
     return sorted(k for k in extras if k not in base)
 
@@ -231,9 +240,10 @@ async def main() -> int:
 
     async def worker(key):
         nonlocal done
+        was_ready = is_ready(key)
         ok = await make_one(key, spoken_text(key, mapping), args.voice, args.rate,
                             sem, errors, force=bool(args.redo))
-        if ok:
+        if ok and not was_ready:
             done += 1
             if todo and (done % 50 == 0 or done == todo):
                 print(f"  {done}/{todo}", flush=True)

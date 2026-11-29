@@ -264,7 +264,7 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 - Ogni sezione con le parole ha anche il pulsante **🔊 SENTI** per riascoltare.
 - **Tutti i testi dell'app usano un audio preregistrato con un'unica voce**,
   `it-IT-ElsaNeural` alla velocità `-30%`: 2252 parole in `audio/w/` (manifest
-  `js/data/audio.js`) più 2410 fra sillabe, coppie di vocali, frasi e parole degli
+  `js/data/audio.js`) più 2693 fra sillabe, coppie di vocali, frasi e parole degli
   esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
   da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
   spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
@@ -318,7 +318,7 @@ Nessuna parola casuale: il motore verifica **prima** di proporre qualunque eserc
    **solo con sillabe studiate** e se per caso coincidono con una parola reale
    dell'archivio vengono classificate come reali (es. PUMA).
 
-Archivio incluso: **2056 parole italiane reali**, di cui **2040 con immagine**, più 172 parole
+Archivio incluso: **2321 parole italiane reali**, di cui **2116 con immagine**, più 172 parole
 aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Un blocco curato di 20 parole
 (OLIO, PIANO, MULINO, NATALE, TANA, LINEA, UMANO, LUMI, TOPINI, PINI, NIPOTI,
 MANINA, TOPOLINA, PANINI, OMINO, PULITI, TONNO, LETTI, TETTI, TUTTI) dà più varietà
@@ -430,7 +430,7 @@ Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
 - `test.html` — motore di generazione: nessuna lettera non abilitata, nessuna combinazione
   non studiata, correttezza reali/inventate, filtro lunghezza, zero esercizi se tutto spento,
   copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
-  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti (123 controlli).
+  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente (126 controlli).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
   controllo delle lettere, ciclo CORRETTO/AVANTI in LEGGI E GUARDA, tutte le schede
   dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
