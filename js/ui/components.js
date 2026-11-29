@@ -56,16 +56,18 @@ IAL.UI = (function () {
   let unlockAudio = null;
   let wordAudio = null;
 
-  // Punteggio delle voci: prima le voci di qualità (Migliorata/Premium/Neural),
-  // poi i nomi italiani femminili più chiari, poi le voci locali. Le voci
-  // "compact" di iOS sono quelle che suonano peggio: finiscono in fondo.
+  // Punteggio delle voci: ElsaNeural è la voce usata per tutti gli audio
+  // preregistrati, quindi ha priorità assoluta quando è installata.
+  // In mancanza di Elsa si ripiega sulle voci italiane di qualità; le
+  // "compact" di iOS finiscono in fondo.
   function voiceScore(v, exact) {
     const name = String(v.name || '');
     const uri = String(v.voiceURI || '');
     const all = name + ' ' + uri;
     let score = exact ? 20 : 0;
+    if (/elsa/i.test(name) || /elsaneural/i.test(uri)) score += 200;
     if (/premium|enhanced|neural|siri/i.test(all)) score += 40;
-    if (/alice|elsa|isabella|federica|serena|giulia|sofia|aurora/i.test(name)) score += 16;
+    if (/alice|isabella|federica|serena|giulia|sofia|aurora/i.test(name)) score += 16;
     if (v.localService) score += 10;
     if (/compact|eloquence|espeak|festival/i.test(all)) score -= 20;
     if (/luca|diego|giuseppe|paolo|matteo/i.test(name)) score += 2;
@@ -422,9 +424,10 @@ IAL.UI = (function () {
     });
   }
 
-  // Pronuncia un testo e chiama done() quando ha finito. Le parole reali
-  // usano l'audio preregistrato (voce neurale, chiara anche su iPad); tutto
-  // il resto usa la voce del dispositivo.
+  // Pronuncia un testo e chiama done() quando ha finito. Parole, sillabe e
+  // frasi usano l'audio preregistrato con ElsaNeural (chiaro anche su iPad);
+  // solo i testi non preregistrati (parole personalizzate) ripiegano sulla
+  // sintesi vocale del dispositivo, preferendo Elsa se è installata.
   function say(text, done) {
     if (!text) { if (done) done(); return; }
     const key = String(text).toUpperCase();

@@ -14,12 +14,13 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=11"></script>
-<script src="js/data/words.js?v=25"></script>
+<script src="js/data/words.js?v=26"></script>
 <script src="js/data/sentences.js?v=6"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=5"></script>
+<script src="js/data/audio-extra.js?v=1"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=19"></script>
+<script src="js/engine/generator.js?v=20"></script>
 <script>
 (function () {
   const out = [];
@@ -284,6 +285,10 @@
   check('Audio preregistrato: tutte le ' + audioTotal + ' parole illustrate hanno un MP3' +
     (audioMissing.length ? ' → mancano ' + audioMissing.slice(0, 8).join(',') : ''), audioMissing.length === 0);
   check('Audio preregistrato: manifesto ampio (' + Object.keys(IAL.AUDIO_MAP || {}).length + ' voci)', Object.keys(IAL.AUDIO_MAP || {}).length >= 2200);
+  const extraAudio = Object.keys(IAL.AUDIO_EXTRA_MAP || {});
+  check('Audio uniforme: sillabe, frasi e testi aggiuntivi preregistrati (' + extraAudio.length + ')', extraAudio.length >= 2400);
+  const sentenceNoAudio = (IAL.SENTENCES || []).map(function (s) { return s.t; }).filter(function (t) { return !IAL.AUDIO_MAP[t]; });
+  check('Audio uniforme: tutte le frasi hanno un MP3' + (sentenceNoAudio.length ? ' → mancano ' + sentenceNoAudio.slice(0, 5).join(' | ') : ''), sentenceNoAudio.length === 0);
 
   // 11. Attivare una consonante attiva automaticamente le sue sillabe CV
   const p3 = IAL.Store.createProfile('Test3', '🐹');
@@ -769,27 +774,28 @@
   check('Frasi: 300 estrazioni solo tra lettere attive e difficoltà consentita', sGateOk && sCount === 300);
   check('Frasi: mai la stessa frase due volte di seguito', !sRepeat);
 
-  // UNISCI LE SILLABE: parole e catene interamente leggibili, 2-4 sillabe,
-  // con preferenza per le voci di almeno 3 sillabe.
+  // UNISCI LE SILLABE: solo parole italiane reali, interamente leggibili,
+  // 2-4 sillabe, con preferenza per le voci di almeno 3 sillabe.
   const pBlendFew = sentenceProfile(['P','M']);
   const pBlend = sentenceProfile(['P','M','N','L','T']);
   const pBlendMPTL = sentenceProfile(['M','P','T','L']);
+  check('Unisci le sillabe: nessuna catena inventata nell\'archivio', (IAL.BLEND_WORDS || []).length === 0);
   const blendList = E.blendPool(pBlend);
   check('Unisci le sillabe: bacino non vuoto con lettere studiate (' + blendList.length + ')',
     blendList.length > 0);
   check('Unisci le sillabe: solo voci con 2-4 sillabe e lettere attive',
     blendList.length > 0 && blendList.every(function (e) {
-      return (!!IAL.WORDS_BY_KEY[e.w] || !!IAL.BLEND_WORDS_BY_KEY[e.w]) &&
+      return !!IAL.WORDS_BY_KEY[e.w] &&
         e.s.length >= 2 && e.s.length <= 4 && e.s.join('') === e.w;
     }));
   const blendComplex = E.complexBlendPool(pBlend);
   check('Unisci le sillabe: bacino complesso 3+ sillabe (' + blendComplex.length + ')',
-    blendComplex.length > 100 && blendComplex.every(function (e) {
-      return e.s.length >= 3 && e.s.length <= 4;
+    blendComplex.length >= 40 && blendComplex.every(function (e) {
+      return e.s.length >= 3 && e.s.length <= 4 && !!IAL.WORDS_BY_KEY[e.w];
     }));
   const blendMPTL = E.complexBlendPool(pBlendMPTL);
   check('Unisci le sillabe: con tutte le vocali + M/P/T/L ci sono ' + blendMPTL.length + ' voci da 3+ sillabe',
-    blendMPTL.length > 100);
+    blendMPTL.length >= 12 && blendMPTL.every(function (e) { return !!IAL.WORDS_BY_KEY[e.w]; }));
   check('Unisci le sillabe: il bacino cresce con le consonanti apprese (' +
     E.blendPool(pBlendFew).length + ' → ' + blendList.length + ')',
     E.blendPool(pBlendFew).length < blendList.length);
@@ -798,7 +804,7 @@
   for (let i = 0; i < 100; i++) {
     const ex = E.nextBlend(pBlend);
     if (!ex || ex.invented || ex.syllables.length < 3 || ex.syllables.join('') !== ex.word ||
-        !(IAL.WORDS_BY_KEY[ex.word] || IAL.BLEND_WORDS_BY_KEY[ex.word])) { blendOk = false; break; }
+        !IAL.WORDS_BY_KEY[ex.word]) { blendOk = false; break; }
     if (ex.word === prevBlend) blendRepeat = true;
     prevBlend = ex.word;
     blendCount++;

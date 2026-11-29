@@ -4,11 +4,11 @@
  *   una sola ricarica della pagina basta per vedere gli aggiornamenti.
  * - OFFLINE: usa la copia salvata in cache.
  */
-const CACHE_NAME = 'imparo-a-leggere-v47';
+const CACHE_NAME = 'imparo-a-leggere-v48';
 // Cache separata per i file del motore OCR (CDN): non vengono cancellati
 // a ogni aggiornamento dell'app, così la lettura da foto resta offline.
 const VENDOR_CACHE = 'imparo-a-leggere-vendor-v1';
-// Cache separata per gli audio preregistrati delle parole: restano validi
+// Cache separata per tutti gli audio preregistrati: restano validi
 // anche quando l'app si aggiorna (cambiano solo se cambia questa versione).
 const AUDIO_CACHE = 'imparo-a-leggere-audio-v1';
 const CDN_HOSTS = ['cdn.jsdelivr.net'];
@@ -22,6 +22,7 @@ const ASSETS = [
   './js/data/sentences.js',
   './js/data/associations.js',
   './js/data/audio.js',
+  './js/data/audio-extra.js',
   './js/state/store.js',
   './js/engine/generator.js',
   './js/ui/components.js',

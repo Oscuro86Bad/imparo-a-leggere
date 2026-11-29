@@ -262,34 +262,31 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 - Dopo ogni risposta corretta l'app **pronuncia la parola** e poi passa alla
   successiva (in LEGGI E GUARDA la pronuncia accompagna il disegno).
 - Ogni sezione con le parole ha anche il pulsante **🔊 SENTI** per riascoltare.
-- **Le parole reali usano un audio preregistrato** con una voce neurale italiana
-  (2252 parole, ~24 MB): è chiaro anche su iPhone/iPad, dove Safari spesso espone
-  solo le voci "compact" robotiche. Gli audio sono file MP3 in `audio/w/`,
-  elencati in `js/data/audio.js`.
+- **Tutti i testi dell'app usano un audio preregistrato con un'unica voce**,
+  `it-IT-ElsaNeural` alla velocità `-30%`: 2252 parole in `audio/w/` (manifest
+  `js/data/audio.js`) più 2410 fra sillabe, coppie di vocali, frasi e parole degli
+  esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
+  da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
+  spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
 - **Parole con l'accento**: l'app scrive tutto in maiuscolo, ma alcune parole
   vanno pronunciate con l'accento (PAPA → papà, META → metà, CAFFE → caffè,
   PRINCIPI → prìncipi, COMPITI → cómpiti…). La tabella `SPOKEN` in
-  `tools/generate_audio.py` registra la forma corretta e `IAL.PRONOUNCE_MAP`
-  in `js/data/audio.js` la usa anche per le frasi lette dalla voce del
-  dispositivo. I file rigenerati hanno un `?v=<hash>` nel manifesto: il
-  browser scarica solo quelli cambiati, senza invalidare tutta la cache audio.
-- **Sillabe, parole inventate e parole personalizzate** usano la voce del
-  dispositivo (non ha senso registrarle tutte): l'app sceglie la voce italiana
-  migliore disponibile e pronuncia il testo in minuscolo (su iOS le parole tutte
-  maiuscole vengono a volte compitate lettera per lettera). Nelle frasi la
-  voce normalizza anche `PAPA`, `BEBE` e la `E` del verbo (→ è).
-- Se un audio manca o il browser blocca la riproduzione, l'app ripiega in
-  automatico sulla sintesi vocale: l'esercizio non si blocca mai.
+  `tools/generate_audio.py` registra la forma corretta; `IAL.PRONOUNCE_MAP` in
+  `js/data/audio.js` viene applicata anche alle frasi preregistrate, così `PAPA`,
+  `BEBE` e la `E` del verbo (→ è) suonano giusti.
+- **Cache busting**: ogni audio rigenerato ha un `?v=<hash>` nel manifesto: il
+  browser scarica solo i file cambiati, senza invalidare tutta la cache audio.
+- **Fallback**: se un audio manca (per esempio una parola personalizzata appena
+  scritta dal genitore) o il browser blocca la riproduzione, l'app ripiega sulla
+  sintesi vocale: l'esercizio non si blocca mai. In quel caso l'app preferisce
+  comunque Elsa, se è installata, e pronuncia il testo in minuscolo.
 - **Offline**: gli audio vengono scaricati in background dopo il primo avvio e
   conservati in una cache separata (`imparo-a-leggere-audio-v1`) che non viene
   cancellata dagli aggiornamenti dell'app.
 - Se non si sente nulla: alzare il volume dei **contenuti multimediali**,
   togliere il **silenzioso** (su iPhone è l'interruttore laterale).
 - Nell'**Area Genitori → Esercizi** c'è **🔊 Prova la voce**: pronuncia una parola
-  registrata e mostra quale voce del dispositivo è in uso per le sillabe.
-- Su iPhone/iPad si possono migliorare anche le sillabe scaricando una voce
-  **Migliorata** o **Premium**: *Impostazioni → Accessibilità → Contenuto letto →
-  Voci → Italiano*.
+  registrata e mostra il nome della voce di sistema usata solo come fallback.
 
 ### AREA GENITORI (protetta da PIN opzionale a 4 cifre)
 - **Profili**: profili multipli indipendenti, modifica, eliminazione.
@@ -360,6 +357,7 @@ IMPARO A LEGGERE/
 │   ├── data/sentences.js   # 1775 frasi compiute, senza immagini
 │   ├── data/associations.js# associazioni sillaba→parola→immagine
 │   ├── data/audio.js       # elenco parole → audio preregistrato
+│   ├── data/audio-extra.js # sillabe, frasi e testi aggiuntivi → audio preregistrato
 │   ├── state/store.js      # profili, impostazioni, progressi (localStorage)
 │   ├── engine/generator.js # motore di generazione con controlli didattici
 │   ├── ui/*.js             # schermate: home, lettura, leggi e guarda, area genitori, parole personalizzate
@@ -367,11 +365,13 @@ IMPARO A LEGGERE/
 │   ├── ui/sentences.js     # LEGGI LA FRASE + ASCOLTA LENTO (solo testo, evidenziatore)
 │   ├── ui/ocr.js           # lettura parole da FOTO (Tesseract.js, tutto in locale)
 │   └── app.js              # avvio
-├── audio/w/                # 2252 MP3 preregistrati (voce neurale italiana)
+├── audio/w/                # 2252 MP3 parole (voce it-IT-ElsaNeural)
+├── audio/extra/            # sillabe, frasi e testi aggiuntivi (stessa voce)
 ├── icons/                  # icone (generate con scripts/make-icon.ps1)
 ├── img/                    # disegni delle parole (SVG: mimo, magia, lago, merenda, pirata)
 ├── scripts/make-icon.ps1   # rigenera le icone (Windows, senza dipendenze)
 ├── tools/generate_audio.py # rigenera gli audio delle parole (edge-tts)
+├── tools/generate_extra_audio.py # rigenera sillabe, frasi e testi aggiuntivi
 ├── tools/generate_sentences.py # rigenera l'archivio frasi (lessico curato)
 ├── tools/audio-words.txt   # elenco delle parole da registrare
 ├── supabase/schema.sql     # schema database online (opzionale, vedi sotto)
@@ -429,13 +429,13 @@ Il progetto è già predisposto: schema completo, separazione netta tra dati
 Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
 - `test.html` — motore di generazione: nessuna lettera non abilitata, nessuna combinazione
   non studiata, correttezza reali/inventate, filtro lunghezza, zero esercizi se tutto spento,
-  copertura di tutte le 74 sillabe CV e audio preregistrato di tutte le parole illustrate
-  (114 controlli).
+  copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
+  reali in UNISCI LE SILLABE (121 controlli).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
   controllo delle lettere, ciclo CORRETTO/AVANTI in LEGGI E GUARDA, tutte le schede
   dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
   fallback alla sintesi vocale, sillabe mescolate, SENTI LA PAROLA e
-  ASCOLTA LENTO nascosto ma pronto (174 controlli).
+  ASCOLTA LENTO nascosto ma pronto (178 controlli).
 
 Checklist manuale consigliata (2 minuti):
 - [ ] Attiva solo vocali + P: nessuna parola con altre lettere compare.
@@ -466,7 +466,12 @@ Checklist manuale consigliata (2 minuti):
      riscrive `js/data/audio.js`.
   Voce predefinita: `it-IT-ElsaNeural`, velocità `-30%` (si può cambiare con
   `--voice` e `--rate`). Se gli audio cambiano, aggiorna `AUDIO_CACHE` in
-  `sw.js` (es. `imparo-a-leggere-audio-v2`) per farli riscaricare.
+  `sw.js` e `CACHE` in `js/app.js` (es. `imparo-a-leggere-audio-v2`).
+- **Rigenerare gli audio di sillabe e frasi** (dopo aver aggiunto frasi o
+  sillabe): `python tools/generate_extra_audio.py` crea gli MP3 mancanti in
+  `audio/extra/` e riscrive `js/data/audio-extra.js`, usando la stessa voce
+  ElsaNeural. I file già presenti non vengono toccati; per forzarne alcuni:
+  `python tools/generate_extra_audio.py --redo "PA,CHI E?"`.
 - **Funzionalità presenti**: pronuncia con audio preregistrato + sintesi vocale
   come riserva, riconoscimento vocale della lettura in **DICO LA PAROLA**
   (Web Speech API).

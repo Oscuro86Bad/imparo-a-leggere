@@ -612,9 +612,11 @@ IAL.Engine = (function () {
     const real = realWords(p, null, true).filter(function (entry) {
       return entry.s && entry.s.length >= 2 && entry.s.length <= 4;
     });
+    // IAL.BLEND_WORDS è vuoto: UNISCI LE SILLABE usa solo parole reali.
+    // Il filtro resta per eventuali catene future di parole italiane vere.
     const chains = (IAL.BLEND_WORDS || []).filter(function (entry) {
       return entry.s && entry.s.length >= 2 && entry.s.length <= 4 &&
-        canShowBlendEntry(p, entry, letters);
+        !!IAL.WORDS_BY_KEY[entry.w] && canShowBlendEntry(p, entry, letters);
     });
     return real.concat(chains);
   }

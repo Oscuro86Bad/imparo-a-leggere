@@ -9,12 +9,12 @@
 <script>try { localStorage.clear(); } catch (e) { /* storage non disponibile */ }</script>
 <script>window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push((e.message || 'errore') + ' @ riga ' + e.lineno + ' | ' + ((e.error && e.error.stack) || '').replace(/\n/g, ' ¦ ')); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push('PROMISE: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });</script>
 <script src="js/config.js?v=11"></script>
-<script src="js/data/words.js?v=25"></script>
+<script src="js/data/words.js?v=26"></script>
 <script src="js/data/sentences.js?v=6"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=19"></script>
-<script src="js/ui/components.js?v=19"></script>
+<script src="js/engine/generator.js?v=20"></script>
+<script src="js/ui/components.js?v=20"></script>
 <script src="js/ui/home.js?v=19"></script>
 <script src="js/ui/blend.js?v=4"></script>
 <script src="js/ui/reading.js?v=12"></script>
@@ -27,8 +27,8 @@
 <script src="js/ui/sentences.js?v=5"></script>
 <script src="js/ui/ocr.js?v=14"></script>
 <script src="js/ui/custom.js?v=16"></script>
-<script src="js/ui/parent.js?v=9"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/ui/parent.js?v=10"></script>
+<script src="js/app.js?v=9"></script>
 <script>
 (async function () {
   const out = [];
@@ -139,7 +139,7 @@
     IAL.Blend.shuffleForTest(['ME', 'LA']).join('|') !== 'ME|LA');
   check('UNISCI LE SILLABE: almeno 3 sillabe, solo lettere e sillabe studiate',
     !!blendEx && !blendEx.invented && blendEx.syllables.length >= 3 &&
-    (!!IAL.WORDS_BY_KEY[blendEx.word] || !!IAL.BLEND_WORDS_BY_KEY[blendEx.word]) &&
+    !!IAL.WORDS_BY_KEY[blendEx.word] &&
     blendEx.syllables.every(s => IAL.Engine.canShowSyllable(
       IAL.Store.active(), s, IAL.Engine.enabledLetters(IAL.Store.active())) ||
       (s.length === 2 && IAL.lettersOf(s).every(ch => IAL.isVowel(ch) &&

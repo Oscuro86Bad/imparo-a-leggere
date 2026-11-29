@@ -1,3 +1,7 @@
 # File di sistema Windows
 Thumbs.db
 desktop.ini
+
+# Cache Python
+__pycache__/
+*.pyc
