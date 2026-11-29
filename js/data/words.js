@@ -2163,7 +2163,7 @@ IAL.WORDS = [
 
   // --- seconda lista fornita dall'utente: parole italiane reali e di senso compiuto ---
   // (29 voci erano già presenti; qui solo quelle mancanti dall'archivio)
-  { w: 'LAMPONE', s: ['LAM', 'PO', 'NE'], img: '🫐', diff: 1 },
+  { w: 'LAMPONE', s: ['LAM', 'PO', 'NE'], img: 'img/lampone.svg', diff: 1 },
   { w: 'LAMPONI', s: ['LAM', 'PO', 'NI'], diff: 1 },
   { w: 'LIMONATA', s: ['LI', 'MO', 'NA', 'TA'], img: '🥤', diff: 2 },
   { w: 'LIMONATE', s: ['LI', 'MO', 'NA', 'TE'], img: '🥤', diff: 2 },
@@ -2494,7 +2494,7 @@ IAL.WORDS = [
   { w: 'PUNTONE', s: ['PUN', 'TO', 'NE'], diff: 1 },
   { w: 'TANTINO', s: ['TAN', 'TI', 'NO'], diff: 1 },
   { w: 'TAPPETINO', s: ['TA', 'PPE', 'TI', 'NO'], diff: 2 },
-  { w: 'TAPPETO', s: ['TA', 'PPE', 'TO'], img: '🟫', diff: 1 },
+  { w: 'TAPPETO', s: ['TA', 'PPE', 'TO'], img: 'img/tappeto.svg', diff: 1 },
   { w: 'TAPPETTO', s: ['TA', 'PPE', 'TTO'], diff: 1 },
   { w: 'TELAIO', s: ['TE', 'LA', 'IO'], diff: 1 },
   { w: 'TOILETTE', s: ['TO', 'I', 'LET', 'TE'], img: '🚽', diff: 2 },
@@ -2527,11 +2527,11 @@ IAL.WORDS.forEach(function (entry) {
 // ------------------------------------------------------------
 // Parole AGGIUNTIVE solo per COMPLETA LA PAROLA.
 // Questa sezione è svincolata da lunghezze, livelli e sillabe
-// dell'Area Genitori: il bambino deve solo scrivere le ultime due
-// lettere, quindi si possono usare parole lunghe e ricche.
+// dell'Area Genitori: il bambino tocca le sillabe mancanti in una banca
+// di testo, quindi si possono usare parole lunghe e ricche.
 // L'unico requisito è che la parola contenga almeno una consonante
-// attiva (il motore fa il filtro). Qui non serve la sillabazione:
-// queste voci non entrano nelle altre sezioni.
+// attiva (il motore fa il filtro). La sillabazione di queste voci viene
+// calcolata dal motore: non entrano nelle altre sezioni.
 // ------------------------------------------------------------
 IAL.COMPLETE_EXTRA = [
   // --- B ---
@@ -2586,7 +2586,7 @@ IAL.COMPLETE_EXTRA = [
   { w: 'FORMAGGIO',  img: '🧀' },
   { w: 'FRAGOLA',    img: '🍓' },
   { w: 'FRATELLO',   img: '👦' },
-  { w: 'FRIGORIFERO',img: '🧊' },
+  { w: 'FRIGORIFERO',img: 'img/frigorifero.svg' },
   { w: 'FRUTTA',     img: '🍎' },
   { w: 'FUNIVIA',    img: '🚠' },
   { w: 'FURGONE',    img: '🚐' },
@@ -2608,7 +2608,7 @@ IAL.COMPLETE_EXTRA = [
 
   // --- L ---
   { w: 'LAMPADA',    img: '💡' },
-  { w: 'LAMPONE',    img: '🫐' },
+  { w: 'LAMPONE',    img: 'img/lampone.svg' },
   { w: 'LAVAGNA',    img: '📋' },
   { w: 'LEGENDA',    img: '📜' },
   { w: 'LENTE',      img: '🔍' },
@@ -2697,7 +2697,7 @@ IAL.COMPLETE_EXTRA = [
 
   // --- T ---
   { w: 'TAMBURO',    img: '🥁' },
-  { w: 'TAPPETO',    img: '🟫' },
+  { w: 'TAPPETO',    img: 'img/tappeto.svg' },
   { w: 'TAZZINA',    img: '☕' },
   { w: 'TOSTAPANE',  img: '🍞' },
   { w: 'TASTIERA',   img: '⌨️' },

@@ -148,23 +148,25 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    l'esercizio non si esaurisce in tre parole.
 
 ### COMPLETA LA PAROLA (novità — NEW-BETA)
-1. Compare l'**immagine** di una parola reale e più lunga (es. 🍞 PANE),
-   scritta però **senza le ultime due lettere**: si vedono le lettere che
-   restano e **due spazi vuoti**.
-2. Il bambino **scrive le due lettere mancanti con il dito** sulla lavagna
-   (canvas) qui sotto: è il "campo di scrittura" a mano libera.
-3. **✅ HO SCRITTO** mostra le lettere giuste negli spazi: il bambino
-   confronta ciò che ha scritto e conferma con **✅ È GIUSTO** (stellina,
-   parola pronunciata e passaggio automatico) oppure **🔁 RIPROVO**
-   (si cancella la lavagna e si riscrive la stessa parola).
-4. **🧽 CANCELLA** pulisce la lavagna, **⏭️ SALTA** cambia parola.
-5. La sezione è **svincolata da lunghezze, livelli e sillabe** dell'Area
-   Genitori: le parole possono essere lunghe e ricche (TAZZINA, TELEVISORE,
-   CIOCCOLATO, MARTELLO, TETTOIA…). I vincoli sono due: la parola contiene
-   **almeno una consonante attiva** e le **due lettere da scrivere** sono
-   sempre tra quelle conosciute (vocali + consonanti attive), così il bambino
-   può davvero tracciarle. L'app preferisce comunque le parole con **poche
-   lettere nuove** (prima quelle note, poi con una sola lettera nuova…).
+1. Compare l'**immagine chiara** di una parola italiana reale e di senso
+   compiuto (🍫 CIOCCOLATO, 🍲 PENTOLA, 💡 LAMPIONE…): niente plurali
+   evidenti e niente immagini ambigue come quadrati colorati o simboli.
+2. La parola è mostrata **divisa in sillabe**: una o due sillabe mancanti
+   possono stare **all'inizio, nel mezzo o alla fine**, non solo alla fine.
+3. Sotto c'è la **sezione testo**: tessere di sillabe da **toccare con il
+   dito**. Ogni tessera viene **letta a voce** e inserita nella prima casella
+   vuota; toccando una casella piena la tessera torna nel testo.
+4. Quando le caselle sono piene l'app **verifica da sola**: se è giusto la
+   parola viene **pronunciata**, arriva una stellina e si passa
+   **automaticamente** alla parola successiva; se è sbagliato la parola
+   diventa **rossa**, le caselle si cancellano e la **stessa parola** torna
+   da riprovare, senza stellina.
+5. **🔊 SENTI LA PAROLA** ripete la parola da completare, **🧽 CANCELLA**
+   svuota le caselle, **⏭️ SALTA** cambia parola.
+6. La sezione resta **svincolata da lunghezze, livelli e sillabe** dell'Area
+   Genitori: basta una consonante attiva e una sillaba da inserire composta
+   solo da lettere conosciute. L'app preferisce comunque le parole con
+   **poche lettere nuove**.
 
 ### COLLEGA L'IMMAGINE (novità — NEW-BETA)
 1. Compaiono **8 immagini** di parole che il bambino sa già leggere e, sotto,
@@ -265,7 +267,7 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 - Ogni sezione con le parole ha anche il pulsante **🔊 SENTI** per riascoltare.
 - **Tutti i testi dell'app usano un audio preregistrato con un'unica voce**,
   `it-IT-ElsaNeural` alla velocità `-30%`: 2252 parole in `audio/w/` (manifest
-  `js/data/audio.js`) più 2777 fra sillabe, coppie di vocali, frasi e parole degli
+  `js/data/audio.js`) più 2840 fra sillabe, coppie di vocali, frasi e parole degli
   esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
   da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
   spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
@@ -431,12 +433,12 @@ Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
 - `test.html` — motore di generazione: nessuna lettera non abilitata, nessuna combinazione
   non studiata, correttezza reali/inventate, filtro lunghezza, zero esercizi se tutto spento,
   copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
-  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente (126 controlli).
+  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente (129 controlli: anche sillabe mancanti in ogni posizione e tessere del testo).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
   controllo delle lettere, ciclo CORRETTO/AVANTI in LEGGI E GUARDA, tutte le schede
   dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
   fallback alla sintesi vocale, sillabe mescolate, SENTI LA PAROLA e
-  ASCOLTA LENTO nascosto ma pronto (178 controlli).
+  ASCOLTA LENTO nascosto ma pronto (176 controlli: COMPLETA LA PAROLA con tessere, errore rosso e riprova automatica).
 
 Checklist manuale consigliata (2 minuti):
 - [ ] Attiva solo vocali + P: nessuna parola con altre lettere compare.

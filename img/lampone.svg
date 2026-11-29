@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Lampone">
+  <ellipse cx="100" cy="155" rx="60" ry="7" fill="#000" opacity="0.07"/>
+
+  <!-- foglie e stelo -->
+  <path d="M100 60 Q102 38 112 24" fill="none" stroke="#4e8a3b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M104 44 Q130 30 142 46 Q120 56 104 44 Z" fill="#5aa247" stroke="#3d7432" stroke-width="2"/>
+  <path d="M100 48 Q76 32 64 46 Q84 58 100 48 Z" fill="#6cb556" stroke="#3d7432" stroke-width="2"/>
+
+  <!-- lampone: piccoli frutti rotondi -->
+  <g fill="#d92f55" stroke="#a3183a" stroke-width="2.5">
+    <circle cx="100" cy="72" r="16"/>
+    <circle cx="80" cy="86" r="16"/>
+    <circle cx="120" cy="86" r="16"/>
+    <circle cx="90" cy="110" r="16"/>
+    <circle cx="110" cy="110" r="16"/>
+    <circle cx="100" cy="132" r="15"/>
+  </g>
+  <g fill="#f4768c">
+    <circle cx="95" cy="68" r="4"/>
+    <circle cx="75" cy="82" r="4"/>
+    <circle cx="115" cy="82" r="4"/>
+    <circle cx="85" cy="106" r="4"/>
+    <circle cx="105" cy="106" r="4"/>
+    <circle cx="95" cy="128" r="4"/>
+  </g>
+</svg>

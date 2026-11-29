@@ -13,14 +13,14 @@
 <body>
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
-<script src="js/config.js?v=11"></script>
-<script src="js/data/words.js?v=28"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/data/words.js?v=29"></script>
 <script src="js/data/sentences.js?v=6"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=5"></script>
-<script src="js/data/audio-extra.js?v=3"></script>
+<script src="js/data/audio-extra.js?v=4"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=23"></script>
+<script src="js/engine/generator.js?v=24"></script>
 <script>
 (function () {
   const out = [];
@@ -520,10 +520,9 @@
   check('Ascolta e seleziona: con la sola T sempre 4 scelte (' + asTFour + '/200)', asTFour >= 190);
   check('Ascolta e seleziona: con la sola T mai la stessa parola due volte di seguito', !asTRepeat);
 
-  // 18. COMPLETA LA PAROLA: parole reali con immagine, mancano le ultime
-  //     due lettere. Sezione svincolata da lunghezze/livelli/sillabe: la
-  //     parola contiene una consonante attiva e le DUE lettere da scrivere
-  //     sono sempre conosciute.
+  // 18. COMPLETA LA PAROLA: solo parole reali con immagini chiare; una o due
+  //     sillabe mancanti in posizioni variabili, da inserire toccando le
+  //     tessere della "sezione testo".
   const pC = IAL.Store.createProfile('TestC', '🐨');
   pC.letters = { vowels: ['A','E','I','O','U'], consonants: ['T'] };
   pC.syllables = {};
@@ -537,30 +536,61 @@
   const cpMissingTT = cpWantedTT.filter(function (w) { return cpPool.indexOf(w) === -1; });
   check('Completa la parola: con solo la T ci sono molte parole (' + cpPool.length + ')',
     cpPool.length >= 30);
-  check('Completa la parola: con la T ci sono le parole con finale conosciuta' + (cpMissingTT.length ? ' → mancano ' + cpMissingTT.join(',') : ''),
+  check('Completa la parola: con la T ci sono le parole richieste' + (cpMissingTT.length ? ' → mancano ' + cpMissingTT.join(',') : ''),
     cpMissingTT.length === 0);
 
   let cpOk = true, cpDetail = '', cpLong = 0, cpRepeat = false, prevCp = '';
+  let cpTilesOk = true, cpStart = 0, cpMid = 0, cpEnd = 0, cpTwo = 0;
   const cpAllowed = ['A','E','I','O','U','T'];
+  const cpUnclear = ['🟫','🟥','🟦','🟩','🟨','🟧','🟪','🟤','🟡','🔢','🔺','⬛','⬜'];
   for (let i = 0; i < 200; i++) {
     const ex = E.nextComplete(pC);
     if (!ex) { cpOk = false; cpDetail = 'nessun esercizio'; break; }
     if (ex.kind !== 'complete' || !ex.word || !ex.img) { cpOk = false; cpDetail = 'struttura'; break; }
-    if (ex.prefix + ex.hidden !== ex.word) { cpOk = false; cpDetail = 'composizione'; break; }
-    if (ex.hidden.length !== 2 || ex.word.length < 4) { cpOk = false; cpDetail = 'lunghezza'; break; }
-    if (!/[AEIOU]$/.test(ex.word)) { cpOk = false; cpDetail = 'finale consonante ' + ex.word; break; }
+    if (!Array.isArray(ex.parts) || ex.parts.join('') !== ex.word ||
+        !Array.isArray(ex.missing) || !Array.isArray(ex.blanks) || !Array.isArray(ex.tiles)) {
+      cpOk = false; cpDetail = 'sillabe/tessere mancanti'; break;
+    }
+    if (ex.missing.length < 1 || ex.missing.length > 2 || ex.blanks.length !== ex.missing.length) {
+      cpOk = false; cpDetail = 'numero caselle'; break;
+    }
+    if (ex.missing.length === 2) cpTwo++;
+    if (ex.missing.indexOf(0) !== -1) cpStart++;
+    if (ex.missing.some(function (k) { return k > 0 && k < ex.parts.length - 1; })) cpMid++;
+    if (ex.missing.indexOf(ex.parts.length - 1) !== -1) cpEnd++;
+    if (ex.word.length < 4 || ex.missing.length >= ex.parts.length) {
+      cpOk = false; cpDetail = 'lunghezza ' + ex.word; break;
+    }
     const entry = IAL.WORDS_BY_KEY[ex.word] || extraSet[ex.word];
-    if (!entry || !entry.img) { cpOk = false; cpDetail = 'parola non reale ' + ex.word; break; }
-    if (IAL.lettersOf(ex.word).indexOf('T') === -1) { cpOk = false; cpDetail = 'senza consonante attiva ' + ex.word; break; }
-    if (!IAL.lettersOf(ex.hidden).every(function (ch) { return cpAllowed.indexOf(ch) !== -1; })) {
-      cpOk = false; cpDetail = 'lettere da scrivere non conosciute ' + ex.hidden + ' in ' + ex.word; break;
+    if (!entry || !entry.img || entry.img !== ex.img || cpUnclear.indexOf(ex.img) !== -1) {
+      cpOk = false; cpDetail = 'immagine non chiara ' + ex.word; break;
+    }
+    if (IAL.lettersOf(ex.word).indexOf('T') === -1) {
+      cpOk = false; cpDetail = 'senza consonante attiva ' + ex.word; break;
+    }
+    if (!ex.blanks.every(function (syl, k) {
+      return syl === ex.parts[ex.missing[k]] &&
+        IAL.lettersOf(syl).every(function (ch) { return cpAllowed.indexOf(ch) !== -1; });
+    })) {
+      cpOk = false; cpDetail = 'sillabe non conosciute in ' + ex.word; break;
+    }
+    const tileTexts = ex.tiles.map(function (t) { return t.text; });
+    if (ex.tiles.length !== new Set(ex.tiles.map(function (t) { return t.id; })).size ||
+        ex.tiles.length < ex.blanks.length + 2 ||
+        !ex.blanks.every(function (syl) { return tileTexts.indexOf(syl) !== -1; }) ||
+        ex.tiles.some(function (t) { return t.text.length < 1; })) {
+      cpTilesOk = false; cpDetail = cpDetail || 'tessere ' + ex.word;
     }
     if (ex.word === prevCp) cpRepeat = true;
     prevCp = ex.word;
     if (ex.word.length >= 5) cpLong++;
   }
-  check('Completa la parola: parole reali con immagine, mancano 2 lettere' + (cpDetail ? ' → ' + cpDetail : ''), cpOk);
-  check('Completa la parola: le 2 lettere da scrivere sono sempre conosciute', cpOk);
+  check('Completa la parola: parole reali con immagini chiare e sillabe mancanti' + (cpDetail ? ' → ' + cpDetail : ''), cpOk);
+  check('Completa la parola: tessere del testo con le sillabe giuste e distrattori', cpTilesOk);
+  check('Completa la parola: sillabe da inserire sempre conosciute', cpOk);
+  check('Completa la parola: caselle inizio/meta/fine (' + cpStart + '/' + cpMid + '/' + cpEnd + ')',
+    cpOk && cpStart > 0 && cpMid > 0 && cpEnd > 0);
+  check('Completa la parola: a volte mancano due sillabe (' + cpTwo + '/200)', cpTwo > 0);
   check('Completa la parola: privilegia parole lunghe (' + cpLong + '/200)', cpLong >= 190);
   check('Completa la parola: mai la stessa parola due volte di seguito', !cpRepeat);
 

@@ -130,6 +130,17 @@ def all_syllables() -> list:
     return sorted(found)
 
 
+# Tessere di COMPLETA LA PAROLA: sillabe di parole senza campo `s`
+# (soprattutto quelle di COMPLETE_EXTRA) che altrimenti non verrebbero
+# coperte da all_syllables() e cadrebbero nella sintesi vocale del dispositivo.
+COMPLETE_TILE_SYLLABLES = """
+BIS CCHIE DIE TTIG BOS LIO CCHIAIO TAG RRA CCO CHIG CCIO DIA CCIA RIO
+TIS FAN NES FIO GGIO VIA BBIA SSIA GIAR GIOR GIOIE VAG LEO CCHI MAG MAS
+DAG MIC NAS NIN FEA LLON PIA GUI PIE SSA QUAR TTRO QUIE ZZO VIO SCOIA
+SEG NAG SPAG HE SVEG ZZI TOS TIE TTOIA RRE CIC VAS SSOIO ZEN ZOM BIE
+""".split()
+
+
 def sentences() -> list:
     text = read_text(SENTENCES_JS)
     return re.findall(r't:\s*"((?:[^"\\]|\\.)*)"', text)
@@ -150,6 +161,7 @@ def desired_keys() -> list:
     base = base_audio_keys()
     extras = set()
     extras.update(all_syllables())
+    extras.update(COMPLETE_TILE_SYLLABLES)
     extras.update(sentences())
     extras.update(complete_extra_words())
     extras.update(archive_words())

@@ -504,12 +504,28 @@ IAL.Engine = (function () {
     return pluralSingulars(w).some(function (s) { return !!realSet[s]; });
   }
 
+  // COMPLETA LA PAROLA propone solo immagini che riconoscono davvero la
+  // parola: niente quadrati colorati, simboli numerici o forme geometriche.
+  const UNCLEAR_IMAGES = {
+    '🟫': 1, '🟥': 1, '🟦': 1, '🟩': 1, '🟨': 1, '🟧': 1, '🟪': 1,
+    '🟤': 1, '🟡': 1, '🟢': 1, '🔵': 1, '🔴': 1, '🟣': 1,
+    '⚪': 1, '⚫': 1, '⬛': 1, '⬜': 1, '🔺': 1, '🔻': 1, '🔢': 1, '💠': 1
+  };
+
+  // Sillabe della parola: quelle già presenti nell'archivio, oppure la
+  // sillabazione condivisa per le voci di COMPLETE_EXTRA.
+  function completeSyllables(e) {
+    const s = e.s && e.s.length ? e.s : IAL.splitSyllables(e.w);
+    return s.length >= 2 && s.join('') === e.w ? s : null;
+  }
+
   function completeWords() {
     const out = [];
     const seen = {};
     const realSet = {};
     function add(e) {
-      if (!e || !e.w || !e.img || e.w.length < 4) return;
+      if (!e || !e.w || !e.img || UNCLEAR_IMAGES[e.img] || e.w.length < 4) return;
+      if (!completeSyllables(e)) return;
       if (seen[e.w]) return;
       seen[e.w] = true;
       realSet[e.w] = true;
@@ -517,12 +533,10 @@ IAL.Engine = (function () {
     }
     (IAL.WORDS || []).forEach(add);
     (IAL.COMPLETE_EXTRA || []).forEach(add);
-    // solo parole che finiscono con vocale: le due lettere mancanti restano
-    // leggibili come finale di parola italiana (niente ROBOT, TRAM…)
-    // e solo forme singolari: l'immagine mostra un oggetto, non più oggetti.
-    return out.filter(function (e) {
-      return /[AEIOU]$/.test(e.w) && !isPluralForm(e.w, realSet);
-    });
+    // Solo forme singolari: l'immagine mostra UN oggetto, non più oggetti.
+    // La posizione delle sillabe mancanti è variabile, quindi non serve più
+    // che la parola finisca con una vocale.
+    return out.filter(function (e) { return !isPluralForm(e.w, realSet); });
   }
 
   function completePool(p) {
@@ -533,9 +547,13 @@ IAL.Engine = (function () {
       // 1. la parola deve contenere almeno una consonante attiva
       const used = IAL.lettersOf(e.w);
       if (!used.some(function (ch) { return consonants.indexOf(ch) !== -1; })) return false;
-      // 2. le DUE lettere da scrivere devono essere conosciute: sono quelle
-      //    che il bambino deve tracciare sulla lavagna.
-      return IAL.lettersOf(e.w.slice(-2)).every(function (ch) { return letters.has(ch); });
+      // 2. almeno una sillaba da inserire deve usare solo lettere conosciute:
+      //    è quella che il bambino deve leggere nel "testo" e toccare.
+      const syls = completeSyllables(e);
+      if (!syls || syls.length < 2) return false;
+      return syls.some(function (s) {
+        return IAL.lettersOf(s).every(function (ch) { return letters.has(ch); });
+      });
     });
   }
 
@@ -549,13 +567,25 @@ IAL.Engine = (function () {
     return n;
   }
 
+  // Le sillabe mancanti possono stare all'inizio, nel mezzo o alla fine:
+  // una rotazione di regole fa comparire tutte le posizioni, non solo l'ultima.
+  const COMPLETE_POSITION_RULES = [
+    function (n) { return [0]; },
+    function (n) { return [Math.floor((n - 1) / 2)]; },
+    function (n) { return [n - 1]; },
+    function (n) { return [0, n - 1]; },
+    function (n) { return [0, Math.floor(n / 2)]; },
+    function (n) { return [Math.floor((n - 1) / 2), n - 1]; }
+  ];
+  let completePosIndex = 0;
+
   function nextComplete(p) {
     const pool = completePool(p);
     if (!pool.length) return null;
     const letters = enabledLetters(p);
     // Preferisce le parole più leggibili: prima quelle fatte solo di lettere
     // conosciute, poi quelle con UNA sola lettera nuova, e così via, finché
-    // non ci sono abbastanza scelte (le due lettere mancanti sono comunque
+    // non ci sono abbastanza scelte (le sillabe da inserire sono comunque
     // sempre conosciute).
     const tiers = {};
     pool.forEach(function (e) {
@@ -575,11 +605,46 @@ IAL.Engine = (function () {
     const entry = pick(finalPool, recent);
     if (!entry) return null;
     remember({ text: entry.w });
+
+    const parts = completeSyllables(entry);
+    const known = [];
+    parts.forEach(function (syl, i) {
+      if (IAL.lettersOf(syl).every(function (ch) { return letters.has(ch); })) known.push(i);
+    });
+    const rule = COMPLETE_POSITION_RULES[completePosIndex % COMPLETE_POSITION_RULES.length];
+    completePosIndex++;
+    let missing = rule(parts.length).filter(function (i, k, arr) {
+      return i >= 0 && i < parts.length && arr.indexOf(i) === k && known.indexOf(i) !== -1;
+    });
+    // Non si nascondono tutte le sillabe: serve sempre un aiuto visibile.
+    if (missing.length >= parts.length) missing = missing.slice(0, 1);
+    if (!missing.length) missing = [known[0]];
+    missing.sort(function (a, b) { return a - b; });
+
+    // La "sezione testo": tessere toccabili con le sillabe giuste e qualche
+    // distrattore tra le sillabe conosciute dal bambino.
+    const candidates = [];
+    (p.letters.consonants || []).forEach(function (c) {
+      IAL.CONFIG.VOWELS.forEach(function (v) { candidates.push(c + v); });
+    });
+    IAL.CONFIG.VOWELS.forEach(function (v) { candidates.push(v); });
+    const distractors = shuffleArr(candidates.filter(function (s) {
+      return parts.indexOf(s) === -1 &&
+        IAL.lettersOf(s).every(function (ch) { return letters.has(ch); });
+    })).slice(0, Math.max(2, 4 - missing.length));
+    const tileTexts = shuffleArr(missing.map(function (i) { return parts[i]; }).concat(distractors));
+    const tiles = tileTexts.map(function (t, i) { return { id: 't' + i, text: t }; });
+
     return {
       kind: 'complete', text: entry.w, word: entry.w, invented: false,
       img: entry.img,
-      prefix: entry.w.slice(0, -2),
-      hidden: entry.w.slice(-2),
+      parts: parts,
+      missing: missing,
+      blanks: missing.map(function (i) { return parts[i]; }),
+      tiles: tiles,
+      // I vecchi campi restano per compatibilità con i controlli esistenti.
+      prefix: parts.slice(0, missing[0]).join(''),
+      hidden: missing.map(function (i) { return parts[i]; }).join(''),
       typeLabel: 'Completa la parola'
     };
   }
