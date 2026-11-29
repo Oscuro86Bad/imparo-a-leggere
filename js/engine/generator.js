@@ -630,7 +630,7 @@ IAL.Engine = (function () {
   // leggibili con lettere e sillabe studiate. Nessuna lettera nuova entra
   // di nascosto. Le voci con almeno 3 sillabe sono privilegiate; quelle
   // a 2 sillabe restano come fallback per i primissimi passi.
-  // Fino a 5 sillabe: così entrano anche MATEMATICA e MATEMATICO.
+  // Fino a 6 sillabe: così entrano MATEMATICA, MATEMATICO e INTELLETTUALE.
   function canShowBlendSyllable(p, syl, letters) {
     // Due vocali attive (es. IA) si leggono senza studio aggiuntivo.
     const chars = IAL.lettersOf(syl);
@@ -648,13 +648,17 @@ IAL.Engine = (function () {
 
   function blendPool(p) {
     const letters = enabledLetters(p);
-    const real = realWords(p, null, true).filter(function (entry) {
-      return entry.s && entry.s.length >= 2 && entry.s.length <= 5;
+    // Qui la regola è più larga che nelle altre sezioni: le sillabe di sole
+    // vocali (AU, IO, UO…) non vanno studiate, quindi USIAMO canShowBlendEntry
+    // invece del filtro rigido di realWords.
+    const real = IAL.WORDS.filter(function (entry) {
+      return entry.s && entry.s.length >= 2 && entry.s.length <= 6 &&
+        canShowBlendEntry(p, entry, letters);
     });
     // IAL.BLEND_WORDS è vuoto: UNISCI LE SILLABE usa solo parole reali.
     // Il filtro resta per eventuali catene future di parole italiane vere.
     const chains = (IAL.BLEND_WORDS || []).filter(function (entry) {
-      return entry.s && entry.s.length >= 2 && entry.s.length <= 5 &&
+      return entry.s && entry.s.length >= 2 && entry.s.length <= 6 &&
         !!IAL.WORDS_BY_KEY[entry.w] && canShowBlendEntry(p, entry, letters);
     });
     return real.concat(chains);

@@ -71,8 +71,9 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    **MAMMA**. Non sono mai disegnati già in fila nell'ordine corretto.
 2. Le doppie compaiono solo se attivate nell'Area Genitori: con vocali + P/M/N/L/T
    si uniscono parole come `ME + LA = MELA`, `PA + NE = PANE`, `LU + NA = LUNA`.
-3. Vengono usate **solo parole reali interamente leggibili**, con 2–4 sillabe già
-   studiate: nessuna parola inventata e nessuna lettera nuova può entrare di nascosto.
+3. Vengono usate **solo parole reali interamente leggibili**, con 2–6 sillabe già
+   studiate (anche dittonghi come `AU`, `IO`, `UO`, che non richiedono studio
+   aggiuntivo): nessuna parola inventata e nessuna lettera nuova può entrare di nascosto.
 4. Se l'ordine è sbagliato non c'è una X rossa: i riquadri si scuotono piano e
    compare un suggerimento gentile («Prima MA, poi MMA»). Si riprova senza penalty;
    il riquadro già scelto resta evidenziato, così il bambino vede cosa manca.
@@ -264,7 +265,7 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 - Ogni sezione con le parole ha anche il pulsante **🔊 SENTI** per riascoltare.
 - **Tutti i testi dell'app usano un audio preregistrato con un'unica voce**,
   `it-IT-ElsaNeural` alla velocità `-30%`: 2252 parole in `audio/w/` (manifest
-  `js/data/audio.js`) più 2693 fra sillabe, coppie di vocali, frasi e parole degli
+  `js/data/audio.js`) più 2777 fra sillabe, coppie di vocali, frasi e parole degli
   esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
   da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
   spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
@@ -318,7 +319,7 @@ Nessuna parola casuale: il motore verifica **prima** di proporre qualunque eserc
    **solo con sillabe studiate** e se per caso coincidono con una parola reale
    dell'archivio vengono classificate come reali (es. PUMA).
 
-Archivio incluso: **2321 parole italiane reali**, di cui **2116 con immagine**, più 172 parole
+Archivio incluso: **2400 parole italiane reali**, di cui **2142 con immagine**, più 172 parole
 aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Un blocco curato di 20 parole
 (OLIO, PIANO, MULINO, NATALE, TANA, LINEA, UMANO, LUMI, TOPINI, PINI, NIPOTI,
 MANINA, TOPOLINA, PANINI, OMINO, PULITI, TONNO, LETTI, TETTI, TUTTI) dà più varietà

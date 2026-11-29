@@ -14,13 +14,13 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=11"></script>
-<script src="js/data/words.js?v=27"></script>
+<script src="js/data/words.js?v=28"></script>
 <script src="js/data/sentences.js?v=6"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=5"></script>
-<script src="js/data/audio-extra.js?v=2"></script>
+<script src="js/data/audio-extra.js?v=3"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=22"></script>
+<script src="js/engine/generator.js?v=23"></script>
 <script>
 (function () {
   const out = [];
@@ -793,15 +793,15 @@
   const blendList = E.blendPool(pBlend);
   check('Unisci le sillabe: bacino non vuoto con lettere studiate (' + blendList.length + ')',
     blendList.length > 0);
-  check('Unisci le sillabe: solo voci con 2-5 sillabe e lettere attive',
+  check('Unisci le sillabe: solo voci con 2-6 sillabe e lettere attive',
     blendList.length > 0 && blendList.every(function (e) {
       return !!IAL.WORDS_BY_KEY[e.w] &&
-        e.s.length >= 2 && e.s.length <= 5 && e.s.join('') === e.w;
+        e.s.length >= 2 && e.s.length <= 6 && e.s.join('') === e.w;
     }));
   const blendComplex = E.complexBlendPool(pBlend);
   check('Unisci le sillabe: bacino complesso 3+ sillabe (' + blendComplex.length + ')',
     blendComplex.length >= 40 && blendComplex.every(function (e) {
-      return e.s.length >= 3 && e.s.length <= 5 && !!IAL.WORDS_BY_KEY[e.w];
+      return e.s.length >= 3 && e.s.length <= 6 && !!IAL.WORDS_BY_KEY[e.w];
     }));
   const blendMPTL = E.complexBlendPool(pBlendMPTL);
   check('Unisci le sillabe: con tutte le vocali + M/P/T/L ci sono ' + blendMPTL.length + ' voci da 3+ sillabe',
@@ -827,11 +827,20 @@
   const pList = sentenceProfile(IAL.CONFIG.CONSONANTS.slice());
   // Le parole complesse studiate (doppie, gruppi, SC/GN/GLI) devono essere
   // raggiungibili quando il percorso ha sbloccato tutte le combinazioni.
-  pList.flags = { doppie:true, gruppi:true, sc:true, gn:true, gli:true };
+  pList.flags = { doppie:true, gruppi:true, vc:true, sc:true, gn:true, gli:true };
   const listPool = E.blendPool(pList).map(function (e) { return e.w; });
   const listWanted = ('MELONE MELONI LAMPONE LAMPONI LIMONE LIMONI LIMONATA LIMONATE '
     + 'POLENTA POLENTINA PANTALONE MANTELLO ANIMALE MONUMENTO PIANETA POMPELMO '
-    + 'PALLAMANO PENTOLA POLPETTA MATEMATICA MATEMATICO').split(' ');
+    + 'PALLAMANO PENTOLA POLPETTA MATEMATICA MATEMATICO '
+    + 'ALEMANNO ALLUMINIO ALMENO ALPINA AMMETTILO ANIMALETTO ANNALI ANNUALE '
+    + 'ANOMALO ANONIMO ANTENNA ANTILOPE APPENNINO APPIENO ATTIMO ATTUALE '
+    + 'AUTONOMA AUTONOMIA AUTONOMO AUTUNNALE AUTUNNO INTATTA INTELLETTO '
+    + 'INTELLETTUALE INTIME INUTILE ITALIANA LAMPIONE LATTEMIELE LETTINO '
+    + 'MANETTA MANUALE MENTALE MINIMO MONTANINA MONTELLO NIPOTINO NOTAIO '
+    + 'OMONIMO OTTIMA OTTIMALE OTTIMO PALATINO PALLATA PAMPINO PANETTO '
+    + 'PANETTONE PANNOLINO PAPALE PATELLA PENTOLINO PEPITA PIANTINA PITONE '
+    + 'PIUMINO PIUMONE PLATANO PULITA PUNTATO PUNTONE TANTINO TAPPETINO '
+    + 'TAPPETO TAPPETTO TELAIO TOILETTE TONNINA TOTALE ULTIMA UNANIME UOMINI').split(' ');
   const listMissing = listWanted.filter(function (w) { return listPool.indexOf(w) === -1; });
   check('Unisci le sillabe: parole illustrate delle liste raggiungono il gioco' +
     (listMissing.length ? ' → mancano ' + listMissing.join(',') : ''), listMissing.length === 0);
@@ -839,7 +848,15 @@
     PALOMA:'PA-LO-MA', PAPAIA:'PA-PA-IA', PEPERONE:'PE-PE-RO-NE',
     MATEMATICA:'MA-TE-MA-TI-CA', MATEMATICO:'MA-TE-MA-TI-CO',
     LAMPONE:'LAM-PO-NE', LIMONATA:'LI-MO-NA-TA', POLENTA:'PO-LEN-TA',
-    PANTALONE:'PAN-TA-LO-NE', POMPELMO:'POM-PEL-MO', PIANETA:'PI-A-NE-TA'
+    PANTALONE:'PAN-TA-LO-NE', POMPELMO:'POM-PEL-MO', PIANETA:'PI-A-NE-TA',
+    ALLUMINIO:'AL-LU-MI-NI-O', APPIENO:'AP-PI-E-NO',
+    APPENNINO:'AP-PEN-NI-NO', ATTUALE:'AT-TU-A-LE',
+    AUTONOMIA:'AU-TO-NO-MI-A', INTELLETTUALE:'IN-TE-LLE-TTU-A-LE',
+    ITALIANA:'I-TA-LI-A-NA', LAMPIONE:'LAM-PI-O-NE',
+    LATTEMIELE:'LAT-TE-MI-E-LE', MANUALE:'MA-NU-A-LE',
+    NOTAIO:'NO-TA-IO', PIANTINA:'PI-AN-TI-NA', PIUMINO:'PI-U-MI-NO',
+    PLATANO:'PLA-TA-NO', TAPPETTO:'TA-PPE-TTO', TELAIO:'TE-LA-IO',
+    TOILETTE:'TO-I-LET-TE', UOMINI:'UO-MI-NI'
   };
   const listWrong = Object.keys(listSyll).filter(function (w) {
     const e = IAL.WORDS_BY_KEY[w];
@@ -847,8 +864,8 @@
   });
   check('Unisci le sillabe: sillabazione esatta delle parole aggiunte' +
     (listWrong.length ? ' → ' + listWrong.join(',') : ''), listWrong.length === 0);
-  check('Unisci le sillabe: archivio ampliato con la seconda lista (' + IAL.WORDS.length + ')',
-    IAL.WORDS.length >= 2321);
+  check('Unisci le sillabe: archivio ampliato con le liste (' + IAL.WORDS.length + ')',
+    IAL.WORDS.length >= 2400);
 
   out.push('');
   out.push(fail === 0 ? 'TUTTI I TEST SUPERATI (' + pass + ')' : 'TEST FALLITI: ' + fail + ' su ' + (pass + fail));
