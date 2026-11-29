@@ -92,6 +92,8 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 5. Sezione **svincolata dalla lunghezza** selezionata nell'Area Genitori; mai la
    stessa parola due volte di seguito.
 6. Dopo **CORRETTO** la parola viene **pronunciata** insieme al disegno.
+7. Le parole lunghe si **rimpiccioliscono automaticamente** per restare dentro
+   lo schermo anche su smartphone.
 
 ### DICO LA PAROLA
 1. Compare **una parola completa reale** (mai sillabe) → il bambino la legge
@@ -115,7 +117,8 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 6. Se il microfono non è disponibile (es. iPhone/iPad con Safari), il genitore
    conferma con i pulsanti ✅ / ❌.
 7. Sezione **svincolata dalla lunghezza** selezionata nell'Area Genitori: valgono
-   solo le lettere e le sillabe conosciute.
+   solo le lettere e le sillabe conosciute. Le parole lunghe si adattano
+   automaticamente alla larghezza dello schermo.
 
 ### VEDI E SCEGLI
 1. Compare **solo l'immagine** della parola (senza scriverla), es. ⚽.
@@ -154,17 +157,20 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 2. La parola è mostrata **divisa in sillabe**: manca **una sillaba di due
    lettere** (es. `TA`, `TE`, `TI`, `TO`, `TU`), che può stare **all'inizio,
    nel mezzo o alla fine**, non solo alla fine.
-3. Sotto c'è una **lavagna**: il bambino scrive la sillaba **con il dito**
-   e poi preme **✅ CONTROLLA**. L'app legge le lettere disegnate (in locale,
-   senza internet e senza microfono), le mette nella casella mancante e
-   **pronuncia la sillaba riconosciuta**.
-4. Se è giusto la parola diventa **verde**, arriva una stellina, la parola
-   viene **ripetuta** e dopo **2 secondi** si passa da sola alla successiva.
-   Se è sbagliato (o il disegno non è leggibile) la lavagna e la casella si
-   cancellano, la parola diventa **rossa** e la **stessa parola** torna da
-   riprovare, senza stellina.
-5. **🔊 SENTI LA PAROLA** ripete la parola da completare, **🧽 CANCELLA**
-   svuota la lavagna, **⏭️ SALTA** cambia parola.
+3. Le due lettere mancanti hanno **due caselle vuote separate**. Sotto c'è
+   una **lavagna**: il bambino scrive la sillaba **con il dito** e preme
+   **✅ CONTROLLA**. L'app legge le lettere disegnate (in locale, senza
+   internet e senza microfono) e le mette nelle due caselle, ma **non dà
+   il giudizio** e **non pronuncia la sillaba**.
+4. Sotto la lavagna ci sono i tasti del **genitore**: **✅ CORRETTO** fa
+   sentire **solo la parola intera**, colora la parola di **verde**, dà una
+   stellina e dopo **2 secondi** passa alla successiva; **🔁 RIPROVA**
+   colora la parola di **rosso**, cancella caselle e lavagna e ripropone
+   la stessa parola; **🧽 CANCELLA** pulisce caselle e lavagna senza
+   giudicare.
+5. **🔊 SENTI LA PAROLA** ripete la parola da completare, **⏭️ SALTA**
+   cambia parola. Nessuna consonante o sillaba viene pronunciata al
+   passaggio da una parola all'altra.
 6. La sezione resta **svincolata da lunghezze, livelli e sillabe** dell'Area
    Genitori: basta una consonante attiva. Le uniche sillabe accettate sono
    le combinazioni di **consonanti conosciute + vocali**, sempre di due

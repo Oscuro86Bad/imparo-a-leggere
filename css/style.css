@@ -249,6 +249,8 @@ body {
   margin-top: 10px;
   box-shadow: 0 8px 24px rgba(74, 144, 217, 0.18);
   text-align: center;
+  /* Le parole lunghe si adattano alla larghezza della card (smartphone). */
+  container-type: inline-size;
 }
 
 .exercise-type {
@@ -529,6 +531,17 @@ body {
   margin: 6px 0 2px;
 }
 .cp-check { margin: 8px 0 2px; min-height: 70px; }
+.parent-label {
+  text-align: center;
+  font-size: clamp(13px, 3.4vw, 17px);
+  font-weight: bold;
+  color: var(--muted);
+  margin: 10px 0 -4px;
+}
+.parent-actions .btn-green { grid-column: span 2; }
+@media (min-width: 560px) {
+  .parent-actions .btn-green { grid-column: auto; }
+}
 
 /* Esito corretto: tutta la parola diventa verde */
 .word-slots.correct .ws-letter,
@@ -539,15 +552,33 @@ body {
 }
 
 .big-word {
-  font-size: clamp(64px, 20vw, 130px);
-  letter-spacing: clamp(4px, 2vw, 14px);
+  /* --word-n è impostato dall'JS con il numero di lettere della parola.
+     La misura usa la card come contenitore: su uno schermo stretto le
+     parole lunghe rimpiccioliscono invece di uscire fuori. */
+  --word-n: 5;
+  --word-fs: min(clamp(64px, 20vw, 130px),
+    calc((100cqw - 32px) / (var(--word-n) * 0.72)));
+  --word-ls: min(clamp(4px, 2vw, 14px), calc(var(--word-fs) * 0.08));
+  font-size: var(--word-fs);
+  letter-spacing: var(--word-ls);
   line-height: 1.1;
   min-height: clamp(90px, 26vw, 170px);
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
   color: var(--ink);
   font-weight: bold;
+}
+@supports not (font-size: 1cqw) {
+  .big-word {
+    --word-fs: min(clamp(64px, 20vw, 130px),
+      calc((100vw - 48px) / (var(--word-n) * 0.72)));
+  }
 }
 .big-word.shake { animation: shake 0.45s; }
 .word-tools {

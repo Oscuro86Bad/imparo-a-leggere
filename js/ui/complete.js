@@ -5,16 +5,20 @@
       lettere (consonante conosciuta + vocale: TA, TE, TI…),
       all'inizio, nel mezzo o alla fine.
    3. Il bambino scrive la sillaba CON IL DITO sulla lavagna,
-      poi preme CONTROLLA.
-   4. L'app riconosce le due lettere disegnate (senza internet e
-      senza microfono), le mette nella casella e le pronuncia:
-      - GIUSTO → parola VERDE, stellina, parola ripetuta e
-        passaggio automatico dopo 2 secondi;
-      - SBAGLIATO → lavagna e casella cancellate, parola ROSSA,
-        stessa parola da riprovare.
+      poi preme CONTROLLA: l'app riconosce le due lettere e le
+      mette nelle DUE caselle vuote della parola.
+   4. Il GIUDIZIO è del genitore, con i pulsanti CORRETTO,
+      RIPROVA e CANCELLA sotto la lavagna:
+      - CORRETTO → si sente SOLO la parola intera, diventa VERDE
+        e dopo 2 secondi si passa alla successiva;
+      - RIPROVA → parola ROSSA, caselle e lavagna cancellate,
+        stessa parola da riscrivere;
+      - CANCELLA → pulisce soltanto le caselle e la lavagna.
    Il riconoscimento è locale: confronta il tratto con lettere
    disegnate in diversi font (maiuscole e minuscole) e accetta
-   solo le combinazioni che il bambino conosce.
+   solo le combinazioni che il bambino conosce. Nessuna sillaba
+   viene pronunciata: al momento del passaggio si sente solo la
+   parola completata.
    ============================================================ */
 window.IAL = window.IAL || {};
 
@@ -311,7 +315,6 @@ IAL.Complete = (function () {
   let correct = false;
   let checking = false;
   let nextTimer = null;
-  let retryTimer = null;
   let lastRecognized = '';
 
   function show() {
@@ -328,7 +331,6 @@ IAL.Complete = (function () {
 
   function clearTimers() {
     if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
-    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
   }
 
   function render() {
@@ -343,9 +345,14 @@ IAL.Complete = (function () {
       el('div', { class: 'feedback-msg', id: 'cp-msg' }, ['']),
       el('canvas', { class: 'draw-pad', id: 'cp-canvas', 'aria-label': 'Scrivi qui la sillaba con il dito' }),
       el('button', { class: 'btn btn-green btn-block cp-check', id: 'cp-check-btn', onclick: check }, ['✅', 'CONTROLLA']),
+      el('div', { class: 'parent-label' }, ['🔒 Solo per il genitore']),
+      el('div', { class: 'actions parent-actions', id: 'cp-parent' }, [
+        el('button', { class: 'btn btn-green', onclick: parentCorrect }, ['✅', 'CORRETTO']),
+        el('button', { class: 'btn btn-orange', onclick: parentRetry }, ['🔁', 'RIPROVA']),
+        el('button', { class: 'btn btn-soft', onclick: clearFilled }, ['🧽', 'CANCELLA'])
+      ]),
       el('div', { class: 'actions', id: 'cp-actions' }, [
         el('button', { class: 'btn btn-primary', onclick: sayCurrent }, ['🔊', 'SENTI LA PAROLA']),
-        el('button', { class: 'btn btn-soft', onclick: clearFilled }, ['🧽', 'CANCELLA']),
         el('button', { class: 'btn btn-soft', onclick: next }, ['⏭️', 'SALTA'])
       ])
     ]);
@@ -396,7 +403,6 @@ IAL.Complete = (function () {
     e.preventDefault();
     // Appena ricomincia a scrivere, la parola torna nera.
     if (wrong) { wrong = false; renderSlots(); }
-    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
     padRect = canvas.getBoundingClientRect();
     drawing = true;
     hasInk = true;
@@ -471,22 +477,28 @@ IAL.Complete = (function () {
     slots.innerHTML = '';
     slots.className = 'word-slots' + (wrong ? ' wrong' : '') + (correct ? ' correct' : '');
     if (!current) return;
-    slots.style.setProperty('--ws-n', current.parts.length);
+    // Una casella per ogni lettera mancante: la sillaba è di due lettere.
+    const total = current.parts.length + current.missing.length;
+    slots.style.setProperty('--ws-n', total);
     current.parts.forEach(function (syl, i) {
       if (current.missing.indexOf(i) === -1) {
         slots.appendChild(el('span', { class: 'ws-letter' }, [syl]));
         return;
       }
-      const text = filled[i] || '';
-      slots.appendChild(el('span', {
-        class: 'ws-blank' + (text ? ' filled' : ''),
-        id: 'cp-b' + i
-      }, [text]));
+      const letters = filled[i] ? String(filled[i]).slice(0, 2) : '';
+      for (let k = 0; k < 2; k++) {
+        const ch = letters[k] || '';
+        slots.appendChild(el('span', {
+          class: 'ws-blank' + (ch ? ' filled' : ''),
+          id: 'cp-b' + i + '-' + k,
+          'aria-label': ch ? 'Lettera ' + ch : 'Casella vuota'
+        }, [ch]));
+      }
     });
   }
 
-  // CONTROLLA: l'app legge le due lettere disegnate, le mette nella
-  // casella e dice se la sillaba è quella giusta.
+  // CONTROLLA: l'app legge le due lettere disegnate e le mette nelle
+  // due caselle. NON dà il giudizio: tocca al genitore.
   function check() {
     if (!current || !sessionOn || correct || checking) return;
     if (!hasInk) { IAL.UI.toast('Scrivi le due lettere con il dito ✍️'); return; }
@@ -497,51 +509,48 @@ IAL.Complete = (function () {
     checking = false;
 
     if (!text) {
-      markWrong(true, '');
+      setMsg('Non ho capito: riprova a scrivere più grande ✍️', 'try');
       return;
     }
 
     lastRecognized = text;
     filled[current.missing[0]] = text;
     renderSlots();
-    IAL.UI.say(text);   // l'app dice cosa ha capito che il bambino ha scritto
-
-    if (text === current.blanks[0]) {
-      const ex = current;
-      correct = true;
-      wrong = false;
-      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
-      renderSlots();
-      IAL.Store.record(p, ex, true);
-      IAL.UI.starBurst('⭐');
-      setMsg(IAL.UI.praise(), '');
-      updateNote();
-      IAL.UI.say(ex.word);   // ripete la parola completata
-      if (nextTimer) clearTimeout(nextTimer);
-      nextTimer = setTimeout(function () {
-        if (sessionOn && current === ex) next();
-      }, 2000);
-      return;
-    }
-    markWrong(false, text);
+    setMsg('Ora chiedi a un adulto: CORRETTO o RIPROVA 👨‍👩‍👧', '');
   }
 
-  function markWrong(unreadable, text) {
+  // Il genitore conferma: si sente SOLO la parola intera, la parola
+  // diventa verde e dopo 2 secondi arriva quella successiva.
+  function parentCorrect() {
+    if (!current || correct) return;
+    const ex = current;
+    clearTimers();
+    IAL.UI.stopSpeech();   // nessun audio della sillaba può restare
+    correct = true;
+    wrong = false;
+    renderSlots();
+    const p = IAL.Store.active();
+    IAL.Store.record(p, ex, true);
+    IAL.UI.starBurst('⭐');
+    setMsg(IAL.UI.praise(), '');
+    updateNote();
+    IAL.UI.say(ex.word);
+    nextTimer = setTimeout(function () {
+      if (sessionOn && current === ex) next();
+    }, 2000);
+  }
+
+  // Il genitore riprova: parola rossa, tutto cancellato, stessa parola.
+  function parentRetry() {
+    if (!current) return;
+    clearTimers();
+    IAL.UI.stopSpeech();
     wrong = true;
     correct = false;
-    renderSlots();
-    setMsg(unreadable
-      ? 'Non ho capito: scrivi più grande e riprova ✍️'
-      : 'Hai scritto ' + text + ', riprova 🔁', 'try');
-    if (retryTimer) clearTimeout(retryTimer);
-    retryTimer = setTimeout(function () {
-      if (!sessionOn || !current || correct) return;
-      retryTimer = null;
-      clearPad();
-      filled = current.parts.map(function () { return null; });
-      renderSlots();   // la parola resta rossa finché il bambino non riscrive
-      setMsg('Riprova: scrivi la sillaba che manca ✍️', 'try');
-    }, 850);
+    filled = current.parts.map(function () { return null; });
+    clearPad();
+    renderSlots();   // la parola resta rossa finché il bambino non riscrive
+    setMsg('Riprova: scrivi di nuovo le lettere mancanti ✍️', 'try');
   }
 
   function clearFilled() {
@@ -584,7 +593,6 @@ IAL.Complete = (function () {
     drawnForTest: function () { return hasInk; },
     writeForTest: function (text) {
       if (!current || !canvas || !ctx) return false;
-      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
       wrong = false;
       correct = false;
       Recognizer.drawForTest(canvas, ctx, text);

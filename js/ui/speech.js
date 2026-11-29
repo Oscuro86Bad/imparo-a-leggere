@@ -95,6 +95,7 @@ IAL.Speech = (function () {
       current = null;
       if (typeEl) typeEl.textContent = 'Nessun esercizio disponibile';
       wordEl.textContent = '🤔';
+      wordEl.style.setProperty('--word-n', '1');
       wordEl.className = 'big-word';
       if (msgEl) { msgEl.textContent = ''; msgEl.className = 'feedback-msg'; }
       setStatus('Nessuna parola disponibile: attiva più lettere e sillabe nell’Area Genitori 🔒', 'off');
@@ -107,6 +108,7 @@ IAL.Speech = (function () {
     judged = false;
     if (typeEl) typeEl.textContent = ex.typeLabel;
     wordEl.textContent = ex.text;
+    wordEl.style.setProperty('--word-n', String(Math.max(1, ex.text.length)));
     wordEl.className = 'big-word';
     if (msgEl) { msgEl.textContent = 'Leggi la parola a voce alta! 👄'; msgEl.className = 'feedback-msg'; }
     setStatus('Premi 🎤 quando sei pronto', 'ready');

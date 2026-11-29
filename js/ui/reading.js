@@ -8,9 +8,11 @@ window.IAL = window.IAL || {};
 IAL.Reading = (function () {
   const el = IAL.UI.el;
   let current = null;
+  let judged = false;   // evita più avanzamenti se CORRETTO viene premuto due volte
 
   function show() {
     current = null;
+    judged = false;
     render();
     next();
   }
@@ -55,7 +57,7 @@ IAL.Reading = (function () {
   function noLettersMessage() {
     const wordEl = document.getElementById('ex-word');
     const typeEl = document.getElementById('ex-type');
-    if (wordEl) wordEl.textContent = '😄';
+    if (wordEl) { wordEl.textContent = '😄'; wordEl.style.setProperty('--word-n', '1'); }
     if (typeEl) typeEl.textContent = 'Nessuna lettera attiva';
     const msg = document.getElementById('ex-msg');
     if (msg) msg.textContent = 'Chiedi a un adulto di attivare le lettere!';
@@ -79,7 +81,7 @@ IAL.Reading = (function () {
     if (!ex) {
       current = null;
       if (typeEl) typeEl.textContent = 'Nessun esercizio disponibile';
-      if (wordEl) wordEl.textContent = '🤔';
+      if (wordEl) { wordEl.textContent = '🤔'; wordEl.style.setProperty('--word-n', '1'); }
       if (msgEl) {
         msgEl.textContent = '';
         msgEl.className = 'feedback-msg';
@@ -92,12 +94,14 @@ IAL.Reading = (function () {
     }
 
     current = ex;
+    judged = false;
     if (typeEl) {
       typeEl.textContent = ex.invented ? 'Parola inventata (senza significato!)' : ex.typeLabel;
       typeEl.className = 'exercise-type' + (ex.invented ? ' invented' : '');
     }
     if (wordEl) {
       wordEl.textContent = ex.text;
+      wordEl.style.setProperty('--word-n', String(Math.max(1, ex.text.length)));
       wordEl.className = 'big-word';
     }
     if (msgEl) { msgEl.textContent = ''; msgEl.className = 'feedback-msg'; }
@@ -110,7 +114,8 @@ IAL.Reading = (function () {
   }
 
   function markCorrect() {
-    if (!current) return;
+    if (!current || judged) return;
+    judged = true;
     const p = IAL.Store.active();
     IAL.Store.record(p, current, true);
     IAL.UI.starBurst('⭐');

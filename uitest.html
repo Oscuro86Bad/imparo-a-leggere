@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
-<head><meta charset="UTF-8"><title>Collaudo UI</title><link rel="stylesheet" href="css/style.css?v=27"></head>
+<head><meta charset="UTF-8"><title>Collaudo UI</title><link rel="stylesheet" href="css/style.css?v=28"></head>
 <body>
 <h1>Collaudo interfaccia</h1>
 <pre id="summary">in corso…</pre>
@@ -17,12 +17,12 @@
 <script src="js/ui/components.js?v=20"></script>
 <script src="js/ui/home.js?v=21"></script>
 <script src="js/ui/blend.js?v=5"></script>
-<script src="js/ui/reading.js?v=12"></script>
-<script src="js/ui/match.js?v=12"></script>
-<script src="js/ui/speech.js?v=12"></script>
+<script src="js/ui/reading.js?v=13"></script>
+<script src="js/ui/match.js?v=13"></script>
+<script src="js/ui/speech.js?v=13"></script>
 <script src="js/ui/choice.js?v=13"></script>
 <script src="js/ui/listen.js?v=3"></script>
-<script src="js/ui/complete.js?v=8"></script>
+<script src="js/ui/complete.js?v=9"></script>
 <script src="js/ui/link.js?v=1"></script>
 <script src="js/ui/sentences.js?v=6"></script>
 <script src="js/ui/ocr.js?v=14"></script>
@@ -38,6 +38,24 @@
   const buttons = () => Array.from(document.querySelectorAll('#app button'));
   const btnWith = (t) => buttons().find(b => b.textContent.indexOf(t) !== -1);
   const body = () => document.getElementById('app').textContent;
+  // Simula uno smartphone stretto e verifica che la parola non debordi.
+  const fitsNarrow = (wordEl, word) => {
+    if (!wordEl) return false;
+    const card = wordEl.closest('.exercise-card');
+    const oldW = card ? card.style.width : '';
+    const oldText = wordEl.textContent;
+    const oldN = wordEl.style.getPropertyValue('--word-n');
+    wordEl.textContent = word;
+    wordEl.style.setProperty('--word-n', String(word.length));
+    if (card) card.style.width = '360px';
+    const ok = wordEl.scrollWidth <= wordEl.clientWidth + 2 &&
+      (!card || wordEl.getBoundingClientRect().right <= card.getBoundingClientRect().right + 2);
+    if (card) card.style.width = oldW;
+    wordEl.textContent = oldText;
+    if (oldN) wordEl.style.setProperty('--word-n', oldN);
+    else wordEl.style.removeProperty('--word-n');
+    return ok;
+  };
 
   await wait(50);
   // Onboarding → crea profilo
@@ -204,21 +222,26 @@
 
   const stars0 = IAL.Store.active().stats.stars;
   const readWord0 = document.getElementById('ex-word').textContent;
-  const origSpeakRead = window.speechSynthesis && window.speechSynthesis.speak;
+  const origSayRead = IAL.UI.say;
   const spokenRead = [];
-  if (window.speechSynthesis) window.speechSynthesis.speak = function (u) { const t = String((u && u.text) || '').trim(); if (t) spokenRead.push(t.toUpperCase()); };
-  btnWith('CORRETTO').click(); await wait(400);
+  IAL.UI.say = function (text, done) {
+    const t = String((text && text.text) || text || '').trim();
+    if (t) spokenRead.push(t.toUpperCase());
+    if (done) done();
+    return { cancel: function () {} };
+  };
+  btnWith('CORRETTO').click(); await wait(550);
   check('CORRETTO → +1 stella', IAL.Store.active().stats.stars === stars0 + 1);
   check('CORRETTO → pronuncia la parola corretta (' + readWord0 + ')',
-    !window.speechSynthesis || (spokenRead.length >= 1 && spokenRead[0] === readWord0));
-  if (window.speechSynthesis) window.speechSynthesis.speak = origSpeakRead;
+    spokenRead.length === 1 && spokenRead[0] === readWord0);
+  check('SOLO LETTURA: dopo CORRETTO passa da sola alla parola successiva',
+    document.getElementById('ex-word').textContent !== readWord0);
+  IAL.UI.say = origSayRead;
   check('SOLO LETTURA: niente RIPETI e RITENTA (non servono)',
     !btnWith('RIPETI') && !btnWith('RITENTA'));
   check('Pulsante 🔊 SENTI presente in SOLO LETTURA', !!btnWith('SENTI'));
 
   // --- LEGGI E GUARDA ---
-  IAL.Match.show();
-  await wait(1200); // attende l'eventuale avanzamento automatico in sospeso da SOLO LETTURA
   IAL.Match.show(); // riapre pulita
   await wait(50);
   check('Schermata associa con esercizio', document.getElementById('mx-word').textContent.length >= 1);
@@ -230,6 +253,11 @@
   check('LEGGI E GUARDA → CORRETTO pronuncia la parola (' + mxWord0 + ')',
     !window.speechSynthesis || (spokenMx.length >= 1 && spokenMx[0] === mxWord0));
   check('Pulsante 🔊 SENTI presente in LEGGI E GUARDA', !!btnWith('SENTI'));
+  const mxWordEl = document.getElementById('mx-word');
+  check('LEGGI E GUARDA: misura della parola segue la lunghezza',
+    mxWordEl.style.getPropertyValue('--word-n') === String(mxWord0.length));
+  check('LEGGI E GUARDA: parola lunga (CIOCCOLATO) sta dentro 360px',
+    fitsNarrow(mxWordEl, 'CIOCCOLATO'));
   if (window.speechSynthesis) window.speechSynthesis.speak = origSpeakMx;
   btnWith('AVANTI').click(); await wait(30);
   let assocOK = true, allValid = true;
@@ -258,7 +286,12 @@
   check('Stato microfono/istruzioni visibile', document.getElementById('sp-status-txt').textContent.length > 0);
   check('Pulsante SALTA presente, ASCOLTA rimosso', !!btnWith('SALTA') && !btnWith('ASCOLTA'));
   check('Pulsante VERIFICA (microfono) o conferma manuale CORRETTO presente', !!btnWith('VERIFICA') || !!btnWith('CORRETTO'));
-  const spWord0 = document.getElementById('sp-word').textContent;
+  const spWordEl = document.getElementById('sp-word');
+  const spWord0 = spWordEl.textContent;
+  check('DICO LA PAROLA: misura della parola segue la lunghezza',
+    spWordEl.style.getPropertyValue('--word-n') === String(spWord0.length));
+  check('DICO LA PAROLA: parola lunga (CIOCCOLATO) sta dentro 360px',
+    fitsNarrow(spWordEl, 'CIOCCOLATO'));
   btnWith('SALTA').click(); await wait(50);
   check('SALTA → nuova parola', !!document.getElementById('sp-word') && document.getElementById('sp-word').textContent !== spWord0);
   IAL.Speech.hide();
@@ -438,7 +471,8 @@
   IAL.UI.say = function (text, done) {
     const t = String((text && text.text) || text || '').trim();
     if (t) spokenCp.push(t.toUpperCase());
-    return origSayCp(text, done);
+    if (done) done();
+    return { cancel: function () {} };
   };
   IAL.Complete.show();
   await wait(200);
@@ -447,46 +481,77 @@
     !!cpCur && !!document.getElementById('cp-img') &&
     (document.getElementById('cp-img').textContent.length >= 1 || !!document.querySelector('#cp-img img')));
   const cpBlanks = document.querySelectorAll('#cp-slots .ws-blank');
-  check('Completa la parola: una sola casella di due lettere (' + (cpCur && cpCur.word) + ')',
+  check('Completa la parola: due caselle vuote per le due lettere mancanti (' + (cpCur && cpCur.word) + ')',
     !!cpCur && cpCur.blanks.length === 1 && cpCur.blanks[0].length === 2 &&
-    cpBlanks.length === 1 && cpCur.hidden === cpCur.blanks[0]);
+    cpBlanks.length === 2 &&
+    Array.from(cpBlanks).every(function (b) { return b.textContent === ''; }) &&
+    !!document.getElementById('cp-b' + cpCur.missing[0] + '-0') &&
+    !!document.getElementById('cp-b' + cpCur.missing[0] + '-1'));
   check('Completa la parola: lavagna per scrivere con il dito',
     !!document.getElementById('cp-canvas') && !document.getElementById('cp-bank'));
   check('Completa la parola: pulsante CONTROLLA', !!btnWith('CONTROLLA'));
   check('Completa la parola: niente tessere da toccare',
     document.querySelectorAll('#cp-tiles .cp-tile').length === 0);
+  const cpBtns = Array.from(document.querySelectorAll('#app button'));
+  const cpIdxCheck = cpBtns.findIndex(function (b) { return b.textContent.indexOf('CONTROLLA') !== -1; });
+  const cpIdxOk = cpBtns.findIndex(function (b) { return b.textContent.indexOf('CORRETTO') !== -1; });
+  const cpIdxRetry = cpBtns.findIndex(function (b) { return b.textContent.indexOf('RIPROVA') !== -1; });
+  const cpIdxClear = cpBtns.findIndex(function (b) { return b.textContent.indexOf('CANCELLA') !== -1; });
+  check('Completa la parola: tasti del genitore CORRETTO - RIPROVA - CANCELLA sotto il campo',
+    cpIdxCheck !== -1 && cpIdxOk > cpIdxCheck && cpIdxRetry > cpIdxOk && cpIdxClear > cpIdxRetry &&
+    !!document.getElementById('cp-parent'));
   check('Completa la parola: nuvoletta (NEW-BETA) nella schermata', body().indexOf('(NEW-BETA)') !== -1);
 
-  // Sillaba sbagliata: l'app la legge, mette la parola rossa e ripulisce
+  // Sillaba sbagliata: l'app la legge, ma il giudizio è del genitore
   const cpWrong = IAL.Engine.completeCandidates(IAL.Store.active()).filter(function (s) {
     return s !== cpCur.blanks[0];
   })[0];
   const starsCp = IAL.Store.active().stats.stars;
   IAL.Complete.writeForTest(cpWrong);
   btnWith('CONTROLLA').click();
-  await wait(100);
+  await wait(80);
   check('Completa la parola: CONTROLLA legge ciò che ha scritto il bambino',
     IAL.Complete.recognizedForTest() === cpWrong &&
-    IAL.Complete.filledForTest()[cpCur.missing[0]] === cpWrong &&
-    spokenCp.indexOf(cpWrong) !== -1);
-  check('Completa la parola: errore → parola rossa senza stellina',
+    IAL.Complete.filledForTest()[cpCur.missing[0]] === cpWrong);
+  check('Completa la parola: CONTROLLA mette le due lettere nelle due caselle',
+    document.querySelectorAll('#cp-slots .ws-blank.filled').length === 2 &&
+    Array.from(document.querySelectorAll('#cp-slots .ws-blank.filled')).map(function (b) { return b.textContent; }).join('') === cpWrong);
+  check('Completa la parola: CONTROLLA non pronuncia la sillaba e non giudica',
+    spokenCp.length === 0 && !IAL.Complete.wrongForTest() && !IAL.Complete.correctForTest());
+  btnWith('RIPROVA').click();
+  await wait(30);
+  check('Completa la parola: RIPROVA → parola rossa, caselle e lavagna pulite, stessa parola',
     IAL.Complete.wrongForTest() &&
     document.getElementById('cp-slots').className.indexOf('wrong') !== -1 &&
-    IAL.Store.active().stats.stars === starsCp);
-  await wait(1000);
-  check('Completa la parola: errore → lavagna/casella pulite, stessa parola',
     !IAL.Complete.drawnForTest() &&
     IAL.Complete.filledForTest().every(function (t) { return !t; }) &&
-    IAL.Complete.currentForTest().word === cpCur.word);
+    IAL.Complete.currentForTest().word === cpCur.word &&
+    IAL.Store.active().stats.stars === starsCp);
 
-  // Sillaba giusta: parola verde, pronunciata, poi passaggio automatico
+  // CANCELLA pulisce senza assegnare stelline
   IAL.Complete.writeForTest(cpCur.blanks[0]);
   btnWith('CONTROLLA').click();
-  await wait(120);
-  check('Completa la parola: risposta giusta → +1 stella e parola verde',
+  btnWith('CANCELLA').click();
+  await wait(30);
+  check('Completa la parola: CANCELLA pulisce senza giudicare',
+    !IAL.Complete.drawnForTest() &&
+    IAL.Complete.filledForTest().every(function (t) { return !t; }) &&
+    !IAL.Complete.wrongForTest() && !IAL.Complete.correctForTest() &&
+    IAL.Store.active().stats.stars === starsCp);
+
+  // CORRETTO del genitore: solo la parola intera, verde, poi parola successiva
+  IAL.Complete.writeForTest(cpCur.blanks[0]);
+  btnWith('CONTROLLA').click();
+  await wait(30);
+  spokenCp.length = 0;
+  btnWith('CORRETTO').click();
+  await wait(80);
+  check('Completa la parola: CORRETTO → +1 stella e parola verde',
     IAL.Complete.correctForTest() &&
     document.getElementById('cp-slots').className.indexOf('correct') !== -1 &&
     IAL.Store.active().stats.stars === starsCp + 1);
+  check('Completa la parola: CORRETTO pronuncia SOLO la parola completata',
+    spokenCp.length === 1 && spokenCp[0] === cpCur.word);
   let cpAfter = null;
   for (let i = 0; i < 45; i++) {
     const c = IAL.Complete.currentForTest();
@@ -494,8 +559,8 @@
     await wait(100);
   }
   check('Completa la parola: dopo 2 secondi passa da sola alla parola dopo', !!cpAfter);
-  check('Completa la parola: pronuncia la sillaba e la parola completata',
-    spokenCp.indexOf(cpCur.blanks[0]) !== -1 && spokenCp.indexOf(cpCur.word) !== -1);
+  check('Completa la parola: nessuna consonante/sillaba pronunciata al passaggio',
+    spokenCp.every(function (t) { return t === cpCur.word; }));
   IAL.UI.say = origSayCp;
   IAL.Complete.hide();
 
