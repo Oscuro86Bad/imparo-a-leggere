@@ -91,7 +91,8 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 4. Solo parole che la bambina può leggere con le **lettere e le sillabe conosciute**.
 5. Sezione **svincolata dalla lunghezza** selezionata nell'Area Genitori; mai la
    stessa parola due volte di seguito.
-6. Dopo **CORRETTO** la parola viene **pronunciata** insieme al disegno.
+6. Dopo **CORRETTO** la parola viene **pronunciata** insieme al disegno e,
+   finita la voce, si passa **da sola alla successiva** (niente tasto AVANTI).
 7. Le parole lunghe si **rimpiccioliscono automaticamente** per restare dentro
    lo schermo anche su smartphone.
 
@@ -443,10 +444,11 @@ Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
   copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
   reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente (129 controlli: anche sillabe mancanti in ogni posizione e tessere del testo).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
-  controllo delle lettere, ciclo CORRETTO/AVANTI in LEGGI E GUARDA, tutte le schede
-  dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
+  controllo delle lettere, CORRETTO con avanzamento automatico in LEGGI E GUARDA, tutte le
+  schede dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
   fallback alla sintesi vocale, sillabe mescolate, SENTI LA PAROLA e
-  ASCOLTA LENTO nascosto ma pronto (176 controlli: COMPLETA LA PAROLA con tessere, errore rosso e riprova automatica).
+  ASCOLTA LENTO nascosto ma pronto (187 controlli: COMPLETA LA PAROLA con due caselle,
+  giudizio del genitore, nessun audio della sillaba e parole lunghe dentro lo schermo).
 
 Checklist manuale consigliata (2 minuti):
 - [ ] Attiva solo vocali + P: nessuna parola con altre lettere compare.

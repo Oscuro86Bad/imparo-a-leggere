@@ -18,7 +18,7 @@
 <script src="js/ui/home.js?v=21"></script>
 <script src="js/ui/blend.js?v=5"></script>
 <script src="js/ui/reading.js?v=13"></script>
-<script src="js/ui/match.js?v=13"></script>
+<script src="js/ui/match.js?v=14"></script>
 <script src="js/ui/speech.js?v=13"></script>
 <script src="js/ui/choice.js?v=13"></script>
 <script src="js/ui/listen.js?v=3"></script>
@@ -242,42 +242,58 @@
   check('Pulsante 🔊 SENTI presente in SOLO LETTURA', !!btnWith('SENTI'));
 
   // --- LEGGI E GUARDA ---
+  const origSayMx = IAL.UI.say;
+  const spokenMx = [];
+  IAL.UI.say = function (text, done) {
+    const t = String((text && text.text) || text || '').trim();
+    if (t) spokenMx.push(t.toUpperCase());
+    if (done) done();
+    return { cancel: function () {} };
+  };
   IAL.Match.show(); // riapre pulita
   await wait(50);
   check('Schermata associa con esercizio', document.getElementById('mx-word').textContent.length >= 1);
   const mxWord0 = document.getElementById('mx-word').textContent;
-  const origSpeakMx = window.speechSynthesis && window.speechSynthesis.speak;
-  const spokenMx = [];
-  if (window.speechSynthesis) window.speechSynthesis.speak = function (u) { const t = String((u && u.text) || '').trim(); if (t) spokenMx.push(t.toUpperCase()); };
-  btnWith('CORRETTO').click(); await wait(400);
-  check('LEGGI E GUARDA → CORRETTO pronuncia la parola (' + mxWord0 + ')',
-    !window.speechSynthesis || (spokenMx.length >= 1 && spokenMx[0] === mxWord0));
-  check('Pulsante 🔊 SENTI presente in LEGGI E GUARDA', !!btnWith('SENTI'));
   const mxWordEl = document.getElementById('mx-word');
   check('LEGGI E GUARDA: misura della parola segue la lunghezza',
     mxWordEl.style.getPropertyValue('--word-n') === String(mxWord0.length));
   check('LEGGI E GUARDA: parola lunga (CIOCCOLATO) sta dentro 360px',
     fitsNarrow(mxWordEl, 'CIOCCOLATO'));
-  if (window.speechSynthesis) window.speechSynthesis.speak = origSpeakMx;
-  btnWith('AVANTI').click(); await wait(30);
+  check('Pulsante 🔊 SENTI presente in LEGGI E GUARDA', !!btnWith('SENTI'));
+  btnWith('CORRETTO').click(); await wait(550);
+  check('LEGGI E GUARDA → CORRETTO pronuncia la parola (' + mxWord0 + ')',
+    spokenMx.length === 1 && spokenMx[0] === mxWord0);
+  check('LEGGI E GUARDA: dopo la voce passa da sola alla parola successiva',
+    !!IAL.Match.currentForTest() && IAL.Match.currentForTest().word !== mxWord0);
+  check('LEGGI E GUARDA: non serve più il tasto AVANTI', !btnWith('AVANTI'));
+  IAL.Match.setAutoDelayForTest(0);
   let assocOK = true, allValid = true;
   for (let i = 0; i < 30; i++) {
     try {
       const t = document.getElementById('mx-type').textContent;
       if (t !== 'Parola') { allValid = false; break; }
-      btnWith('CORRETTO').click(); await wait(20);
+      const beforeEx = IAL.Match.currentForTest();
+      btnWith('CORRETTO').click();
       const reveal = document.getElementById('mx-reveal').textContent;
+      await wait(40);
       if (!reveal) { assocOK = false; out.push('  stato: ' + document.getElementById('app').textContent.slice(0, 120)); break; }
-      btnWith('AVANTI').click(); await wait(20);
-      if (!document.getElementById('mx-word')) { assocOK = false; break; }
+      const after = IAL.Match.currentForTest();
+      if (!after || after === beforeEx || !document.getElementById('mx-word')) {
+        assocOK = false;
+        out.push('  stato i=' + i + ': ' + document.getElementById('app').textContent.slice(0, 120));
+        break;
+      }
     } catch (e) {
       assocOK = false;
       out.push('  errore i=' + i + ': ' + e.message + ' | schermata: ' + document.getElementById('app').textContent.slice(0, 120));
       break;
     }
   }
+  IAL.Match.setAutoDelayForTest(350);
+  IAL.UI.say = origSayMx;
+  IAL.Match.hide();
   check('Associa: solo parole reali complete con immagine (mai sillabe o inventate)', allValid);
-  check('Associa: dopo CORRETTO compare sempre immagine/parola', assocOK);
+  check('Associa: dopo CORRETTO compare immagine/parola e passa da sola', assocOK);
 
   // --- DICO LA PAROLA ---
   IAL.Speech.show();
