@@ -430,7 +430,7 @@ Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
 - `test.html` — motore di generazione: nessuna lettera non abilitata, nessuna combinazione
   non studiata, correttezza reali/inventate, filtro lunghezza, zero esercizi se tutto spento,
   copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
-  reali in UNISCI LE SILLABE (121 controlli).
+  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti (123 controlli).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
   controllo delle lettere, ciclo CORRETTO/AVANTI in LEGGI E GUARDA, tutte le schede
   dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e

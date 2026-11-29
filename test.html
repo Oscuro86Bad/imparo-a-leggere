@@ -20,7 +20,7 @@
 <script src="js/data/audio.js?v=5"></script>
 <script src="js/data/audio-extra.js?v=1"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=20"></script>
+<script src="js/engine/generator.js?v=21"></script>
 <script>
 (function () {
   const out = [];
@@ -575,6 +575,16 @@
   const cpMissing = cpWanted.filter(function (w) { return cpAll.indexOf(w) === -1; });
   check('Completa la parola: con T+L+N+R+D ci sono tutte le parole richieste' + (cpMissing.length ? ' → mancano ' + cpMissing.join(',') : ''),
     cpMissing.length === 0);
+
+  // 18b. L'immagine mostra UN oggetto: niente plurali evidenti nel pool.
+  // I singolari ambigui (LATTE, TELE…) restano disponibili.
+  const cpPluralTest = ['BAMBOLE','BAMBOLI','BISCOTTI','QUADERNI','CARRELLI',
+    'SATELLITI','PADELLE','FARFALLE','TAZZE','BUSTE','PATATE','GATTI'];
+  const cpPluralFound = cpPluralTest.filter(function (w) { return cpAll.indexOf(w) !== -1; });
+  check('Completa la parola: nessun plurale evidente nel pool' + (cpPluralFound.length ? ' → ' + cpPluralFound.join(',') : ''),
+    cpPluralFound.length === 0);
+  check('Completa la parola: singolari ambigui ancora ammessi (LATTE, TELE)',
+    cpAll.indexOf('LATTE') !== -1 && cpAll.indexOf('TELE') !== -1);
 
   // Ogni consonante, da sola, deve offrire almeno qualche parola
   const cpThin = [];

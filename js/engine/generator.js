@@ -471,20 +471,58 @@ IAL.Engine = (function () {
   //     attive), perché è quello che il bambino deve tracciare.
   // Le altre lettere della parola possono essere nuove: l'immagine e la voce
   // aiutano, e comunque si preferiscono parole con meno lettere nuove.
+  // Filtro anti-plurali: l'immagine mostra UN oggetto, non più oggetti.
+  // Singolari da cui una parola può derivare come plurale, secondo le
+  // regole ortografiche italiane: PESCHE←PESCA, BUCHI←BUCO, PANI←PANE…
+  // (serve per non scambiare PESCE per il plurale di PESCA).
+  function pluralSingulars(w) {
+    const out = [];
+    function add(s) { if (s && out.indexOf(s) === -1) out.push(s); }
+    if (/I$/.test(w)) {
+      const s = w.slice(0, -1);
+      add(s + 'O'); add(s + 'E');
+      if (/CHI$/.test(w)) add(w.slice(0, -3) + 'CO');
+      if (/GHI$/.test(w)) add(w.slice(0, -3) + 'GO');
+    } else if (/E$/.test(w)) {
+      const s = w.slice(0, -1);
+      if (/CHE$/.test(w)) add(w.slice(0, -3) + 'CA');
+      else if (/GHE$/.test(w)) add(w.slice(0, -3) + 'GA');
+      else if (!/[CG]$/.test(s)) add(s + 'A');
+    }
+    return out;
+  }
+
+  // Singolari italiani che hanno la forma di un plurale: vanno tenuti
+  // (LATTE non è il plurale di LATTA, TELE non è il plurale di TELA…).
+  const AMBIGUOUS_SINGULARS = {
+    LATTE: 1, TELE: 1, TRE: 1, CINE: 1, LENTE: 1,
+    DELLE: 1, MEZZE: 1, SCOPE: 1, VOLE: 1
+  };
+
+  function isPluralForm(w, realSet) {
+    if (AMBIGUOUS_SINGULARS[w]) return false;
+    return pluralSingulars(w).some(function (s) { return !!realSet[s]; });
+  }
+
   function completeWords() {
     const out = [];
     const seen = {};
+    const realSet = {};
     function add(e) {
       if (!e || !e.w || !e.img || e.w.length < 4) return;
       if (seen[e.w]) return;
       seen[e.w] = true;
+      realSet[e.w] = true;
       out.push(e);
     }
     (IAL.WORDS || []).forEach(add);
     (IAL.COMPLETE_EXTRA || []).forEach(add);
     // solo parole che finiscono con vocale: le due lettere mancanti restano
     // leggibili come finale di parola italiana (niente ROBOT, TRAM…)
-    return out.filter(function (e) { return /[AEIOU]$/.test(e.w); });
+    // e solo forme singolari: l'immagine mostra un oggetto, non più oggetti.
+    return out.filter(function (e) {
+      return /[AEIOU]$/.test(e.w) && !isPluralForm(e.w, realSet);
+    });
   }
 
   function completePool(p) {
