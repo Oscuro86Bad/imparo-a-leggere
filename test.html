@@ -20,7 +20,7 @@
 <script src="js/data/audio.js?v=5"></script>
 <script src="js/data/audio-extra.js?v=4"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=24"></script>
+<script src="js/engine/generator.js?v=25"></script>
 <script>
 (function () {
   const out = [];
@@ -520,9 +520,9 @@
   check('Ascolta e seleziona: con la sola T sempre 4 scelte (' + asTFour + '/200)', asTFour >= 190);
   check('Ascolta e seleziona: con la sola T mai la stessa parola due volte di seguito', !asTRepeat);
 
-  // 18. COMPLETA LA PAROLA: solo parole reali con immagini chiare; una o due
-  //     sillabe mancanti in posizioni variabili, da inserire toccando le
-  //     tessere della "sezione testo".
+  // 18. COMPLETA LA PAROLA: solo parole reali con immagini chiare; UNA
+  //     sillaba mancante di due lettere (CV conosciuta), in posizione
+  //     variabile, da scrivere con il dito (niente tessere).
   const pC = IAL.Store.createProfile('TestC', '🐨');
   pC.letters = { vowels: ['A','E','I','O','U'], consonants: ['T'] };
   pC.syllables = {};
@@ -538,9 +538,14 @@
     cpPool.length >= 30);
   check('Completa la parola: con la T ci sono le parole richieste' + (cpMissingTT.length ? ' → mancano ' + cpMissingTT.join(',') : ''),
     cpMissingTT.length === 0);
+  const cpCandidates = E.completeCandidates(pC);
+  check('Completa la parola: con la T si possono scrivere solo TA TE TI TO TU',
+    cpCandidates.length === 5 &&
+    ['TA','TE','TI','TO','TU'].every(function (s) { return cpCandidates.indexOf(s) !== -1; }) &&
+    cpCandidates.every(function (s) { return s.length === 2; }));
 
   let cpOk = true, cpDetail = '', cpLong = 0, cpRepeat = false, prevCp = '';
-  let cpTilesOk = true, cpStart = 0, cpMid = 0, cpEnd = 0, cpTwo = 0;
+  let cpTwoOk = true, cpStart = 0, cpMid = 0, cpEnd = 0;
   const cpAllowed = ['A','E','I','O','U','T'];
   const cpUnclear = ['🟫','🟥','🟦','🟩','🟨','🟧','🟪','🟤','🟡','🔢','🔺','⬛','⬜'];
   for (let i = 0; i < 200; i++) {
@@ -548,13 +553,12 @@
     if (!ex) { cpOk = false; cpDetail = 'nessun esercizio'; break; }
     if (ex.kind !== 'complete' || !ex.word || !ex.img) { cpOk = false; cpDetail = 'struttura'; break; }
     if (!Array.isArray(ex.parts) || ex.parts.join('') !== ex.word ||
-        !Array.isArray(ex.missing) || !Array.isArray(ex.blanks) || !Array.isArray(ex.tiles)) {
-      cpOk = false; cpDetail = 'sillabe/tessere mancanti'; break;
+        !Array.isArray(ex.missing) || !Array.isArray(ex.blanks) || !Array.isArray(ex.candidates)) {
+      cpOk = false; cpDetail = 'sillabe/candidati mancanti'; break;
     }
-    if (ex.missing.length < 1 || ex.missing.length > 2 || ex.blanks.length !== ex.missing.length) {
-      cpOk = false; cpDetail = 'numero caselle'; break;
+    if (ex.missing.length !== 1 || ex.blanks.length !== 1 || ex.hidden !== ex.blanks[0]) {
+      cpOk = false; cpDetail = 'non una sola casella'; break;
     }
-    if (ex.missing.length === 2) cpTwo++;
     if (ex.missing.indexOf(0) !== -1) cpStart++;
     if (ex.missing.some(function (k) { return k > 0 && k < ex.parts.length - 1; })) cpMid++;
     if (ex.missing.indexOf(ex.parts.length - 1) !== -1) cpEnd++;
@@ -568,29 +572,22 @@
     if (IAL.lettersOf(ex.word).indexOf('T') === -1) {
       cpOk = false; cpDetail = 'senza consonante attiva ' + ex.word; break;
     }
-    if (!ex.blanks.every(function (syl, k) {
-      return syl === ex.parts[ex.missing[k]] &&
-        IAL.lettersOf(syl).every(function (ch) { return cpAllowed.indexOf(ch) !== -1; });
-    })) {
-      cpOk = false; cpDetail = 'sillabe non conosciute in ' + ex.word; break;
+    const syl = ex.blanks[0];
+    if (syl !== ex.parts[ex.missing[0]] || syl.length !== 2 ||
+        IAL.isVowel(syl[0]) || !IAL.isVowel(syl[1]) ||
+        !IAL.lettersOf(syl).every(function (ch) { return cpAllowed.indexOf(ch) !== -1; })) {
+      cpOk = false; cpDetail = 'sillaba non CV in ' + ex.word; break;
     }
-    const tileTexts = ex.tiles.map(function (t) { return t.text; });
-    if (ex.tiles.length !== new Set(ex.tiles.map(function (t) { return t.id; })).size ||
-        ex.tiles.length < ex.blanks.length + 2 ||
-        !ex.blanks.every(function (syl) { return tileTexts.indexOf(syl) !== -1; }) ||
-        ex.tiles.some(function (t) { return t.text.length < 1; })) {
-      cpTilesOk = false; cpDetail = cpDetail || 'tessere ' + ex.word;
-    }
+    if (ex.candidates.indexOf(syl) === -1) cpTwoOk = false;
     if (ex.word === prevCp) cpRepeat = true;
     prevCp = ex.word;
     if (ex.word.length >= 5) cpLong++;
   }
-  check('Completa la parola: parole reali con immagini chiare e sillabe mancanti' + (cpDetail ? ' → ' + cpDetail : ''), cpOk);
-  check('Completa la parola: tessere del testo con le sillabe giuste e distrattori', cpTilesOk);
-  check('Completa la parola: sillabe da inserire sempre conosciute', cpOk);
+  check('Completa la parola: parole reali con immagini chiare e UNA sillaba mancante' + (cpDetail ? ' → ' + cpDetail : ''), cpOk);
+  check('Completa la parola: la casella è sempre tra le sillabe scrivibili', cpTwoOk);
+  check('Completa la parola: sillabe da inserire sempre di due lettere conosciute', cpOk);
   check('Completa la parola: caselle inizio/meta/fine (' + cpStart + '/' + cpMid + '/' + cpEnd + ')',
     cpOk && cpStart > 0 && cpMid > 0 && cpEnd > 0);
-  check('Completa la parola: a volte mancano due sillabe (' + cpTwo + '/200)', cpTwo > 0);
   check('Completa la parola: privilegia parole lunghe (' + cpLong + '/200)', cpLong >= 190);
   check('Completa la parola: mai la stessa parola due volte di seguito', !cpRepeat);
 
@@ -616,9 +613,11 @@
   check('Completa la parola: singolari ambigui ancora ammessi (LATTE, TELE)',
     cpAll.indexOf('LATTE') !== -1 && cpAll.indexOf('TELE') !== -1);
 
-  // Ogni consonante, da sola, deve offrire almeno qualche parola
+  // Ogni consonante, da sola, deve offrire almeno qualche parola.
+  // H (muta) e Q (sempre nel gruppo QU, tre lettere) non formano
+  // sillabe CV di due lettere, quindi non sono usate in questa sezione.
   const cpThin = [];
-  IAL.CONFIG.CONSONANTS.filter(function (c) { return c !== 'H'; }).forEach(function (c) {
+  IAL.CONFIG.CONSONANTS.filter(function (c) { return c !== 'H' && c !== 'Q'; }).forEach(function (c) {
     const pc = IAL.Store.createProfile('C' + c, '🐨');
     pc.letters = { vowels: ['A','E','I','O','U'], consonants: [c] };
     pc.syllables = {}; pc.flags = { doppie:false, gruppi:false, sc:false, gn:false, gli:false };

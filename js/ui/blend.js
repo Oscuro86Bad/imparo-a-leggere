@@ -14,6 +14,8 @@ IAL.Blend = (function () {
   let chosenOrder = [];
   let step = 0;
   let solved = false;
+  let sessionOn = false;
+  let autoSeq = 0;   // invalida l'avanzamento automatico se si cambia schermata/parola
 
   // Fisher-Yates. Se per caso esce l'ordine esatto, lo rompiamo:
   // i riquadri devono essere sempre un piccolo rompicapo.
@@ -29,6 +31,8 @@ IAL.Blend = (function () {
   }
 
   function show() {
+    sessionOn = true;
+    autoSeq++;
     current = null;
     displayed = [];
     chosenOrder = [];
@@ -39,6 +43,8 @@ IAL.Blend = (function () {
   }
 
   function hide() {
+    sessionOn = false;
+    autoSeq++;
     IAL.UI.stopSpeech();
   }
 
@@ -75,6 +81,7 @@ IAL.Blend = (function () {
   }
 
   function next() {
+    autoSeq++;
     IAL.UI.stopSpeech();
     const p = IAL.Store.active();
     const ex = IAL.Engine.nextBlend(p);
@@ -155,6 +162,8 @@ IAL.Blend = (function () {
 
   function solve() {
     solved = true;
+    const ex = current;
+    const token = autoSeq;
     const p = IAL.Store.active();
     const resultEl = document.getElementById('blend-result');
     const rewardEl = document.getElementById('blend-reward');
@@ -162,17 +171,23 @@ IAL.Blend = (function () {
     const hintEl = document.getElementById('blend-hint');
 
     if (resultEl) {
-      resultEl.textContent = current.word;
+      resultEl.textContent = ex.word;
       resultEl.classList.add('done');
     }
     if (hintEl) hintEl.textContent = 'Sillabe unite! 🎉';
-    if (rewardEl && current.img) rewardEl.appendChild(IAL.UI.pic(current.img));
+    if (rewardEl && ex.img) rewardEl.appendChild(IAL.UI.pic(ex.img));
     if (msgEl) { msgEl.textContent = IAL.UI.praise(); msgEl.className = 'feedback-msg'; }
 
-    IAL.Store.record(p, { text: current.word }, true);
+    IAL.Store.record(p, { text: ex.word }, true);
     IAL.UI.starBurst('⭐');
-    IAL.UI.say(current.word);
     updateNote(p);
+    // Si sente la parola completata e, finita la voce, si passa da sola
+    // alla successiva. Se nel frattempo si cambia parola o si esce,
+    // il vecchio avanzamento viene ignorato.
+    IAL.UI.say(ex.word, function () {
+      if (!sessionOn || token !== autoSeq || current !== ex) return;
+      next();
+    });
   }
 
   // Il pulsante SENTI pronuncia sempre la parola intera da comporre,

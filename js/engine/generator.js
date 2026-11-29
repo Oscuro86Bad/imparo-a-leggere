@@ -547,14 +547,33 @@ IAL.Engine = (function () {
       // 1. la parola deve contenere almeno una consonante attiva
       const used = IAL.lettersOf(e.w);
       if (!used.some(function (ch) { return consonants.indexOf(ch) !== -1; })) return false;
-      // 2. almeno una sillaba da inserire deve usare solo lettere conosciute:
-      //    è quella che il bambino deve leggere nel "testo" e toccare.
+      // 2. la sillaba da scrivere con il dito deve essere SEMPRE di due
+      //    lettere (consonante conosciuta + vocale: TA, TE, TI, TO, TU…).
       const syls = completeSyllables(e);
       if (!syls || syls.length < 2) return false;
-      return syls.some(function (s) {
-        return IAL.lettersOf(s).every(function (ch) { return letters.has(ch); });
-      });
+      return syls.some(function (s) { return isCompleteCv(s, p); });
     });
+  }
+
+  // Sillaba di due lettere scrivibile con il dito: consonante attiva + vocale
+  // attiva (TA, TE, TI, TO, TU…). La vocale deve essere conosciuta: così
+  // l'app può leggere a voce ciò che il bambino ha scritto.
+  function isCompleteCv(syl, p) {
+    if (syl.length !== 2 || IAL.isVowel(syl[0]) || !IAL.isVowel(syl[1])) return false;
+    const letters = enabledLetters(p);
+    return ((p.letters && p.letters.consonants) || []).indexOf(syl[0]) !== -1 &&
+      letters.has(syl[1]);
+  }
+
+  // Tutte le combinazioni consonante + vocale conosciute dal bambino.
+  // Sono le sole sillabe che COMPLETA LA PAROLA può chiedere e pronunciare.
+  function completeCandidates(p) {
+    const vowels = (p.letters && p.letters.vowels) || IAL.CONFIG.VOWELS;
+    const out = [];
+    ((p.letters && p.letters.consonants) || []).forEach(function (c) {
+      vowels.forEach(function (v) { out.push(c + v); });
+    });
+    return out;
   }
 
   // Quante lettere della parola il bambino non ha ancora studiato
@@ -567,15 +586,13 @@ IAL.Engine = (function () {
     return n;
   }
 
-  // Le sillabe mancanti possono stare all'inizio, nel mezzo o alla fine:
-  // una rotazione di regole fa comparire tutte le posizioni, non solo l'ultima.
+  // UNA sillaba alla volta, sempre di due lettere (consonante conosciuta +
+  // vocale). La posizione ruota tra inizio, mezzo e fine della parola: la
+  // casella non è mai sempre alla fine.
   const COMPLETE_POSITION_RULES = [
-    function (n) { return [0]; },
-    function (n) { return [Math.floor((n - 1) / 2)]; },
-    function (n) { return [n - 1]; },
-    function (n) { return [0, n - 1]; },
-    function (n) { return [0, Math.floor(n / 2)]; },
-    function (n) { return [Math.floor((n - 1) / 2), n - 1]; }
+    function (n) { return 0; },
+    function (n) { return n > 2 ? Math.floor((n - 1) / 2) : 1; },
+    function (n) { return n - 1; }
   ];
   let completePosIndex = 0;
 
@@ -585,8 +602,7 @@ IAL.Engine = (function () {
     const letters = enabledLetters(p);
     // Preferisce le parole più leggibili: prima quelle fatte solo di lettere
     // conosciute, poi quelle con UNA sola lettera nuova, e così via, finché
-    // non ci sono abbastanza scelte (le sillabe da inserire sono comunque
-    // sempre conosciute).
+    // non ci sono abbastanza scelte (la sillaba da scrivere è sempre nota).
     const tiers = {};
     pool.forEach(function (e) {
       const n = unknownLetters(e, letters);
@@ -607,44 +623,30 @@ IAL.Engine = (function () {
     remember({ text: entry.w });
 
     const parts = completeSyllables(entry);
-    const known = [];
-    parts.forEach(function (syl, i) {
-      if (IAL.lettersOf(syl).every(function (ch) { return letters.has(ch); })) known.push(i);
-    });
-    const rule = COMPLETE_POSITION_RULES[completePosIndex % COMPLETE_POSITION_RULES.length];
+    const usable = [];
+    parts.forEach(function (syl, i) { if (isCompleteCv(syl, p)) usable.push(i); });
+    if (!usable.length) return null;
+
+    // Prova la posizione desiderata; se quella sillaba non è scrivibile,
+    // passa alla regola successiva (inizio → mezzo → fine).
+    let pos = null;
+    for (let k = 0; k < COMPLETE_POSITION_RULES.length && pos === null; k++) {
+      const want = COMPLETE_POSITION_RULES[(completePosIndex + k) % COMPLETE_POSITION_RULES.length](parts.length);
+      if (usable.indexOf(want) !== -1) pos = want;
+    }
     completePosIndex++;
-    let missing = rule(parts.length).filter(function (i, k, arr) {
-      return i >= 0 && i < parts.length && arr.indexOf(i) === k && known.indexOf(i) !== -1;
-    });
-    // Non si nascondono tutte le sillabe: serve sempre un aiuto visibile.
-    if (missing.length >= parts.length) missing = missing.slice(0, 1);
-    if (!missing.length) missing = [known[0]];
-    missing.sort(function (a, b) { return a - b; });
+    if (pos === null) pos = usable[0];
 
-    // La "sezione testo": tessere toccabili con le sillabe giuste e qualche
-    // distrattore tra le sillabe conosciute dal bambino.
-    const candidates = [];
-    (p.letters.consonants || []).forEach(function (c) {
-      IAL.CONFIG.VOWELS.forEach(function (v) { candidates.push(c + v); });
-    });
-    IAL.CONFIG.VOWELS.forEach(function (v) { candidates.push(v); });
-    const distractors = shuffleArr(candidates.filter(function (s) {
-      return parts.indexOf(s) === -1 &&
-        IAL.lettersOf(s).every(function (ch) { return letters.has(ch); });
-    })).slice(0, Math.max(2, 4 - missing.length));
-    const tileTexts = shuffleArr(missing.map(function (i) { return parts[i]; }).concat(distractors));
-    const tiles = tileTexts.map(function (t, i) { return { id: 't' + i, text: t }; });
-
+    const hidden = parts[pos];
     return {
       kind: 'complete', text: entry.w, word: entry.w, invented: false,
       img: entry.img,
-      parts: parts,
-      missing: missing,
-      blanks: missing.map(function (i) { return parts[i]; }),
-      tiles: tiles,
-      // I vecchi campi restano per compatibilità con i controlli esistenti.
-      prefix: parts.slice(0, missing[0]).join(''),
-      hidden: missing.map(function (i) { return parts[i]; }).join(''),
+      parts: parts.slice(),
+      missing: [pos],
+      blanks: [hidden],
+      prefix: parts.slice(0, pos).join(''),
+      hidden: hidden,
+      candidates: completeCandidates(p),
       typeLabel: 'Completa la parola'
     };
   }
@@ -788,6 +790,7 @@ IAL.Engine = (function () {
     listenCandidates: listenCandidates,
     nextComplete: nextComplete,
     completePool: completePool,
+    completeCandidates: completeCandidates,
     completeWords: completeWords,
     makeInvented: makeInvented,
     sentenceCap: sentenceCap,

@@ -80,7 +80,7 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 5. Il pulsante **🔊 SENTI LA PAROLA** pronuncia sempre **la parola intera da
    comporre** (non la sola prossima sillaba), così il bambino sa cosa ricostruire.
    A fusione completata la parola viene **pronunciata** con l'audio preregistrato,
-   compare l'immagine come premio (se disponibile) e arriva una stellina.
+   compare l'immagine come premio (se disponibile) e arriva una stellina; finita la voce si passa **da sola alla parola successiva**.
 6. **🔄 NUOVA** passa a un'altra parola; l'anti-ripetizione evita il ripetersi
    della stessa parola due volte di seguito.
 
@@ -151,22 +151,24 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 1. Compare l'**immagine chiara** di una parola italiana reale e di senso
    compiuto (🍫 CIOCCOLATO, 🍲 PENTOLA, 💡 LAMPIONE…): niente plurali
    evidenti e niente immagini ambigue come quadrati colorati o simboli.
-2. La parola è mostrata **divisa in sillabe**: una o due sillabe mancanti
-   possono stare **all'inizio, nel mezzo o alla fine**, non solo alla fine.
-3. Sotto c'è la **sezione testo**: tessere di sillabe da **toccare con il
-   dito**. Ogni tessera viene **letta a voce** e inserita nella prima casella
-   vuota; toccando una casella piena la tessera torna nel testo.
-4. Quando le caselle sono piene l'app **verifica da sola**: se è giusto la
-   parola viene **pronunciata**, arriva una stellina e si passa
-   **automaticamente** alla parola successiva; se è sbagliato la parola
-   diventa **rossa**, le caselle si cancellano e la **stessa parola** torna
-   da riprovare, senza stellina.
+2. La parola è mostrata **divisa in sillabe**: manca **una sillaba di due
+   lettere** (es. `TA`, `TE`, `TI`, `TO`, `TU`), che può stare **all'inizio,
+   nel mezzo o alla fine**, non solo alla fine.
+3. Sotto c'è una **lavagna**: il bambino scrive la sillaba **con il dito**
+   e poi preme **✅ CONTROLLA**. L'app legge le lettere disegnate (in locale,
+   senza internet e senza microfono), le mette nella casella mancante e
+   **pronuncia la sillaba riconosciuta**.
+4. Se è giusto la parola diventa **verde**, arriva una stellina, la parola
+   viene **ripetuta** e dopo **2 secondi** si passa da sola alla successiva.
+   Se è sbagliato (o il disegno non è leggibile) la lavagna e la casella si
+   cancellano, la parola diventa **rossa** e la **stessa parola** torna da
+   riprovare, senza stellina.
 5. **🔊 SENTI LA PAROLA** ripete la parola da completare, **🧽 CANCELLA**
-   svuota le caselle, **⏭️ SALTA** cambia parola.
+   svuota la lavagna, **⏭️ SALTA** cambia parola.
 6. La sezione resta **svincolata da lunghezze, livelli e sillabe** dell'Area
-   Genitori: basta una consonante attiva e una sillaba da inserire composta
-   solo da lettere conosciute. L'app preferisce comunque le parole con
-   **poche lettere nuove**.
+   Genitori: basta una consonante attiva. Le uniche sillabe accettate sono
+   le combinazioni di **consonanti conosciute + vocali**, sempre di due
+   lettere. L'app preferisce comunque le parole con **poche lettere nuove**.
 
 ### COLLEGA L'IMMAGINE (novità — NEW-BETA)
 1. Compaiono **8 immagini** di parole che il bambino sa già leggere e, sotto,

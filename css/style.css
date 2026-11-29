@@ -516,53 +516,26 @@ body {
 .word-slots.wrong { animation: shake 0.45s; }
 .word-slots.checking .ws-blank.filled { border-color: #4A90D9; }
 
-/* Sezione "testo": tessere di sillabe da toccare con il dito */
-.text-bank {
-  margin: 10px 0 4px;
-  padding: 10px 12px 12px;
-  background: #FFFDF7;
-  border: 3px solid #F0DDB0;
-  border-radius: 18px;
+/* Lavagna dove il bambino scrive la sillaba con il dito */
+.draw-pad {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 24vh, 190px);
+  background: #fff;
+  border: 4px dashed #B9CBE0;
+  border-radius: 20px;
+  touch-action: none;
+  cursor: crosshair;
+  margin: 6px 0 2px;
 }
-.bank-label {
-  text-align: center;
-  font-size: clamp(14px, 3.6vw, 18px);
-  font-weight: bold;
-  color: #8A6D28;
-  margin-bottom: 8px;
-}
-.bank-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(8px, 2vw, 14px);
-}
-.cp-tile {
-  min-width: clamp(64px, 17vw, 96px);
-  min-height: clamp(54px, 13vw, 74px);
-  padding: 8px 12px;
-  border: 3px solid #B8892E;
-  border-bottom-width: 6px;
-  border-radius: 16px;
-  background: #FFF3CF;
-  color: #5A4516;
-  font-family: inherit;
-  font-size: clamp(24px, 6.5vw, 38px);
-  font-weight: bold;
-  line-height: 1;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform 0.1s, opacity 0.15s;
-}
-.cp-tile:active { transform: translateY(3px); border-bottom-width: 3px; }
-.cp-tile.used {
-  opacity: 0.35;
-  border-color: #C9C9C9;
-  background: #F2F2F2;
-  cursor: default;
-}
-@media (min-width: 640px) {
-  .exercise-card .cp-tile { font-size: 30px; }
+.cp-check { margin: 8px 0 2px; min-height: 70px; }
+
+/* Esito corretto: tutta la parola diventa verde */
+.word-slots.correct .ws-letter,
+.word-slots.correct .ws-blank {
+  color: var(--green-dark);
+  border-color: var(--green-dark);
+  background: #EAF9E1;
 }
 
 .big-word {
