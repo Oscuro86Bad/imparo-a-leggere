@@ -159,20 +159,21 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    lettere** (es. `TA`, `TE`, `TI`, `TO`, `TU`), che può stare **all'inizio,
    nel mezzo o alla fine**, non solo alla fine.
 3. Le due lettere mancanti hanno **due caselle vuote separate**. Sotto c'è
-   una **lavagna**: il bambino scrive la sillaba **con il dito** e preme
-   **✅ CONTROLLA**. L'app legge le lettere disegnate (in locale, senza
-   internet e senza microfono) e le mette nelle due caselle, ma **non dà
-   il giudizio** e **non pronuncia la sillaba**.
-4. Sotto la lavagna ci sono i tasti del **genitore**: **✅ CORRETTO** fa
-   sentire **solo la parola intera**, colora la parola di **verde**, dà una
-   stellina e dopo **2 secondi** passa alla successiva; **🔁 RIPROVA**
-   colora la parola di **rosso**, cancella caselle e lavagna e ripropone
-   la stessa parola; **🧽 CANCELLA** pulisce caselle e lavagna senza
-   giudicare.
-5. **🔊 SENTI LA PAROLA** ripete la parola da completare, **⏭️ SALTA**
-   cambia parola. Nessuna consonante o sillaba viene pronunciata al
-   passaggio da una parola all'altra.
-6. La sezione resta **svincolata da lunghezze, livelli e sillabe** dell'Area
+   una **lavagna**: il bambino scrive la sillaba **con il dito**. L'app
+   **non legge** e **non riconosce** ciò che è stato scritto: le caselle
+   restano vuote e **nessuna sillaba viene pronunciata**.
+4. Sotto la lavagna ci sono **solo i quattro tasti del genitore**:
+   **✅ CONFERMA** fa sentire **solo la parola intera**, colora la parola
+   di **verde**, dà una stellina e dopo **2 secondi** passa alla successiva;
+   **🔁 RIPROVA** colora la parola di **rosso**, cancella la lavagna e
+   ripropone la stessa parola; **🧽 CANCELLA** pulisce la lavagna senza
+   giudicare; **🔊 ASCOLTA** fa sentire la parola da completare.
+   **✅ CONFERMA** è il giudizio del genitore: è lui a leggere la parola
+   scritta dal bambino e a decidere se è corretta.
+   Non ci sono più **CONTROLLA**, **CORRETTO**, **SENTI LA PAROLA** né
+   **SALTA**. Nessuna consonante o sillaba viene pronunciata al passaggio
+   da una parola all'altra.
+5. La sezione resta **svincolata da lunghezze, livelli e sillabe** dell'Area
    Genitori: basta una consonante attiva. Le uniche sillabe accettate sono
    le combinazioni di **consonanti conosciute + vocali**, sempre di due
    lettere. L'app preferisce comunque le parole con **poche lettere nuove**.
@@ -442,13 +443,14 @@ Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
 - `test.html` — motore di generazione: nessuna lettera non abilitata, nessuna combinazione
   non studiata, correttezza reali/inventate, filtro lunghezza, zero esercizi se tutto spento,
   copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
-  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente (129 controlli: anche sillabe mancanti in ogni posizione e tessere del testo).
+  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente, parole rimosse assenti dall'archivio (130 controlli: anche sillabe mancanti in ogni posizione e tessere del testo).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
   controllo delle lettere, CORRETTO con avanzamento automatico in LEGGI E GUARDA, tutte le
   schede dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
   fallback alla sintesi vocale, sillabe mescolate, SENTI LA PAROLA e
-  ASCOLTA LENTO nascosto ma pronto (187 controlli: COMPLETA LA PAROLA con due caselle,
-  giudizio del genitore, nessun audio della sillaba e parole lunghe dentro lo schermo).
+  ASCOLTA LENTO nascosto ma pronto (188 controlli: COMPLETA LA PAROLA con due caselle,
+  solo i quattro tasti del genitore, nessun riconoscimento, nessun audio della sillaba
+  e parole lunghe dentro lo schermo).
 
 Checklist manuale consigliata (2 minuti):
 - [ ] Attiva solo vocali + P: nessuna parola con altre lettere compare.

@@ -516,7 +516,6 @@ body {
   background: #FFEBEE;
 }
 .word-slots.wrong { animation: shake 0.45s; }
-.word-slots.checking .ws-blank.filled { border-color: #4A90D9; }
 
 /* Lavagna dove il bambino scrive la sillaba con il dito */
 .draw-pad {
@@ -530,7 +529,6 @@ body {
   cursor: crosshair;
   margin: 6px 0 2px;
 }
-.cp-check { margin: 8px 0 2px; min-height: 70px; }
 .parent-label {
   text-align: center;
   font-size: clamp(13px, 3.4vw, 17px);
@@ -538,11 +536,6 @@ body {
   color: var(--muted);
   margin: 10px 0 -4px;
 }
-.parent-actions .btn-green { grid-column: span 2; }
-@media (min-width: 560px) {
-  .parent-actions .btn-green { grid-column: auto; }
-}
-
 /* Esito corretto: tutta la parola diventa verde */
 .word-slots.correct .ws-letter,
 .word-slots.correct .ws-blank {

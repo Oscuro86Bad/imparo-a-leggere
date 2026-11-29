@@ -14,11 +14,11 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=12"></script>
-<script src="js/data/words.js?v=29"></script>
+<script src="js/data/words.js?v=30"></script>
 <script src="js/data/sentences.js?v=6"></script>
 <script src="js/data/associations.js?v=9"></script>
-<script src="js/data/audio.js?v=5"></script>
-<script src="js/data/audio-extra.js?v=4"></script>
+<script src="js/data/audio.js?v=6"></script>
+<script src="js/data/audio-extra.js?v=5"></script>
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=25"></script>
 <script>
@@ -415,9 +415,9 @@
   const wanted = [
     'TUTA','TATA','TUTU','TETTO','TATTO','TUTTO','TAPPO','LETTO','LOTO','LUME',
     'MUTA','MOLO','MOTO','MULO','POMATA','TELA','TELE',
-    'OLIO','PIANO','MULINO','NATALE','TANA','LINEA','UMANO','LUMI','TOPINI',
+    'OLIO','PIANO','MULINO','NATALE','TANA','LINEA','UMANO','TOPINI',
     'PINI','NIPOTI','MANINA','TOPOLINA','PANINI','OMINO','PULITI','TONNO',
-    'LETTI','TETTI','TUTTI'
+    'TETTI','TUTTI'
   ];
   const missing = wanted.filter(function (w) { return tPool.indexOf(w) === -1; });
   check('Vocali + M/N/L/T/P: ' + tPool.length + ' parole reali disponibili (mancanti: ' + (missing.join(',') || 'nessuna') + ')',
@@ -866,10 +866,10 @@
     + 'AUTONOMA AUTONOMIA AUTONOMO AUTUNNALE AUTUNNO INTATTA INTELLETTO '
     + 'INTELLETTUALE INTIME INUTILE ITALIANA LAMPIONE LATTEMIELE LETTINO '
     + 'MANETTA MANUALE MENTALE MINIMO MONTANINA MONTELLO NIPOTINO NOTAIO '
-    + 'OMONIMO OTTIMA OTTIMALE OTTIMO PALATINO PALLATA PAMPINO PANETTO '
+    + 'OMONIMO OTTIMA OTTIMALE OTTIMO PALATINO PAMPINO PANETTO '
     + 'PANETTONE PANNOLINO PAPALE PATELLA PENTOLINO PEPITA PIANTINA PITONE '
     + 'PIUMINO PIUMONE PLATANO PULITA PUNTATO PUNTONE TANTINO TAPPETINO '
-    + 'TAPPETO TAPPETTO TELAIO TOILETTE TONNINA TOTALE ULTIMA UNANIME UOMINI').split(' ');
+    + 'TAPPETO TAPPETTO TELAIO TONNINA TOTALE ULTIMA UNANIME UOMINI').split(' ');
   const listMissing = listWanted.filter(function (w) { return listPool.indexOf(w) === -1; });
   check('Unisci le sillabe: parole illustrate delle liste raggiungono il gioco' +
     (listMissing.length ? ' → mancano ' + listMissing.join(',') : ''), listMissing.length === 0);
@@ -885,7 +885,7 @@
     LATTEMIELE:'LAT-TE-MI-E-LE', MANUALE:'MA-NU-A-LE',
     NOTAIO:'NO-TA-IO', PIANTINA:'PI-AN-TI-NA', PIUMINO:'PI-U-MI-NO',
     PLATANO:'PLA-TA-NO', TAPPETTO:'TA-PPE-TTO', TELAIO:'TE-LA-IO',
-    TOILETTE:'TO-I-LET-TE', UOMINI:'UO-MI-NI'
+    UOMINI:'UO-MI-NI'
   };
   const listWrong = Object.keys(listSyll).filter(function (w) {
     const e = IAL.WORDS_BY_KEY[w];
@@ -894,7 +894,17 @@
   check('Unisci le sillabe: sillabazione esatta delle parole aggiunte' +
     (listWrong.length ? ' → ' + listWrong.join(',') : ''), listWrong.length === 0);
   check('Unisci le sillabe: archivio ampliato con le liste (' + IAL.WORDS.length + ')',
-    IAL.WORDS.length >= 2400);
+    IAL.WORDS.length >= 2390);
+
+  // Parole eliminate su richiesta: non devono tornare in nessuna sezione
+  // né nell'archivio audio usato dai testi personalizzati.
+  const bannedWords = 'PALLATA MATE TOILETTE METALLATA METALLATO PALMATA TUPPETO'.split(' ');
+  const stillThere = bannedWords.filter(function (w) {
+    return !!IAL.WORDS_BY_KEY[w] || listPool.indexOf(w) !== -1 || tPool.indexOf(w) !== -1 ||
+      !!(IAL.AUDIO_MAP && IAL.AUDIO_MAP[w]);
+  });
+  check('Parole rimosse: ' + bannedWords.join(', ') + ' assenti da archivio e audio' +
+    (stillThere.length ? ' → ' + stillThere.join(',') : ''), stillThere.length === 0);
 
   out.push('');
   out.push(fail === 0 ? 'TUTTI I TEST SUPERATI (' + pass + ')' : 'TEST FALLITI: ' + fail + ' su ' + (pass + fail));

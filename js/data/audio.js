@@ -1057,7 +1057,6 @@ IAL.AUDIO_MAP = {
   "MASCHERI": "audio/w/mascheri.mp3",
   "MASCHERINA": "audio/w/mascherina.mp3",
   "MASCHERINO": "audio/w/mascherino.mp3",
-  "MATE": "audio/w/mate.mp3",
   "MATINO": "audio/w/matino.mp3",
   "MATITA": "audio/w/matita.mp3",
   "MATITE": "audio/w/matite.mp3",
