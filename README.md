@@ -161,9 +161,11 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 3. Le due lettere mancanti hanno **due caselle vuote separate**. Sotto c'è
    una **lavagna**: il bambino scrive la sillaba **con il dito**. L'app
    **non legge** e **non riconosce** ciò che è stato scritto: le caselle
-   restano vuote e **nessuna sillaba viene pronunciata**.
+   restano vuote finché il genitore non conferma, e **nessuna sillaba viene
+   pronunciata**.
 4. Sotto la lavagna ci sono **solo i quattro tasti del genitore**:
-   **✅ CONFERMA** fa sentire **solo la parola intera**, colora la parola
+   **✅ CONFERMA** mette le **due lettere mancanti corrette** nelle caselle,
+   fa sentire **solo la parola intera**, colora la parola
    di **verde**, dà una stellina e dopo **2 secondi** passa alla successiva;
    **🔁 RIPROVA** colora la parola di **rosso**, cancella la lavagna e
    ripropone la stessa parola; **🧽 CANCELLA** pulisce la lavagna senza
@@ -448,7 +450,7 @@ Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
   controllo delle lettere, CORRETTO con avanzamento automatico in LEGGI E GUARDA, tutte le
   schede dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
   fallback alla sintesi vocale, sillabe mescolate, SENTI LA PAROLA e
-  ASCOLTA LENTO nascosto ma pronto (188 controlli: COMPLETA LA PAROLA con due caselle,
+  ASCOLTA LENTO nascosto ma pronto (189 controlli: COMPLETA LA PAROLA con due caselle,
   solo i quattro tasti del genitore, nessun riconoscimento, nessun audio della sillaba
   e parole lunghe dentro lo schermo).
 

@@ -8,8 +8,9 @@
       L'app NON legge e NON riconosce ciò che è stato scritto.
    4. Il GENITORE legge la parola scritta dal bambino e decide
       con i quattro pulsanti sotto la lavagna:
-      - CONFERMA → si sente SOLO la parola intera, diventa VERDE
-        e dopo 2 secondi si passa alla successiva;
+      - CONFERMA → mette le DUE LETTERE mancanti nelle caselle, fa
+        sentire SOLO la parola intera, diventa VERDE e dopo 2 secondi
+        si passa alla successiva;
       - RIPROVA → parola ROSSA, lavagna cancellata, stessa parola;
       - CANCELLA → pulisce soltanto la lavagna, senza giudicare;
       - ASCOLTA → fa sentire la parola da completare.
@@ -194,19 +195,22 @@ IAL.Complete = (function () {
         slots.appendChild(el('span', { class: 'ws-letter' }, [syl]));
         return;
       }
-      // L'app non riempie le caselle: chi scrive è il bambino, chi decide è il genitore.
+      // Fino al giudizio del genitore le caselle restano vuote: chi scrive
+      // è il bambino. Solo CONFERMA mostra le due lettere corrette.
+      const letters = correct ? (filled[i] || '') : '';
       for (let k = 0; k < 2; k++) {
         slots.appendChild(el('span', {
-          class: 'ws-blank',
+          class: 'ws-blank' + (letters[k] ? ' filled' : ''),
           id: 'cp-b' + i + '-' + k,
-          'aria-label': 'Casella vuota'
-        }, ['']));
+          'aria-label': letters[k] ? 'Lettera mancante' : 'Casella vuota'
+        }, [letters[k] || '']));
       }
     });
   }
 
-  // Il genitore conferma: si sente SOLO la parola intera, la parola
-  // diventa verde e dopo 2 secondi arriva quella successiva.
+  // Il genitore conferma: le due caselle prendono le lettere mancanti
+  // corrette, si sente SOLO la parola intera, la parola diventa verde e
+  // dopo 2 secondi arriva quella successiva.
   function parentConfirm() {
     if (!current || correct) return;
     const ex = current;
@@ -214,6 +218,7 @@ IAL.Complete = (function () {
     IAL.UI.stopSpeech();
     correct = true;
     wrong = false;
+    ex.missing.forEach(function (i, n) { filled[i] = ex.blanks[n] || ''; });
     renderSlots();
     const p = IAL.Store.active();
     IAL.Store.record(p, ex, true);
@@ -233,6 +238,7 @@ IAL.Complete = (function () {
     IAL.UI.stopSpeech();
     wrong = true;
     correct = false;
+    filled = current.parts.map(function () { return null; });
     clearPad();
     renderSlots();   // la parola resta rossa finché il bambino non riscrive
     setMsg('Riprova: scrivi di nuovo le lettere mancanti ✍️', 'try');
@@ -243,6 +249,7 @@ IAL.Complete = (function () {
     clearTimers();
     wrong = false;
     correct = false;
+    filled = current.parts.map(function () { return null; });
     clearPad();
     renderSlots();
     setMsg('Scrivi con il dito la sillaba che manca (due lettere) ✍️ — il genitore ascolta e decide', '');
@@ -278,6 +285,7 @@ IAL.Complete = (function () {
       if (!current || !canvas || !ctx) return false;
       wrong = false;
       correct = false;
+      filled = current.parts.map(function () { return null; });
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.width / dpr;
       const h = canvas.height / dpr;

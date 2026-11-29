@@ -22,7 +22,7 @@
 <script src="js/ui/speech.js?v=13"></script>
 <script src="js/ui/choice.js?v=13"></script>
 <script src="js/ui/listen.js?v=3"></script>
-<script src="js/ui/complete.js?v=10"></script>
+<script src="js/ui/complete.js?v=11"></script>
 <script src="js/ui/link.js?v=1"></script>
 <script src="js/ui/sentences.js?v=6"></script>
 <script src="js/ui/ocr.js?v=14"></script>
@@ -565,6 +565,10 @@
     IAL.Store.active().stats.stars === starsCp + 1);
   check('Completa la parola: CONFERMA pronuncia SOLO la parola completata',
     spokenCp.length === 1 && spokenCp[0] === cpCur.word);
+  check('Completa la parola: CONFERMA mette le due lettere mancanti nelle caselle',
+    IAL.Complete.filledForTest()[cpCur.missing[0]] === cpCur.blanks[0] &&
+    document.querySelectorAll('#cp-slots .ws-blank.filled').length === 2 &&
+    Array.from(document.querySelectorAll('#cp-slots .ws-blank.filled')).map(function (b) { return b.textContent; }).join('') === cpCur.blanks[0]);
   let cpAfter = null;
   for (let i = 0; i < 45; i++) {
     const c = IAL.Complete.currentForTest();
