@@ -4,7 +4,7 @@
  *   una sola ricarica della pagina basta per vedere gli aggiornamenti.
  * - OFFLINE: usa la copia salvata in cache.
  */
-const CACHE_NAME = 'imparo-a-leggere-v57';
+const CACHE_NAME = 'imparo-a-leggere-v58';
 // Cache separata per i file del motore OCR (CDN): non vengono cancellati
 // a ogni aggiornamento dell'app, così la lettura da foto resta offline.
 const VENDOR_CACHE = 'imparo-a-leggere-vendor-v1';
@@ -43,6 +43,10 @@ const ASSETS = [
   './img/mimo.svg',
   './img/magia.svg',
   './img/lago.svg',
+  './img/mattone.svg',
+  './img/lampone.svg',
+  './img/ciliegia.svg',
+  './img/mirtillo.svg',
   './img/merenda.svg',
   './img/pirata.svg',
   './img/tavolo.svg',

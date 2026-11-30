@@ -14,7 +14,7 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=12"></script>
-<script src="js/data/words.js?v=30"></script>
+<script src="js/data/words.js?v=31"></script>
 <script src="js/data/sentences.js?v=6"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=6"></script>
@@ -905,6 +905,27 @@
   });
   check('Parole rimosse: ' + bannedWords.join(', ') + ' assenti da archivio e audio' +
     (stillThere.length ? ' → ' + stillThere.join(',') : ''), stillThere.length === 0);
+
+  // Singolari e plurali: l'immagine deve mostrare UNA cosa sola per i
+  // singolari e più cose per i plurali che la indicano.
+  const extraByKey = {};
+  (IAL.COMPLETE_EXTRA || []).forEach(function (e) { extraByKey[e.w] = e; });
+  function imgOf(w) {
+    const e = IAL.WORDS_BY_KEY[w] || extraByKey[w];
+    return e ? e.img : '';
+  }
+  check('Immagini: MATTONE, MATTONELLA e MATTONINO mostrano un solo mattone',
+    imgOf('MATTONE') === 'img/mattone.svg' &&
+    imgOf('MATTONELLA') === 'img/mattone.svg' &&
+    imgOf('MATTONINO') === 'img/mattone.svg' &&
+    imgOf('MATTONI') === '🧱');
+  check('Immagini: LAMPONE singolo e METALLO distinto da MONETA',
+    imgOf('LAMPONE') === 'img/lampone.svg' &&
+    !!imgOf('METALLO') && imgOf('METALLO') !== imgOf('MONETA'));
+  check('Immagini: CILIEGIA/MIRTILLO singoli e MONETE con due monete',
+    imgOf('CILIEGIA') === 'img/ciliegia.svg' &&
+    imgOf('MIRTILLO') === 'img/mirtillo.svg' &&
+    imgOf('MONETE') === '🪙🪙');
 
   out.push('');
   out.push(fail === 0 ? 'TUTTI I TEST SUPERATI (' + pass + ')' : 'TEST FALLITI: ' + fail + ' su ' + (pass + fail));

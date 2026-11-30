@@ -154,7 +154,9 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 ### COMPLETA LA PAROLA (novità — NEW-BETA)
 1. Compare l'**immagine chiara** di una parola italiana reale e di senso
    compiuto (🍫 CIOCCOLATO, 🍲 PENTOLA, 💡 LAMPIONE…): niente plurali
-   evidenti e niente immagini ambigue come quadrati colorati o simboli.
+   evidenti, un solo oggetto nelle immagini dei singolari (un mattone,
+   un lampone, una ciliegia) e niente immagini ambigue come quadrati
+   colorati o simboli.
 2. La parola è mostrata **divisa in sillabe**: manca **una sillaba di due
    lettere** (es. `TA`, `TE`, `TI`, `TO`, `TU`), che può stare **all'inizio,
    nel mezzo o alla fine**, non solo alla fine.
@@ -445,7 +447,7 @@ Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
 - `test.html` — motore di generazione: nessuna lettera non abilitata, nessuna combinazione
   non studiata, correttezza reali/inventate, filtro lunghezza, zero esercizi se tutto spento,
   copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
-  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente, parole rimosse assenti dall'archivio (130 controlli: anche sillabe mancanti in ogni posizione e tessere del testo).
+  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente, parole rimosse assenti dall'archivio e immagini coerenti per singolari/plurali (133 controlli: anche sillabe mancanti in ogni posizione e tessere del testo).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
   controllo delle lettere, CORRETTO con avanzamento automatico in LEGGI E GUARDA, tutte le
   schede dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e

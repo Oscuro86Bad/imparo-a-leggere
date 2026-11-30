@@ -1,26 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Lampone">
-  <ellipse cx="100" cy="155" rx="60" ry="7" fill="#000" opacity="0.07"/>
+  <ellipse cx="100" cy="154" rx="54" ry="7" fill="#000" opacity="0.08"/>
 
   <!-- foglie e stelo -->
-  <path d="M100 60 Q102 38 112 24" fill="none" stroke="#4e8a3b" stroke-width="6" stroke-linecap="round"/>
-  <path d="M104 44 Q130 30 142 46 Q120 56 104 44 Z" fill="#5aa247" stroke="#3d7432" stroke-width="2"/>
-  <path d="M100 48 Q76 32 64 46 Q84 58 100 48 Z" fill="#6cb556" stroke="#3d7432" stroke-width="2"/>
+  <path d="M100 52 Q102 34 112 20" fill="none" stroke="#4e8a3b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M102 40 Q130 24 146 42 Q122 54 102 40 Z" fill="#5aa247" stroke="#3d7432" stroke-width="2.5"/>
+  <path d="M100 44 Q74 28 58 44 Q82 56 100 44 Z" fill="#6cb556" stroke="#3d7432" stroke-width="2.5"/>
+  <path d="M100 46 Q100 28 108 34 Q112 44 100 52 Z" fill="#77c25f" stroke="#3d7432" stroke-width="2"/>
 
-  <!-- lampone: piccoli frutti rotondi -->
-  <g fill="#d92f55" stroke="#a3183a" stroke-width="2.5">
-    <circle cx="100" cy="72" r="16"/>
-    <circle cx="80" cy="86" r="16"/>
-    <circle cx="120" cy="86" r="16"/>
-    <circle cx="90" cy="110" r="16"/>
-    <circle cx="110" cy="110" r="16"/>
-    <circle cx="100" cy="132" r="15"/>
+  <!-- un solo lampone: corpo conico rosso -->
+  <path d="M62 54
+           C52 88 68 132 100 150
+           C132 132 148 88 138 54
+           C126 46 74 46 62 54 Z"
+        fill="#c72f53" stroke="#991c3a" stroke-width="3"/>
+
+  <!-- drupeole: tanti piccoli acini rotondi, tutti dello stesso frutto -->
+  <g fill="#e24b6d" stroke="#a51f3e" stroke-width="2">
+    <circle cx="78" cy="62" r="8"/>
+    <circle cx="100" cy="60" r="8"/>
+    <circle cx="122" cy="62" r="8"/>
+    <circle cx="66" cy="80" r="8.5"/>
+    <circle cx="88" cy="78" r="8.5"/>
+    <circle cx="110" cy="78" r="8.5"/>
+    <circle cx="132" cy="80" r="8.5"/>
+    <circle cx="62" cy="99" r="8.5"/>
+    <circle cx="84" cy="97" r="8.5"/>
+    <circle cx="106" cy="97" r="8.5"/>
+    <circle cx="128" cy="99" r="8.5"/>
+    <circle cx="70" cy="118" r="8"/>
+    <circle cx="92" cy="116" r="8"/>
+    <circle cx="114" cy="116" r="8"/>
+    <circle cx="130" cy="118" r="8"/>
+    <circle cx="82" cy="134" r="7.5"/>
+    <circle cx="104" cy="134" r="7.5"/>
+    <circle cx="118" cy="134" r="7.5"/>
+    <circle cx="96" cy="146" r="7"/>
   </g>
-  <g fill="#f4768c">
-    <circle cx="95" cy="68" r="4"/>
-    <circle cx="75" cy="82" r="4"/>
-    <circle cx="115" cy="82" r="4"/>
-    <circle cx="85" cy="106" r="4"/>
-    <circle cx="105" cy="106" r="4"/>
-    <circle cx="95" cy="128" r="4"/>
+
+  <!-- riflessi -->
+  <g fill="#ff9fb3" opacity="0.85">
+    <circle cx="75" cy="59" r="2.6"/>
+    <circle cx="85" cy="75" r="2.6"/>
+    <circle cx="103" cy="94" r="2.6"/>
+    <circle cx="110" cy="113" r="2.4"/>
+    <circle cx="88" cy="131" r="2.2"/>
   </g>
 </svg>
