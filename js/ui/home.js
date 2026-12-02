@@ -39,7 +39,7 @@ IAL.Home = (function () {
       ]),
       el('button', { class: 'btn btn-teal btn-block', onclick: function () { IAL.Choice.show(); } }, [
         el('span', { class: 'emoji' }, ['🔍']),
-        el('span', { class: 'txt' }, ['CON COSA INIZIA?', el('span', { class: 'small' }, ['Indovina l'inizio'])])
+        el('span', { class: 'txt' }, ['CON COSA INIZIA?', el('span', { class: 'small' }, ['Indovina l’inizio'])])
       ]),
       el('button', { class: 'btn btn-purple btn-block', onclick: function () { IAL.Custom.show(); } }, [
         el('span', { class: 'emoji' }, ['📝']),
