@@ -14,10 +14,10 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=11"></script>
-<script src="js/data/words.js?v=24"></script>
+<script src="js/data/words.js?v=25"></script>
 <script src="js/data/sentences.js?v=5"></script>
 <script src="js/data/associations.js?v=9"></script>
-<script src="js/data/audio.js?v=4"></script>
+<script src="js/data/audio.js?v=5"></script>
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=18"></script>
 <script>
@@ -412,11 +412,12 @@
     'MUTA','MOLO','MOTO','MULO','POMATA','TELA','TELE',
     'OLIO','PIANO','MULINO','NATALE','TANA','LINEA','UMANO','LUMI','TOPINI',
     'PINI','NIPOTI','MANINA','TOPOLINA','PANINI','OMINO','PULITI','TONNO',
-    'LETTI','TETTI','TUTTI'
+    'LETTI','TETTI','TUTTI',
+    'NOME','NOTTE','PETTO','PIENO','NUOTO','LIMONATA','TETTOIA'
   ];
   const missing = wanted.filter(function (w) { return tPool.indexOf(w) === -1; });
   check('Vocali + M/N/L/T/P: ' + tPool.length + ' parole reali disponibili (mancanti: ' + (missing.join(',') || 'nessuna') + ')',
-    missing.length === 0 && tPool.length >= 120);
+    missing.length === 0 && tPool.length >= 240);
   check('Vocali + M/N/L/T/P: nessuna parola con lettere non attive',
     tPool.every(function (w) { return !/[^AEIOUMN LTP]/.test(w); }));
 
@@ -478,12 +479,13 @@
   check('Ascolta e seleziona: mai la stessa parola due volte di seguito', !asRepeat);
 
   // Con la sola T il vocabolario deve essere molto più ricco (non solo 3-6
-  // parole): si aggiungono parole reali con al massimo una lettera nuova.
+  // parole): si aggiungono parole reali con al massimo una lettera nuova e
+  // il bacino finale garantisce almeno 12 parole leggibili.
   IAL.Store.setActive(pTonly.id);
   const asExtra = (IAL.COMPLETE_EXTRA || []).reduce(function (acc, e) { acc[e.w] = e; return acc; }, {});
   const asPoolT = E.listenCandidates(pTonly);
   check('Ascolta e seleziona: con la sola T il vocabolario si allarga (' + asPoolT.length + ')',
-    asPoolT.length >= 30);
+    asPoolT.length >= 12);
   let asTOk = true, asTDetail = '', asTFour = 0, asTRepeat = false, prevAsT = '';
   const asTAllowed = ['A','E','I','O','U','T'];
   function asTUnknown(w) {

@@ -9,7 +9,7 @@
 <script>try { localStorage.clear(); } catch (e) { /* storage non disponibile */ }</script>
 <script>window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push((e.message || 'errore') + ' @ riga ' + e.lineno + ' | ' + ((e.error && e.error.stack) || '').replace(/\n/g, ' ¦ ')); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push('PROMISE: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });</script>
 <script src="js/config.js?v=11"></script>
-<script src="js/data/words.js?v=24"></script>
+<script src="js/data/words.js?v=25"></script>
 <script src="js/data/sentences.js?v=5"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/state/store.js?v=8"></script>
@@ -333,11 +333,13 @@
   check('Immagini: TAVOLO (tavolo, non sedia) e TUTA (tuta, non maglietta)',
     IAL.WORDS_BY_KEY.TAVOLO.img === 'img/tavolo.svg' &&
     IAL.WORDS_BY_KEY.TUTA.img === 'img/tuta.svg');
-  check('Nuove parole vocali + T / L-P-M-T presenti (TATA, TUTU, TETTO, LETTO…)',
-    ['TATA','TUTU','TETTO','TATTO','TUTTO','TAPPO','LETTO','LOTO','LUME','MUTA','MOLO','MOTORE','POMATA']
+  check('Nuove parole vocali + M/L/T/P/N presenti (TATA, TETTO, NOME, PETTO…)',
+    ['TATA','TUTU','TETTO','TATTO','TUTTO','TAPPO','LETTO','LOTO','LUME','MUTA','MOLO','MOTORE','POMATA',
+      'NOME','NOTTE','PETTO','PIENO','NUOTO','LIMONATA','TETTOIA']
       .every(function (w) { return !!IAL.WORDS_BY_KEY[w]; }));
   check('Nuove parole reali con immagine per LEGGI E GUARDA e DICO LA PAROLA',
-    ['TATA','TUTU','TETTO','TATTO','TAPPO','LETTO','LOTO','LUME','MUTA','MOLO','MOTORE','POMATA']
+    ['TATA','TUTU','TETTO','TATTO','TAPPO','LETTO','LOTO','LUME','MUTA','MOLO','MOTORE','POMATA',
+      'NOME','NOTTE','PETTO','PIENO','NUOTO','LIMONATA','TETTOIA']
       .every(function (w) { return !!IAL.WORDS_BY_KEY[w].img; }));
   check('Immagini: TETTO ha il disegno dedicato', IAL.WORDS_BY_KEY.TETTO.img === 'img/tetto.svg');
   check('Immagini: nuovi disegni dedicati (FARO, FISCHIO, NUTRIA, QUOTA, SUSINA, ZUFOLO, ZIP)',
