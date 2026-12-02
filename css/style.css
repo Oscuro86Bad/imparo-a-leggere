@@ -459,6 +459,37 @@ body {
   letter-spacing: 1px;
   padding: 6px 4px;
 }
+/* Su smartphone Android quattro parole lunghe non devono uscire dalla card:
+   colonne non più strette di 0, testo che va a capo, niente overflow orizzontale. */
+#as-options.choice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  overflow: visible;
+}
+#as-options .choice-btn.word {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 8px;
+  line-height: 1.12;
+  letter-spacing: 0.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  text-align: center;
+}
+@media (max-width: 420px) {
+  /* Su telefoni stretti una colonna: quattro opzioni lunghe restano leggibili
+     e dentro lo schermo; lo scroll verticale dell'app resta disponibile. */
+  #as-options.choice-grid { grid-template-columns: 1fr; }
+  #as-options .choice-btn.word { font-size: clamp(20px, 5.4vw, 26px); }
+}
 .listen-ico {
   font-size: clamp(84px, 26vw, 150px);
   line-height: 1.1;
@@ -481,15 +512,21 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;             /* parole lunghe: va a capo invece di uscire */
   gap: clamp(2px, 0.8vw, 6px);
   margin: 2px 0 2px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
 }
 .word-slots .ws-letter {
   font-size: var(--ws-fs);
   font-weight: bold;
   line-height: 1.05;
   color: var(--primary-dark);
+  max-width: 100%;
+  min-width: 0;
 }
 .word-slots .ws-blank {
   display: inline-flex;
@@ -504,6 +541,13 @@ body {
   font-weight: bold;
   line-height: 1.05;
   color: var(--green-dark);
+  max-width: 100%;
+}
+/* COMPLETA LA PAROLA su smartphone: parole lunghe leggibili e dentro la card. */
+.cp-card .word-slots { max-width: 100%; }
+@media (max-width: 420px) {
+  .cp-card .word-slots { --ws-fs: clamp(20px, 6.2vw, 30px); }
+  .cp-card .word-slots .ws-blank { border-width: 3px; border-radius: 10px; min-width: 1.15em; min-height: 1.25em; }
 }
 .word-slots .ws-blank.filled {
   border: 4px solid var(--green-dark);
