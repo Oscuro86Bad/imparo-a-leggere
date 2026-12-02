@@ -52,7 +52,7 @@ IAL.Home = (function () {
       ]),
       el('button', { class: 'btn btn-brown btn-block', onclick: function () { IAL.Complete.show(); } }, [
         el('span', { class: 'emoji' }, ['✍️']),
-        el('span', { class: 'txt' }, ['COMPLETA LA PAROLA', el('span', { class: 'small' }, ['Scrivi le lettere mancanti'])]),
+        el('span', { class: 'txt' }, ['COMPLETA LA PAROLA', el('span', { class: 'small' }, ['Scrivi la sillaba con il dito'])]),
         el('span', { class: 'new-tag' }, ['NEW'])
       ]),
       el('button', { class: 'btn btn-indigo btn-block', onclick: function () { IAL.Link.show(); } }, [

@@ -21,7 +21,7 @@
     });
   }
 
-  // Precarica in background gli audio delle parole (voce registrata): dopo
+  // Precarica in background tutti gli audio preregistrati: dopo
   // il primo download restano disponibili anche offline. Non blocca l'app e
   // non parte sulle connessioni molto lente o con risparmio dati attivo.
   function warmAudio() {

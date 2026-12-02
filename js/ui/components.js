@@ -56,16 +56,18 @@ IAL.UI = (function () {
   let unlockAudio = null;
   let wordAudio = null;
 
-  // Punteggio delle voci: prima le voci di qualità (Migliorata/Premium/Neural),
-  // poi i nomi italiani femminili più chiari, poi le voci locali. Le voci
-  // "compact" di iOS sono quelle che suonano peggio: finiscono in fondo.
+  // Punteggio delle voci: ElsaNeural è la voce usata per tutti gli audio
+  // preregistrati, quindi ha priorità assoluta quando è installata.
+  // In mancanza di Elsa si ripiega sulle voci italiane di qualità; le
+  // "compact" di iOS finiscono in fondo.
   function voiceScore(v, exact) {
     const name = String(v.name || '');
     const uri = String(v.voiceURI || '');
     const all = name + ' ' + uri;
     let score = exact ? 20 : 0;
+    if (/elsa/i.test(name) || /elsaneural/i.test(uri)) score += 200;
     if (/premium|enhanced|neural|siri/i.test(all)) score += 40;
-    if (/alice|elsa|isabella|federica|serena|giulia|sofia|aurora/i.test(name)) score += 16;
+    if (/alice|isabella|federica|serena|giulia|sofia|aurora/i.test(name)) score += 16;
     if (v.localService) score += 10;
     if (/compact|eloquence|espeak|festival/i.test(all)) score -= 20;
     if (/luca|diego|giuseppe|paolo|matteo/i.test(name)) score += 2;
@@ -152,12 +154,26 @@ IAL.UI = (function () {
 
   let activeSay = null;
 
-  // iOS tende a compitare (lettera per lettera) le parole TUTTE MAIUSCOLE.
-  // Alla sintesi di sistema passiamo il minuscolo: in italiano la pronuncia
-  // non cambia. Le parole dell'archivio usano comunque l'audio registrato.
+  // iOS tende a compitare (lettera per lettera) le parole TUTTE MAIUSCOLE:
+  // alla sintesi di sistema passiamo il minuscolo. Alcune parole però hanno
+  // bisogno dell'accento (PAPA -> papà, BEBE -> bebè, E -> è): senza accento
+  // la voce del dispositivo sbaglia la pronuncia. La mappa arriva da audio.js.
   function spokenText(text) {
     const s = String(text);
-    return s === s.toUpperCase() ? s.toLowerCase() : s;
+    const upper = s === s.toUpperCase();
+    const map = (window.IAL && IAL.PRONOUNCE_MAP) || null;
+    const phrase = /\s/.test(s);
+    return s.split(/(\s+)/).map(function (part) {
+      if (!part || /^\s+$/.test(part)) return part;
+      const m = part.match(/^([A-Za-zÀ-ÖØ-öø-ÿ]+)([^A-Za-zÀ-ÖØ-öø-ÿ]*)$/);
+      if (!m) return upper ? part.toLowerCase() : part;
+      const key = m[1].toUpperCase();
+      const rec = map && map[key];
+      // "E" da sola è il verbo "è" solo dentro una frase: come parola
+      // singola resta la lettera E.
+      if (rec && (key !== 'E' || phrase)) return rec + m[2];
+      return upper ? m[1].toLowerCase() + m[2] : part;
+    }).join('');
   }
 
   // Parole di un testo con la loro posizione in caratteri: serve per
@@ -408,9 +424,10 @@ IAL.UI = (function () {
     });
   }
 
-  // Pronuncia un testo e chiama done() quando ha finito. Le parole reali
-  // usano l'audio preregistrato (voce neurale, chiara anche su iPad); tutto
-  // il resto usa la voce del dispositivo.
+  // Pronuncia un testo e chiama done() quando ha finito. Parole, sillabe e
+  // frasi usano l'audio preregistrato con ElsaNeural (chiaro anche su iPad);
+  // solo i testi non preregistrati (parole personalizzate) ripiegano sulla
+  // sintesi vocale del dispositivo, preferendo Elsa se è installata.
   function say(text, done) {
     if (!text) { if (done) done(); return; }
     const key = String(text).toUpperCase();
@@ -512,6 +529,6 @@ IAL.UI = (function () {
     modal: modal, alertModal: alertModal, confirmModal: confirmModal, closeModal: closeModal,
     toast: toast, starBurst: starBurst, praise: praise, retryMsg: retryMsg,
     rand: rand, pic: pic, say: say, stopSpeech: stopSpeech, speechInfo: speechInfo,
-    wordSpans: wordSpans, readAloud: readAloud
+    wordSpans: wordSpans, readAloud: readAloud, spokenText: spokenText
   };
 })();

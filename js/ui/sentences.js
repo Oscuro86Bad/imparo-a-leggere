@@ -27,37 +27,8 @@ IAL.Sentences = (function () {
     4: 'Frase ricca'
   };
 
-  // Sillabazione italiana semplificata ma corretta sui casi dell'app:
-  // V.CV (MELA → ME LA), VC.CV (PENTOLA → PEN TO LA), V.CCV (MAMMA → MA MMA).
-  function splitSyllables(word) {
-    const w = String(word || '').toUpperCase().replace(/[^A-Z]/g, '');
-    if (!w) return [];
-    function isV(ch) { return 'AEIOU'.indexOf(ch) !== -1; }
-    const out = [];
-    let start = 0;
-    let i = 0;
-    while (i < w.length) {
-      if (!isV(w[i])) { i++; continue; }
-      let j = i;
-      while (j < w.length && isV(w[j])) j++;
-      let end = j;
-      if (j < w.length && !isV(w[j])) {
-        const c1 = w[j];
-        const c2 = j + 1 < w.length ? w[j + 1] : '';
-        if (c2 && c2 === c1) end = j;            // doppia: MA + MMA
-        else if (c2 && !isV(c2)) end = j + 1;    // gruppo: PEN + TO + LA
-        // altrimenti la consonante singola apre la sillaba successiva
-      }
-      out.push(w.slice(start, end));
-      start = end;
-      i = end;
-    }
-    if (start < w.length) {
-      if (out.length) out[out.length - 1] += w.slice(start);
-      else out.push(w.slice(start));
-    }
-    return out.filter(Boolean);
-  }
+  // La sillabazione è condivisa con COMPLETA LA PAROLA (js/config.js).
+  const splitSyllables = function (word) { return IAL.splitSyllables(word); };
 
   function show(opts) {
     opts = opts || {};

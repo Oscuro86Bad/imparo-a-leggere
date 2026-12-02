@@ -408,7 +408,7 @@ IAL.Engine = (function () {
   // scelte restano leggibili.
   function listenCandidates(p) {
     const strict = realWords(p, null, true);
-    if (strict.length >= 12) return strict;
+    if (strict.length >= 30) return strict;
     const letters = enabledLetters(p);
     const consonants = (p.letters && p.letters.consonants) || [];
     if (!consonants.length) return strict;
@@ -432,7 +432,7 @@ IAL.Engine = (function () {
       tiers[n].push(e);
     });
     Object.keys(tiers).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
-      if (out.length >= 12) return;
+      if (out.length >= 30) return;
       tiers[n].forEach(add);
     });
     return out.length >= 2 ? out : strict;
@@ -471,20 +471,72 @@ IAL.Engine = (function () {
   //     attive), perché è quello che il bambino deve tracciare.
   // Le altre lettere della parola possono essere nuove: l'immagine e la voce
   // aiutano, e comunque si preferiscono parole con meno lettere nuove.
+  // Filtro anti-plurali: l'immagine mostra UN oggetto, non più oggetti.
+  // Singolari da cui una parola può derivare come plurale, secondo le
+  // regole ortografiche italiane: PESCHE←PESCA, BUCHI←BUCO, PANI←PANE…
+  // (serve per non scambiare PESCE per il plurale di PESCA).
+  function pluralSingulars(w) {
+    const out = [];
+    function add(s) { if (s && out.indexOf(s) === -1) out.push(s); }
+    if (/I$/.test(w)) {
+      const s = w.slice(0, -1);
+      add(s + 'O'); add(s + 'E');
+      if (/CHI$/.test(w)) add(w.slice(0, -3) + 'CO');
+      if (/GHI$/.test(w)) add(w.slice(0, -3) + 'GO');
+    } else if (/E$/.test(w)) {
+      const s = w.slice(0, -1);
+      if (/CHE$/.test(w)) add(w.slice(0, -3) + 'CA');
+      else if (/GHE$/.test(w)) add(w.slice(0, -3) + 'GA');
+      else if (!/[CG]$/.test(s)) add(s + 'A');
+    }
+    return out;
+  }
+
+  // Singolari italiani che hanno la forma di un plurale: vanno tenuti
+  // (LATTE non è il plurale di LATTA, TELE non è il plurale di TELA…).
+  const AMBIGUOUS_SINGULARS = {
+    LATTE: 1, TELE: 1, TRE: 1, CINE: 1, LENTE: 1,
+    DELLE: 1, MEZZE: 1, SCOPE: 1, VOLE: 1
+  };
+
+  function isPluralForm(w, realSet) {
+    if (AMBIGUOUS_SINGULARS[w]) return false;
+    return pluralSingulars(w).some(function (s) { return !!realSet[s]; });
+  }
+
+  // COMPLETA LA PAROLA propone solo immagini che riconoscono davvero la
+  // parola: niente quadrati colorati, simboli numerici o forme geometriche.
+  const UNCLEAR_IMAGES = {
+    '🟫': 1, '🟥': 1, '🟦': 1, '🟩': 1, '🟨': 1, '🟧': 1, '🟪': 1,
+    '🟤': 1, '🟡': 1, '🟢': 1, '🔵': 1, '🔴': 1, '🟣': 1,
+    '⚪': 1, '⚫': 1, '⬛': 1, '⬜': 1, '🔺': 1, '🔻': 1, '🔢': 1, '💠': 1
+  };
+
+  // Sillabe della parola: quelle già presenti nell'archivio, oppure la
+  // sillabazione condivisa per le voci di COMPLETE_EXTRA.
+  function completeSyllables(e) {
+    const s = e.s && e.s.length ? e.s : IAL.splitSyllables(e.w);
+    return s.length >= 2 && s.join('') === e.w ? s : null;
+  }
+
   function completeWords() {
     const out = [];
     const seen = {};
+    const realSet = {};
     function add(e) {
-      if (!e || !e.w || !e.img || e.w.length < 4) return;
+      if (!e || !e.w || !e.img || UNCLEAR_IMAGES[e.img] || e.w.length < 4) return;
+      if (!completeSyllables(e)) return;
       if (seen[e.w]) return;
       seen[e.w] = true;
+      realSet[e.w] = true;
       out.push(e);
     }
     (IAL.WORDS || []).forEach(add);
     (IAL.COMPLETE_EXTRA || []).forEach(add);
-    // solo parole che finiscono con vocale: le due lettere mancanti restano
-    // leggibili come finale di parola italiana (niente ROBOT, TRAM…)
-    return out.filter(function (e) { return /[AEIOU]$/.test(e.w); });
+    // Solo forme singolari: l'immagine mostra UN oggetto, non più oggetti.
+    // La posizione delle sillabe mancanti è variabile, quindi non serve più
+    // che la parola finisca con una vocale.
+    return out.filter(function (e) { return !isPluralForm(e.w, realSet); });
   }
 
   function completePool(p) {
@@ -495,10 +547,33 @@ IAL.Engine = (function () {
       // 1. la parola deve contenere almeno una consonante attiva
       const used = IAL.lettersOf(e.w);
       if (!used.some(function (ch) { return consonants.indexOf(ch) !== -1; })) return false;
-      // 2. le DUE lettere da scrivere devono essere conosciute: sono quelle
-      //    che il bambino deve tracciare sulla lavagna.
-      return IAL.lettersOf(e.w.slice(-2)).every(function (ch) { return letters.has(ch); });
+      // 2. la sillaba da scrivere con il dito deve essere SEMPRE di due
+      //    lettere (consonante conosciuta + vocale: TA, TE, TI, TO, TU…).
+      const syls = completeSyllables(e);
+      if (!syls || syls.length < 2) return false;
+      return syls.some(function (s) { return isCompleteCv(s, p); });
     });
+  }
+
+  // Sillaba di due lettere scrivibile con il dito: consonante attiva + vocale
+  // attiva (TA, TE, TI, TO, TU…). La vocale deve essere conosciuta: così
+  // l'app può leggere a voce ciò che il bambino ha scritto.
+  function isCompleteCv(syl, p) {
+    if (syl.length !== 2 || IAL.isVowel(syl[0]) || !IAL.isVowel(syl[1])) return false;
+    const letters = enabledLetters(p);
+    return ((p.letters && p.letters.consonants) || []).indexOf(syl[0]) !== -1 &&
+      letters.has(syl[1]);
+  }
+
+  // Tutte le combinazioni consonante + vocale conosciute dal bambino.
+  // Sono le sole sillabe che COMPLETA LA PAROLA può chiedere e pronunciare.
+  function completeCandidates(p) {
+    const vowels = (p.letters && p.letters.vowels) || IAL.CONFIG.VOWELS;
+    const out = [];
+    ((p.letters && p.letters.consonants) || []).forEach(function (c) {
+      vowels.forEach(function (v) { out.push(c + v); });
+    });
+    return out;
   }
 
   // Quante lettere della parola il bambino non ha ancora studiato
@@ -511,14 +586,23 @@ IAL.Engine = (function () {
     return n;
   }
 
+  // UNA sillaba alla volta, sempre di due lettere (consonante conosciuta +
+  // vocale). La posizione ruota tra inizio, mezzo e fine della parola: la
+  // casella non è mai sempre alla fine.
+  const COMPLETE_POSITION_RULES = [
+    function (n) { return 0; },
+    function (n) { return n > 2 ? Math.floor((n - 1) / 2) : 1; },
+    function (n) { return n - 1; }
+  ];
+  let completePosIndex = 0;
+
   function nextComplete(p) {
     const pool = completePool(p);
     if (!pool.length) return null;
     const letters = enabledLetters(p);
     // Preferisce le parole più leggibili: prima quelle fatte solo di lettere
     // conosciute, poi quelle con UNA sola lettera nuova, e così via, finché
-    // non ci sono abbastanza scelte (le due lettere mancanti sono comunque
-    // sempre conosciute).
+    // non ci sono abbastanza scelte (la sillaba da scrivere è sempre nota).
     const tiers = {};
     pool.forEach(function (e) {
       const n = unknownLetters(e, letters);
@@ -537,11 +621,32 @@ IAL.Engine = (function () {
     const entry = pick(finalPool, recent);
     if (!entry) return null;
     remember({ text: entry.w });
+
+    const parts = completeSyllables(entry);
+    const usable = [];
+    parts.forEach(function (syl, i) { if (isCompleteCv(syl, p)) usable.push(i); });
+    if (!usable.length) return null;
+
+    // Prova la posizione desiderata; se quella sillaba non è scrivibile,
+    // passa alla regola successiva (inizio → mezzo → fine).
+    let pos = null;
+    for (let k = 0; k < COMPLETE_POSITION_RULES.length && pos === null; k++) {
+      const want = COMPLETE_POSITION_RULES[(completePosIndex + k) % COMPLETE_POSITION_RULES.length](parts.length);
+      if (usable.indexOf(want) !== -1) pos = want;
+    }
+    completePosIndex++;
+    if (pos === null) pos = usable[0];
+
+    const hidden = parts[pos];
     return {
       kind: 'complete', text: entry.w, word: entry.w, invented: false,
       img: entry.img,
-      prefix: entry.w.slice(0, -2),
-      hidden: entry.w.slice(-2),
+      parts: parts.slice(),
+      missing: [pos],
+      blanks: [hidden],
+      prefix: parts.slice(0, pos).join(''),
+      hidden: hidden,
+      candidates: completeCandidates(p),
       typeLabel: 'Completa la parola'
     };
   }
@@ -588,23 +693,60 @@ IAL.Engine = (function () {
   }
 
   // ---------- UNISCI LE SILLABE ----------
-  // Solo parole reali INTERAMENTE leggibili (stesse regole di LEGGI E GUARDA)
-  // e con 2–4 sillabe: il bambino unisce pezzi che già sa leggere. Nessuna
-  // parola inventata e nessuna lettera nuova può entrare di nascosto.
+  // Parole reali e catene di sillabe dedicate: solo voci INTERAMENTE
+  // leggibili con lettere e sillabe studiate. Nessuna lettera nuova entra
+  // di nascosto. Le voci con almeno 3 sillabe sono privilegiate; quelle
+  // a 2 sillabe restano come fallback per i primissimi passi.
+  // Fino a 6 sillabe: così entrano MATEMATICA, MATEMATICO e INTELLETTUALE.
+  function canShowBlendSyllable(p, syl, letters) {
+    // Due vocali attive (es. IA) si leggono senza studio aggiuntivo.
+    const chars = IAL.lettersOf(syl);
+    if (syl.length <= 2 && chars.length === syl.length &&
+        chars.every(function (ch) { return letters.has(ch); }) &&
+        chars.every(function (ch) { return IAL.isVowel(ch); })) return true;
+    return canShowSyllable(p, syl, letters);
+  }
+
+  function canShowBlendEntry(p, entry, letters) {
+    letters = letters || enabledLetters(p);
+    return IAL.lettersOf(entry.w).every(function (ch) { return letters.has(ch); }) &&
+      entry.s.every(function (syl) { return canShowBlendSyllable(p, syl, letters); });
+  }
+
   function blendPool(p) {
-    return realWords(p, null, true).filter(function (entry) {
-      return entry.s && entry.s.length >= 2 && entry.s.length <= 4;
+    const letters = enabledLetters(p);
+    // Qui la regola è più larga che nelle altre sezioni: le sillabe di sole
+    // vocali (AU, IO, UO…) non vanno studiate, quindi USIAMO canShowBlendEntry
+    // invece del filtro rigido di realWords.
+    const real = IAL.WORDS.filter(function (entry) {
+      return entry.s && entry.s.length >= 2 && entry.s.length <= 6 &&
+        canShowBlendEntry(p, entry, letters);
     });
+    // IAL.BLEND_WORDS è vuoto: UNISCI LE SILLABE usa solo parole reali.
+    // Il filtro resta per eventuali catene future di parole italiane vere.
+    const chains = (IAL.BLEND_WORDS || []).filter(function (entry) {
+      return entry.s && entry.s.length >= 2 && entry.s.length <= 6 &&
+        !!IAL.WORDS_BY_KEY[entry.w] && canShowBlendEntry(p, entry, letters);
+    });
+    return real.concat(chains);
+  }
+
+  // Parole complesse: almeno tre sillabe. Se il profilo non ne ha ancora,
+  // nextBlend ricade sulle parole a due sillabe senza lasciare la sezione vuota.
+  function complexBlendPool(p) {
+    return blendPool(p).filter(function (entry) { return entry.s.length >= 3; });
   }
 
   const recentBlends = [];
 
   function nextBlend(p) {
-    const pool = blendPool(p);
-    if (!pool.length) return null;
-    const fresh = pool.filter(function (e) { return recentBlends.indexOf(e.w) === -1; });
-    const list = fresh.length ? fresh : pool;
-    const entry = list[Math.floor(Math.random() * list.length)];
+    const full = blendPool(p);
+    if (!full.length) return null;
+    const complex = complexBlendPool(p);
+    const list = complex.length ? complex : full;
+    const fresh = list.filter(function (e) { return recentBlends.indexOf(e.w) === -1; });
+    const candidates = fresh.length ? fresh : list;
+    const entry = candidates[Math.floor(Math.random() * candidates.length)];
     recentBlends.push(entry.w);
     if (recentBlends.length > 12) recentBlends.shift();
     return {
@@ -648,6 +790,7 @@ IAL.Engine = (function () {
     listenCandidates: listenCandidates,
     nextComplete: nextComplete,
     completePool: completePool,
+    completeCandidates: completeCandidates,
     completeWords: completeWords,
     makeInvented: makeInvented,
     sentenceCap: sentenceCap,
@@ -655,6 +798,7 @@ IAL.Engine = (function () {
     sentencePool: sentencePool,
     nextSentence: nextSentence,
     blendPool: blendPool,
+    complexBlendPool: complexBlendPool,
     nextBlend: nextBlend,
     availability: availability
   };

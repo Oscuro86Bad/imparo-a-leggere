@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Mattone">
+  <ellipse cx="100" cy="148" rx="66" ry="8" fill="#000" opacity="0.08"/>
+
+  <!-- un solo mattone, visto di tre quarti -->
+  <polygon points="30,62 48,44 178,44 160,62" fill="#d9775b" stroke="#93402e" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="160,62 178,44 178,110 160,128" fill="#a84a37" stroke="#853426" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="30" y="62" width="130" height="66" rx="5" fill="#c15c45" stroke="#93402e" stroke-width="4"/>
+
+  <!-- luce sulla faccia frontale -->
+  <path d="M42 72 H148" fill="none" stroke="#e78d74" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="58" cy="94" r="3" fill="#9e4634" opacity="0.55"/>
+  <circle cx="80" cy="110" r="3" fill="#9e4634" opacity="0.55"/>
+  <circle cx="128" cy="86" r="3" fill="#9e4634" opacity="0.55"/>
+</svg>

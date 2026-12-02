@@ -93,6 +93,40 @@ IAL.isVowel = function (ch) {
   return IAL.CONFIG.VOWELS.indexOf(ch) !== -1;
 };
 
+// Sillabazione italiana semplificata ma corretta sui casi dell'app:
+// V.CV (MELA → ME LA), VC.CV (PENTOLA → PEN TO LA), V.CCV (MAMMA → MA MMA).
+// È usata da LEGGI LA FRASE e da COMPLETA LA PAROLA per le voci dell'archivio
+// che non hanno già il campo `s`.
+IAL.splitSyllables = function (word) {
+  const w = String(word || '').toUpperCase().replace(/[^A-Z]/g, '');
+  if (!w) return [];
+  function isV(ch) { return IAL.isVowel(ch); }
+  const out = [];
+  let start = 0;
+  let i = 0;
+  while (i < w.length) {
+    if (!isV(w[i])) { i++; continue; }
+    let j = i;
+    while (j < w.length && isV(w[j])) j++;
+    let end = j;
+    if (j < w.length && !isV(w[j])) {
+      const c1 = w[j];
+      const c2 = j + 1 < w.length ? w[j + 1] : '';
+      if (c2 && c2 === c1) end = j;            // doppia: MA + MMA
+      else if (c2 && !isV(c2)) end = j + 1;    // gruppo: POR + TA
+      // altrimenti la consonante singola apre la sillaba successiva
+    }
+    out.push(w.slice(start, end));
+    start = end;
+    i = end;
+  }
+  if (start < w.length) {
+    if (out.length) out[out.length - 1] += w.slice(start);
+    else out.push(w.slice(start));
+  }
+  return out.filter(Boolean);
+};
+
 // Tutte le lettere usate da una parola/sillaba
 IAL.lettersOf = function (text) {
   const out = [];

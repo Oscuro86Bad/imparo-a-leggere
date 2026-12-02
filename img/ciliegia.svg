@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Ciliegia">
+  <ellipse cx="100" cy="154" rx="46" ry="7" fill="#000" opacity="0.08"/>
+
+  <!-- stelo e foglia -->
+  <path d="M100 78 C104 54 116 34 132 22" fill="none" stroke="#6b8f3f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M124 44 Q150 24 166 38 Q146 56 124 44 Z" fill="#6cb556" stroke="#3d7432" stroke-width="2.5"/>
+
+  <!-- una sola ciliegia -->
+  <circle cx="100" cy="112" r="42" fill="#c62839" stroke="#8e1220" stroke-width="4"/>
+  <path d="M70 96 Q78 78 96 74" fill="none" stroke="#f07a86" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="80" cy="96" r="5" fill="#ffb3ba" opacity="0.8"/>
+</svg>

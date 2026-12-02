@@ -71,15 +71,16 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    **MAMMA**. Non sono mai disegnati già in fila nell'ordine corretto.
 2. Le doppie compaiono solo se attivate nell'Area Genitori: con vocali + P/M/N/L/T
    si uniscono parole come `ME + LA = MELA`, `PA + NE = PANE`, `LU + NA = LUNA`.
-3. Vengono usate **solo parole reali interamente leggibili**, con 2–4 sillabe già
-   studiate: nessuna parola inventata e nessuna lettera nuova può entrare di nascosto.
+3. Vengono usate **solo parole reali interamente leggibili**, con 2–6 sillabe già
+   studiate (anche dittonghi come `AU`, `IO`, `UO`, che non richiedono studio
+   aggiuntivo): nessuna parola inventata e nessuna lettera nuova può entrare di nascosto.
 4. Se l'ordine è sbagliato non c'è una X rossa: i riquadri si scuotono piano e
    compare un suggerimento gentile («Prima MA, poi MMA»). Si riprova senza penalty;
    il riquadro già scelto resta evidenziato, così il bambino vede cosa manca.
 5. Il pulsante **🔊 SENTI LA PAROLA** pronuncia sempre **la parola intera da
    comporre** (non la sola prossima sillaba), così il bambino sa cosa ricostruire.
    A fusione completata la parola viene **pronunciata** con l'audio preregistrato,
-   compare l'immagine come premio (se disponibile) e arriva una stellina.
+   compare l'immagine come premio (se disponibile) e arriva una stellina; finita la voce si passa **da sola alla parola successiva**.
 6. **🔄 NUOVA** passa a un'altra parola; l'anti-ripetizione evita il ripetersi
    della stessa parola due volte di seguito.
 
@@ -90,7 +91,10 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 4. Solo parole che la bambina può leggere con le **lettere e le sillabe conosciute**.
 5. Sezione **svincolata dalla lunghezza** selezionata nell'Area Genitori; mai la
    stessa parola due volte di seguito.
-6. Dopo **CORRETTO** la parola viene **pronunciata** insieme al disegno.
+6. Dopo **CORRETTO** la parola viene **pronunciata** insieme al disegno e,
+   finita la voce, si passa **da sola alla successiva** (niente tasto AVANTI).
+7. Le parole lunghe si **rimpiccioliscono automaticamente** per restare dentro
+   lo schermo anche su smartphone.
 
 ### DICO LA PAROLA
 1. Compare **una parola completa reale** (mai sillabe) → il bambino la legge
@@ -114,7 +118,8 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 6. Se il microfono non è disponibile (es. iPhone/iPad con Safari), il genitore
    conferma con i pulsanti ✅ / ❌.
 7. Sezione **svincolata dalla lunghezza** selezionata nell'Area Genitori: valgono
-   solo le lettere e le sillabe conosciute.
+   solo le lettere e le sillabe conosciute. Le parole lunghe si adattano
+   automaticamente alla larghezza dello schermo.
 
 ### VEDI E SCEGLI
 1. Compare **solo l'immagine** della parola (senza scriverla), es. ⚽.
@@ -147,23 +152,35 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    l'esercizio non si esaurisce in tre parole.
 
 ### COMPLETA LA PAROLA (novità — NEW-BETA)
-1. Compare l'**immagine** di una parola reale e più lunga (es. 🍞 PANE),
-   scritta però **senza le ultime due lettere**: si vedono le lettere che
-   restano e **due spazi vuoti**.
-2. Il bambino **scrive le due lettere mancanti con il dito** sulla lavagna
-   (canvas) qui sotto: è il "campo di scrittura" a mano libera.
-3. **✅ HO SCRITTO** mostra le lettere giuste negli spazi: il bambino
-   confronta ciò che ha scritto e conferma con **✅ È GIUSTO** (stellina,
-   parola pronunciata e passaggio automatico) oppure **🔁 RIPROVO**
-   (si cancella la lavagna e si riscrive la stessa parola).
-4. **🧽 CANCELLA** pulisce la lavagna, **⏭️ SALTA** cambia parola.
-5. La sezione è **svincolata da lunghezze, livelli e sillabe** dell'Area
-   Genitori: le parole possono essere lunghe e ricche (TAZZINA, TELEVISORE,
-   CIOCCOLATO, MARTELLO, TETTOIA…). I vincoli sono due: la parola contiene
-   **almeno una consonante attiva** e le **due lettere da scrivere** sono
-   sempre tra quelle conosciute (vocali + consonanti attive), così il bambino
-   può davvero tracciarle. L'app preferisce comunque le parole con **poche
-   lettere nuove** (prima quelle note, poi con una sola lettera nuova…).
+1. Compare l'**immagine chiara** di una parola italiana reale e di senso
+   compiuto (🍫 CIOCCOLATO, 🍲 PENTOLA, 💡 LAMPIONE…): niente plurali
+   evidenti, un solo oggetto nelle immagini dei singolari (un mattone,
+   un lampone, una ciliegia) e niente immagini ambigue come quadrati
+   colorati o simboli.
+2. La parola è mostrata **divisa in sillabe**: manca **una sillaba di due
+   lettere** (es. `TA`, `TE`, `TI`, `TO`, `TU`), che può stare **all'inizio,
+   nel mezzo o alla fine**, non solo alla fine.
+3. Le due lettere mancanti hanno **due caselle vuote separate**. Sotto c'è
+   una **lavagna**: il bambino scrive la sillaba **con il dito**. L'app
+   **non legge** e **non riconosce** ciò che è stato scritto: le caselle
+   restano vuote finché il genitore non conferma, e **nessuna sillaba viene
+   pronunciata**.
+4. Sotto la lavagna ci sono **solo i quattro tasti del genitore**:
+   **✅ CONFERMA** mette le **due lettere mancanti corrette** nelle caselle,
+   fa sentire **solo la parola intera**, colora la parola
+   di **verde**, dà una stellina e dopo **2 secondi** passa alla successiva;
+   **🔁 RIPROVA** colora la parola di **rosso**, cancella la lavagna e
+   ripropone la stessa parola; **🧽 CANCELLA** pulisce la lavagna senza
+   giudicare; **🔊 ASCOLTA** fa sentire la parola da completare.
+   **✅ CONFERMA** è il giudizio del genitore: è lui a leggere la parola
+   scritta dal bambino e a decidere se è corretta.
+   Non ci sono più **CONTROLLA**, **CORRETTO**, **SENTI LA PAROLA** né
+   **SALTA**. Nessuna consonante o sillaba viene pronunciata al passaggio
+   da una parola all'altra.
+5. La sezione resta **svincolata da lunghezze, livelli e sillabe** dell'Area
+   Genitori: basta una consonante attiva. Le uniche sillabe accettate sono
+   le combinazioni di **consonanti conosciute + vocali**, sempre di due
+   lettere. L'app preferisce comunque le parole con **poche lettere nuove**.
 
 ### COLLEGA L'IMMAGINE (novità — NEW-BETA)
 1. Compaiono **8 immagini** di parole che il bambino sa già leggere e, sotto,
@@ -199,10 +216,12 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 4. **Lunghezza e difficoltà crescono con le consonanti conosciute**: con 1
    consonante fino a 3 parole (livello 1); con 2–3 consonanti fino a 4 parole;
    con 4–5 fino a 5; con 6 fino a 6; con 7 o più fino a 9 parole e livello 4.
-5. L'archivio contiene **1597 frasi** (`js/data/sentences.js`): 337 brevi
-   (livello 1), 607 facili (livello 2), 402 più lunghe (livello 3) e 251
+5. L'archivio contiene **1857 frasi** (`js/data/sentences.js`): 419 brevi
+   (livello 1), 727 facili (livello 2), 460 più lunghe (livello 3) e 251
    ricche (livello 4). Le 1400 frasi storiche sono state conservate e si
-   aggiungono le 197 frasi chieste dall'utente (142 nuove dopo le prime 55).
+   aggiungono 457 frasi chieste dall'utente in quattro blocchi (55 + 142 + 178 + 82
+   nuove). 80 del terzo blocco usano solo vocali + L/M/T/P: con queste
+   consonanti attive sono leggibili 116 frasi in totale.
    Ogni consonante, H e Q comprese, compare in almeno
    60 frasi. Niente virgole tra le parole, nessuna vignetta e nessun campo
    `e`/immagine nei dati. Le frasi sono generate da lessico e modelli
@@ -260,26 +279,31 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 - Dopo ogni risposta corretta l'app **pronuncia la parola** e poi passa alla
   successiva (in LEGGI E GUARDA la pronuncia accompagna il disegno).
 - Ogni sezione con le parole ha anche il pulsante **🔊 SENTI** per riascoltare.
-- **Le parole reali usano un audio preregistrato** con una voce neurale italiana
-  (485 parole, ~5 MB): è chiaro anche su iPhone/iPad, dove Safari spesso espone
-  solo le voci "compact" robotiche. Gli audio sono file MP3 in `audio/w/`,
-  elencati in `js/data/audio.js`.
-- **Sillabe, parole inventate e parole personalizzate** usano la voce del
-  dispositivo (non ha senso registrarle tutte): l'app sceglie la voce italiana
-  migliore disponibile e pronuncia il testo in minuscolo (su iOS le parole tutte
-  maiuscole vengono a volte compitate lettera per lettera).
-- Se un audio manca o il browser blocca la riproduzione, l'app ripiega in
-  automatico sulla sintesi vocale: l'esercizio non si blocca mai.
+- **Tutti i testi dell'app usano un audio preregistrato con un'unica voce**,
+  `it-IT-ElsaNeural` alla velocità `-30%`: 2252 parole in `audio/w/` (manifest
+  `js/data/audio.js`) più 2906 fra sillabe, coppie di vocali, frasi e parole degli
+  esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
+  da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
+  spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
+- **Parole con l'accento**: l'app scrive tutto in maiuscolo, ma alcune parole
+  vanno pronunciate con l'accento (PAPA → papà, META → metà, CAFFE → caffè,
+  PRINCIPI → prìncipi, COMPITI → cómpiti…). La tabella `SPOKEN` in
+  `tools/generate_audio.py` registra la forma corretta; `IAL.PRONOUNCE_MAP` in
+  `js/data/audio.js` viene applicata anche alle frasi preregistrate, così `PAPA`,
+  `BEBE` e la `E` del verbo (→ è) suonano giusti.
+- **Cache busting**: ogni audio rigenerato ha un `?v=<hash>` nel manifesto: il
+  browser scarica solo i file cambiati, senza invalidare tutta la cache audio.
+- **Fallback**: se un audio manca (per esempio una parola personalizzata appena
+  scritta dal genitore) o il browser blocca la riproduzione, l'app ripiega sulla
+  sintesi vocale: l'esercizio non si blocca mai. In quel caso l'app preferisce
+  comunque Elsa, se è installata, e pronuncia il testo in minuscolo.
 - **Offline**: gli audio vengono scaricati in background dopo il primo avvio e
   conservati in una cache separata (`imparo-a-leggere-audio-v1`) che non viene
   cancellata dagli aggiornamenti dell'app.
 - Se non si sente nulla: alzare il volume dei **contenuti multimediali**,
   togliere il **silenzioso** (su iPhone è l'interruttore laterale).
 - Nell'**Area Genitori → Esercizi** c'è **🔊 Prova la voce**: pronuncia una parola
-  registrata e mostra quale voce del dispositivo è in uso per le sillabe.
-- Su iPhone/iPad si possono migliorare anche le sillabe scaricando una voce
-  **Migliorata** o **Premium**: *Impostazioni → Accessibilità → Contenuto letto →
-  Voci → Italiano*.
+  registrata e mostra il nome della voce di sistema usata solo come fallback.
 
 ### AREA GENITORI (protetta da PIN opzionale a 4 cifre)
 - **Profili**: profili multipli indipendenti, modifica, eliminazione.
@@ -311,10 +335,11 @@ Nessuna parola casuale: il motore verifica **prima** di proporre qualunque eserc
    **solo con sillabe studiate** e se per caso coincidono con una parola reale
    dell'archivio vengono classificate come reali (es. PUMA).
 
-Archivio incluso: **2136 parole italiane reali, tutte con immagine**, più 172 parole
-aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Con le sole vocali e le consonanti
-**M, N, L, T, P** sono disponibili **243 parole reali illustrate**, tra cui OLIO, PIANO,
-MULINO, NATALE, NOME, NOTTE, PETTO, PIENO, NUOTO, LIMONATA e TETTOIA. Tutte le **74 combinazioni
+Archivio incluso: **2464 parole italiane reali**, di cui **2226 con immagine**, più 172 parole
+aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Un blocco curato di 20 parole
+(OLIO, PIANO, MULINO, NATALE, TANA, LINEA, UMANO, LUMI, TOPINI, PINI, NIPOTI,
+MANINA, TOPOLINA, PANINI, OMINO, PULITI, TONNO, LETTI, TETTI, TUTTI) dà più varietà
+quando sono attivate solo le vocali e le consonanti **M, N, L, T, P**. Tutte le **74 combinazioni
 consonante+vocale** (Q incluso) hanno almeno una parola illustrata e una parola che inizia
 con quella sillaba. Le combinazioni più rare sono coperte da
 parole concrete: QUOTA (QUO), QUI (QUI), QUESTO (QUE), VULCANO (VU), ZIA/ZIO/ZIBIBBO (ZI).
@@ -322,13 +347,13 @@ parole concrete: QUOTA (QUO), QUI (QUI), QUESTO (QUE), VULCANO (VU), ZIA/ZIO/ZIB
 Il vocabolario esteso proviene dalle annotazioni CLDR italiane (emoji validate con `pyphen`
 e le regole sillabiche del motore), con inflessioni reali attestate da `wordfreq`.
 
-Ogni parola illustrata ha il suo **MP3 preregistrato** (2325 voci in `audio/w/`, manifesto
-`js/data/audio.js`): la voce neurale è sempre disponibile anche offline, senza ricorrere alla
+Ogni parola illustrata ha il suo **MP3 preregistrato** (2324 voci nel manifesto
+`js/data/audio.js`; 2325 MP3 in `audio/w/`): la voce neurale è sempre disponibile anche offline, senza ricorrere alla
 sintesi vocale del dispositivo.
 
-Per **LEGGI LA FRASE** l'archivio aggiunge **1597 frasi italiane compiute** in
-`js/data/sentences.js`: 337 brevi (livello 1), 607 facili (livello 2),
-402 più lunghe (livello 3) e 251 ricche (livello 4). Ogni frase richiede solo
+Per **LEGGI LA FRASE** l'archivio aggiunge **1857 frasi italiane compiute** in
+`js/data/sentences.js`: 419 brevi (livello 1), 727 facili (livello 2),
+460 più lunghe (livello 3) e 251 ricche (livello 4). Ogni frase richiede solo
 lettere già attivate, vocali comprese (H come consonante), e non contiene
 immagini. Le frasi non hanno MP3 dedicati: la lettura usa la voce del
 dispositivo, mentre le singole parole dell'archivio restano preregistrate.
@@ -346,9 +371,10 @@ IMPARO A LEGGERE/
 ├── js/
 │   ├── config.js           # alfabeto, sillabe, livelli, messaggi
 │   ├── data/words.js       # archivio parole reali (con immagini)
-│   ├── data/sentences.js   # 1597 frasi compiute, senza immagini
+│   ├── data/sentences.js   # 1857 frasi compiute, senza immagini
 │   ├── data/associations.js# associazioni sillaba→parola→immagine
 │   ├── data/audio.js       # elenco parole → audio preregistrato
+│   ├── data/audio-extra.js # sillabe, frasi e testi aggiuntivi → audio preregistrato
 │   ├── state/store.js      # profili, impostazioni, progressi (localStorage)
 │   ├── engine/generator.js # motore di generazione con controlli didattici
 │   ├── ui/*.js             # schermate: home, lettura, leggi e guarda, area genitori, parole personalizzate
@@ -356,11 +382,13 @@ IMPARO A LEGGERE/
 │   ├── ui/sentences.js     # LEGGI LA FRASE + ASCOLTA LENTO (solo testo, evidenziatore)
 │   ├── ui/ocr.js           # lettura parole da FOTO (Tesseract.js, tutto in locale)
 │   └── app.js              # avvio
-├── audio/w/                # 2325 MP3 preregistrati (voce neurale italiana)
+├── audio/w/                # 2325 MP3 parole (voce it-IT-ElsaNeural)
+├── audio/extra/            # sillabe, frasi e testi aggiuntivi (stessa voce)
 ├── icons/                  # icone (generate con scripts/make-icon.ps1)
 ├── img/                    # disegni delle parole (SVG: mimo, magia, lago, merenda, pirata)
 ├── scripts/make-icon.ps1   # rigenera le icone (Windows, senza dipendenze)
 ├── tools/generate_audio.py # rigenera gli audio delle parole (edge-tts)
+├── tools/generate_extra_audio.py # rigenera sillabe, frasi e testi aggiuntivi
 ├── tools/generate_sentences.py # rigenera l'archivio frasi (lessico curato)
 ├── tools/audio-words.txt   # elenco delle parole da registrare
 ├── supabase/schema.sql     # schema database online (opzionale, vedi sotto)
@@ -418,13 +446,15 @@ Il progetto è già predisposto: schema completo, separazione netta tra dati
 Due pagine di collaudo automatico (apribili da browser, anche da `file://`):
 - `test.html` — motore di generazione: nessuna lettera non abilitata, nessuna combinazione
   non studiata, correttezza reali/inventate, filtro lunghezza, zero esercizi se tutto spento,
-  copertura di tutte le 74 sillabe CV e audio preregistrato di tutte le parole illustrate
-  (114 controlli).
+  copertura di tutte le 74 sillabe CV, audio uniforme per sillabe/frasi e solo parole
+  reali in UNISCI LE SILLABE, COMPLETA LA PAROLA senza plurali evidenti, parole delle liste illustrate raggiungibili nel gioco e sillabate correttamente, parole rimosse assenti dall'archivio e immagini coerenti per singolari/plurali (133 controlli: anche sillabe mancanti in ogni posizione e tessere del testo).
 - `uitest.html` — interfaccia completa: creazione profilo, 30 esercizi in SOLO LETTURA con
-  controllo delle lettere, ciclo CORRETTO/AVANTI in LEGGI E GUARDA, tutte le schede
-  dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
+  controllo delle lettere, CORRETTO con avanzamento automatico in LEGGI E GUARDA, tutte le
+  schede dell'Area Genitori, PIN, stelline e statistiche, uso dell'audio preregistrato e
   fallback alla sintesi vocale, sillabe mescolate, SENTI LA PAROLA e
-  ASCOLTA LENTO nascosto ma pronto (174 controlli).
+  ASCOLTA LENTO nascosto ma pronto (189 controlli: COMPLETA LA PAROLA con due caselle,
+  solo i quattro tasti del genitore, nessun riconoscimento, nessun audio della sillaba
+  e parole lunghe dentro lo schermo).
 
 Checklist manuale consigliata (2 minuti):
 - [ ] Attiva solo vocali + P: nessuna parola con altre lettere compare.
@@ -455,7 +485,12 @@ Checklist manuale consigliata (2 minuti):
      riscrive `js/data/audio.js`.
   Voce predefinita: `it-IT-ElsaNeural`, velocità `-30%` (si può cambiare con
   `--voice` e `--rate`). Se gli audio cambiano, aggiorna `AUDIO_CACHE` in
-  `sw.js` (es. `imparo-a-leggere-audio-v2`) per farli riscaricare.
+  `sw.js` e `CACHE` in `js/app.js` (es. `imparo-a-leggere-audio-v2`).
+- **Rigenerare gli audio di sillabe e frasi** (dopo aver aggiunto frasi o
+  sillabe): `python tools/generate_extra_audio.py` crea gli MP3 mancanti in
+  `audio/extra/` e riscrive `js/data/audio-extra.js`, usando la stessa voce
+  ElsaNeural. I file già presenti non vengono toccati; per forzarne alcuni:
+  `python tools/generate_extra_audio.py --redo "PA,CHI E?"`.
 - **Funzionalità presenti**: pronuncia con audio preregistrato + sintesi vocale
   come riserva, riconoscimento vocale della lettura in **DICO LA PAROLA**
   (Web Speech API).
