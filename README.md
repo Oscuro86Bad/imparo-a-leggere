@@ -335,7 +335,7 @@ Nessuna parola casuale: il motore verifica **prima** di proporre qualunque eserc
    **solo con sillabe studiate** e se per caso coincidono con una parola reale
    dell'archivio vengono classificate come reali (es. PUMA).
 
-Archivio incluso: **2464 parole italiane reali**, di cui **2226 con immagine**, più 172 parole
+Archivio incluso: **2464 parole italiane reali**, di cui **2229 con immagine**, più 172 parole
 aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Un blocco curato di 20 parole
 (OLIO, PIANO, MULINO, NATALE, TANA, LINEA, UMANO, LUMI, TOPINI, PINI, NIPOTI,
 MANINA, TOPOLINA, PANINI, OMINO, PULITI, TONNO, LETTI, TETTI, TUTTI) dà più varietà
