@@ -359,7 +359,7 @@
     const c = E.nextChoice(p, { lengths: [2,3,4,5,6] });
     if (c && !E.canShowSyllable(p, c.syllable, E.enabledLetters(p))) { sylOnly = false; break; }
   }
-  check('Solo sillabe: SOLO LETTURA mostra solo sillabe, VEDI E SCEGLI resta valido', sylOnly);
+  check('Solo sillabe: SOLO LETTURA mostra solo sillabe, CON COSA INIZIA? resta valido', sylOnly);
   check('Solo sillabe: LEGGI E GUARDA mostra comunque parole complete con immagine', mWords);
   check('Solo sillabe: DICO LA PAROLA mostra comunque parole complete', spWords);
 

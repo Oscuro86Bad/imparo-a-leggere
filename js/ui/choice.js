@@ -1,5 +1,5 @@
 /* ============================================================
-   IMPARO A LEGGERE — MODO D: VEDI E SCEGLI
+   IMPARO A LEGGERE - MODO D: CON COSA INIZIA?
    1. Compare l'immagine della parola (senza scriverla).
    2. Sotto, scelta multipla: l'inizio della parola (prime
       due lettere) tra 2–4 opzioni.
@@ -49,7 +49,7 @@ IAL.Choice = (function () {
 
     IAL.UI.renderScreen([
       topbar,
-      el('h1', { class: 'app-title' }, ['VEDI E SCEGLI']),
+      el('h1', { class: 'app-title' }, ['CON COSA INIZIA?']),
       card,
       el('p', { class: 'progress-note', id: 'vc-note' }, ['']),
       el('button', { class: 'btn btn-soft btn-block', style: 'margin-top:10px', onclick: function () { hide(); IAL.Home.show(); } }, ['🏠 TORNA AL MENU'])

@@ -28,7 +28,7 @@ inventate, associazione parola-immagine.
    sillabe (PA, PE, PI…): se serve, in **Combinazioni** togli quelle non ancora
    studiate o attiva strutture speciali (doppie, gruppi, GN, GLI…).
 5. Il bambino usa **SOLO LETTURA**, **UNISCI LE SILLABE**, **LEGGI E GUARDA**, **DICO LA PAROLA**,
-   **VEDI E SCEGLI**, **ASCOLTA E SELEZIONA**, **COMPLETA LA PAROLA**,
+   **CON COSA INIZIA?**, **ASCOLTA E SELEZIONA**, **COMPLETA LA PAROLA**,
    **COLLEGA L'IMMAGINE** e **LEGGI LA FRASE** (cinque sezioni con etichetta NEW).
    **ASCOLTA LENTO** è temporaneamente nascosta: il codice è pronto e basta
    `IAL.CONFIG.SHOW_SLOW_LISTEN = true` per farla ricomparire.
@@ -121,7 +121,7 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    solo le lettere e le sillabe conosciute. Le parole lunghe si adattano
    automaticamente alla larghezza dello schermo.
 
-### VEDI E SCEGLI
+### CON COSA INIZIA?
 1. Compare **solo l'immagine** della parola (senza scriverla), es. ⚽.
 2. Sotto, **scelta multipla** con 2–4 opzioni: l'inizio della parola
    (prime due lettere), es. **PA / PE / MA / PU** per ⚽ PALLA.
