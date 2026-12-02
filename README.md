@@ -216,10 +216,10 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 4. **Lunghezza e difficoltà crescono con le consonanti conosciute**: con 1
    consonante fino a 3 parole (livello 1); con 2–3 consonanti fino a 4 parole;
    con 4–5 fino a 5; con 6 fino a 6; con 7 o più fino a 9 parole e livello 4.
-5. L'archivio contiene **1857 frasi** (`js/data/sentences.js`): 419 brevi
-   (livello 1), 727 facili (livello 2), 460 più lunghe (livello 3) e 251
+5. L'archivio contiene **1863 frasi** (`js/data/sentences.js`): 421 brevi
+   (livello 1), 730 facili (livello 2), 461 più lunghe (livello 3) e 251
    ricche (livello 4). Le 1400 frasi storiche sono state conservate e si
-   aggiungono 457 frasi chieste dall'utente in quattro blocchi (55 + 142 + 178 + 82
+   aggiungono 463 frasi chieste dall'utente in quattro blocchi (55 + 142 + 178 + 88
    nuove). 80 del terzo blocco usano solo vocali + L/M/T/P: con queste
    consonanti attive sono leggibili 116 frasi in totale.
    Ogni consonante, H e Q comprese, compare in almeno
@@ -281,7 +281,7 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 - Ogni sezione con le parole ha anche il pulsante **🔊 SENTI** per riascoltare.
 - **Tutti i testi dell'app usano un audio preregistrato con un'unica voce**,
   `it-IT-ElsaNeural` alla velocità `-30%`: 2252 parole in `audio/w/` (manifest
-  `js/data/audio.js`) più 2906 fra sillabe, coppie di vocali, frasi e parole degli
+  `js/data/audio.js`) più 2912 fra sillabe, coppie di vocali, frasi e parole degli
   esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
   da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
   spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
@@ -351,9 +351,9 @@ Ogni parola illustrata ha il suo **MP3 preregistrato** (2324 voci nel manifesto
 `js/data/audio.js`; 2325 MP3 in `audio/w/`): la voce neurale è sempre disponibile anche offline, senza ricorrere alla
 sintesi vocale del dispositivo.
 
-Per **LEGGI LA FRASE** l'archivio aggiunge **1857 frasi italiane compiute** in
-`js/data/sentences.js`: 419 brevi (livello 1), 727 facili (livello 2),
-460 più lunghe (livello 3) e 251 ricche (livello 4). Ogni frase richiede solo
+Per **LEGGI LA FRASE** l'archivio aggiunge **1863 frasi italiane compiute** in
+`js/data/sentences.js`: 421 brevi (livello 1), 730 facili (livello 2),
+461 più lunghe (livello 3) e 251 ricche (livello 4). Ogni frase richiede solo
 lettere già attivate, vocali comprese (H come consonante), e non contiene
 immagini. Le frasi non hanno MP3 dedicati: la lettura usa la voce del
 dispositivo, mentre le singole parole dell'archivio restano preregistrate.
@@ -371,7 +371,7 @@ IMPARO A LEGGERE/
 ├── js/
 │   ├── config.js           # alfabeto, sillabe, livelli, messaggi
 │   ├── data/words.js       # archivio parole reali (con immagini)
-│   ├── data/sentences.js   # 1857 frasi compiute, senza immagini
+│   ├── data/sentences.js   # 1863 frasi compiute, senza immagini
 │   ├── data/associations.js# associazioni sillaba→parola→immagine
 │   ├── data/audio.js       # elenco parole → audio preregistrato
 │   ├── data/audio-extra.js # sillabe, frasi e testi aggiuntivi → audio preregistrato

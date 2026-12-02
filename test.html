@@ -15,10 +15,10 @@
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=12"></script>
 <script src="js/data/words.js?v=33"></script>
-<script src="js/data/sentences.js?v=7"></script>
+<script src="js/data/sentences.js?v=8"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=7"></script>
-<script src="js/data/audio-extra.js?v=6"></script>
+<script src="js/data/audio-extra.js?v=7"></script>
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=26"></script>
 <script>
@@ -632,7 +632,7 @@
 
   // 19. LEGGI LA FRASE: frasi compiute, TUTTE le lettere, H consonante, progressività
   const S = IAL.SENTENCES || [];
-  check('Frasi: archivio di 1857 frasi (attuali: ' + S.length + ')', S.length === 1857);
+  check('Frasi: archivio di 1863 frasi (attuali: ' + S.length + ')', S.length === 1863);
 
   const consAll = IAL.CONFIG.CONSONANTS.slice();          // H compresa
   const allLetters = consAll.concat(IAL.CONFIG.VOWELS);
@@ -702,7 +702,7 @@
   check('Frasi: solo lettere dell alfabeto', letterOk);
   check('Frasi: campo c = consonanti del testo, H inclusa', cOk);
   check('Frasi: nessun campo immagine/emoji', noImageOk);
-  const targets = { 1: 419, 2: 727, 3: 460, 4: 251 };
+  const targets = { 1: 421, 2: 730, 3: 461, 4: 251 };
   check('Frasi: conteggi esatti per livello [' +
     [1,2,3,4].map(function (d) { return 'd' + d + ':' + (byD[d] || 0); }).join(' ') + ']',
     [1,2,3,4].every(function (d) { return (byD[d] || 0) === targets[d]; }));
