@@ -93,8 +93,31 @@ IAL.Sentences = (function () {
     }
   }
 
+  // Accenti veri per il DISPLAY (non quelli di comodo usati dalla voce):
+  // la frase in IAL.SENTENCES e le chiavi di IAL.AUDIO_MAP restano senza
+  // accento, così audio e riconoscimento non cambiano.
+  // Sono escluse le parole ambigue (LA/LÀ, SI/SÌ, NE/NÉ, SE/SÉ...).
+  const DISPLAY_ACCENTS = {
+    E: 'È', PAPA: 'PAPÀ', BEBE: 'BEBÈ', META: 'METÀ',
+    BAMBU: 'BAMBÙ', TUTU: 'TUTÙ', CAFFE: 'CAFFÈ',
+    FELICITA: 'FELICITÀ', GRAVITA: 'GRAVITÀ', LOCALITA: 'LOCALITÀ',
+    CONTABILITA: 'CONTABILITÀ', SERENITA: 'SERENITÀ',
+    PERCHE: 'PERCHÉ', POICHE: 'POICHÉ', AFFINCHE: 'AFFINCHÉ',
+    COSI: 'COSÌ', PIU: 'PIÙ', GIA: 'GIÀ', CITTA: 'CITTÀ',
+    PERO: 'PERÒ', CIOE: 'CIOÈ', VIRTU: 'VIRTÙ',
+    UNIVERSITA: 'UNIVERSITÀ', ATTIVITA: 'ATTIVITÀ', SOCIETA: 'SOCIETÀ',
+    REALTA: 'REALTÀ', QUALITA: 'QUALITÀ', DIFFICOLTA: 'DIFFICOLTÀ',
+    BENSI: 'BENSÌ'
+  };
+  function displayAccented(text) {
+    return String(text || '').split(/([A-Za-z]+)/g).map(function (part) {
+      if (!/^[A-Za-z]+$/.test(part)) return part;
+      return DISPLAY_ACCENTS[part.toUpperCase()] || part;
+    }).join('');
+  }
+
   // Ogni parola è uno span: così la voce può evidenziarla senza immagini.
-  // Il textContent del fumetto resta ESATTAMENTE la frase originale.
+  // Il testo originale resta in entry.t per audio, test e riconoscimento.
   function paintText(entry) {
     const textEl = document.getElementById('sentence-text');
     if (!textEl) return;
@@ -110,9 +133,17 @@ IAL.Sentences = (function () {
       if (first > 0) span.appendChild(document.createTextNode(w.text.slice(0, first)));
       const syls = core ? splitSyllables(core) : [];
       if (syls.length) {
-        syls.forEach(function (s) { span.appendChild(el('span', { class: 'syl-token' }, [s])); });
+        // Le sillabe sono calcolate sul testo senza accenti (stessa lunghezza):
+        // poi ogni sillaba prende i caratteri accentati corrispondenti.
+        const accented = displayAccented(core);
+        let pos = 0;
+        syls.forEach(function (s) {
+          const part = accented.slice(pos, pos + s.length);
+          pos += s.length;
+          span.appendChild(el('span', { class: 'syl-token' }, [part]));
+        });
       } else {
-        span.appendChild(document.createTextNode(core || w.text));
+        span.appendChild(document.createTextNode(displayAccented(w.text)));
       }
       if (last < w.text.length) span.appendChild(document.createTextNode(w.text.slice(last)));
       textEl.appendChild(span);
@@ -246,9 +277,11 @@ IAL.Sentences = (function () {
     return n ? Number(n.getAttribute('data-i')) : -1;
   }
   function syllablesForTest(word) { return splitSyllables(word); }
+  function displayForTest(text) { return displayAccented(text); }
 
   return {
     show: show, showSlow: showSlow, hide: hide, currentForTest: currentForTest,
-    highlightedForTest: highlightedForTest, syllablesForTest: syllablesForTest
+    highlightedForTest: highlightedForTest, syllablesForTest: syllablesForTest,
+    displayForTest: displayForTest
   };
 })();

@@ -24,7 +24,7 @@
 <script src="js/ui/listen.js?v=3"></script>
 <script src="js/ui/complete.js?v=11"></script>
 <script src="js/ui/link.js?v=1"></script>
-<script src="js/ui/sentences.js?v=6"></script>
+<script src="js/ui/sentences.js?v=7"></script>
 <script src="js/ui/ocr.js?v=14"></script>
 <script src="js/ui/custom.js?v=16"></script>
 <script src="js/ui/parent.js?v=10"></script>
@@ -873,7 +873,7 @@
   const curSent = IAL.Sentences.currentForTest();
   check('LEGGI LA FRASE: schermata con frase grande in fumetto',
     !!curSent && !!document.getElementById('sentence-text') &&
-    document.getElementById('sentence-text').textContent === curSent.t &&
+    document.getElementById('sentence-text').textContent === IAL.Sentences.displayForTest(curSent.t) &&
     !!document.querySelector('.comic-bubble') && !!document.querySelector('.comic-card'));
   check('LEGGI LA FRASE: frase di senso compiuto, senza virgole e senza campo immagine',
     !!curSent && !/[,;]/.test(curSent.t) && !('e' in curSent) && !('img' in curSent) &&
@@ -896,14 +896,24 @@
   if (window.speechSynthesis) window.speechSynthesis.speak = origSpeakSent;
 
   // --- ASCOLTA LENTO: parola/sillaba evidenziata durante la lettura ---
-  check('LEGGI LA FRASE: token parola per parola, testo invariato e senza immagini',
+  check('LEGGI LA FRASE: token parola per parola, testo accentato per il display e senza immagini',
     document.querySelectorAll('#sentence-text .word-token').length === curSent.t.split(/\s+/).length &&
-    document.getElementById('sentence-text').textContent === curSent.t &&
+    document.getElementById('sentence-text').textContent === IAL.Sentences.displayForTest(curSent.t) &&
     !!document.querySelector('#sentence-text .syl-token') &&
     !document.querySelector('#sentence-text img'));
   check('LEGGI LA FRASE: sillabazione MAMMA = MA+MMA',
     IAL.Sentences.syllablesForTest('MAMMA').join('+') === 'MA+MMA' &&
     IAL.Sentences.syllablesForTest('MELONE').join('+') === 'ME+LO+NE');
+  // Il collaudo UI non carica audio.js (per non usare gli MP3 nei test):
+  // la mappa di pronuncia serve anche al display accentato delle frasi.
+  IAL.PRONOUNCE_MAP = { PAPA: 'papà', BEBE: 'bebè', E: 'è', META: 'metà' };
+  check('LEGGI LA FRASE: accenti visivi E→È, PAPA→PAPÀ, BEBE→BEBÈ, PERCHE→PERCHÉ',
+    IAL.Sentences.displayForTest('PAPA E BEBE.') === 'PAPÀ È BEBÈ.' &&
+    IAL.Sentences.displayForTest('PERCHE COSI?') === 'PERCHÉ COSÌ?');
+  check('LEGGI LA FRASE: accenti visivi non toccano parole ambigue (LA, SI, SE)',
+    IAL.Sentences.displayForTest('LA SI SE') === 'LA SI SE');
+  check('LEGGI LA FRASE: accenti visivi non cambiano la pronuncia',
+    IAL.UI.spokenText('PAPA E BEBE.') === 'papà è bebè.');
   check('LEGGI LA FRASE: pulsante 🐢 ASCOLTA LENTO nascosto per il momento',
     !btnWith('ASCOLTA LENTO') && IAL.CONFIG.SHOW_SLOW_LISTEN === false);
 
