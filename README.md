@@ -29,7 +29,8 @@ inventate, associazione parola-immagine.
    studiate o attiva strutture speciali (doppie, gruppi, GN, GLI…).
 5. Il bambino usa **SOLO LETTURA**, **UNISCI LE SILLABE**, **LEGGI E GUARDA**,
    **CON COSA INIZIA?**, **ASCOLTA E SELEZIONA**, **COMPLETA LA PAROLA**,
-   **COLLEGA L'IMMAGINE** e **LEGGI LA FRASE** (cinque sezioni con etichetta NEW).
+   **COLLEGA L'IMMAGINE**, **LEGGI LA FRASE** e **DETTATO** (cinque sezioni con
+   etichetta NEW).
    **ASCOLTA LENTO** è temporaneamente nascosta: il codice è pronto e basta
    `IAL.CONFIG.SHOW_SLOW_LISTEN = true` per farla ricomparire. Anche **DICO LA
    PAROLA** è nascosta (il riconoscimento vocale funziona male): per riattivarla
@@ -222,6 +223,33 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    italiani curati (`tools/generate_sentences.py`), senza ripetere la stessa
    frase due volte di seguito.
 
+### DETTATO
+1. È una **voce propria nel menu** (azzurro dedicato): un insegnante virtuale
+   che detta elementi da scrivere **sul foglio**, non sullo schermo. La sezione
+   è indipendente e legge dal profilo solo le lettere e le sillabe già attive.
+2. Prima di iniziare si sceglie:
+   - **cosa dettare**: solo **SILLABE**, solo **PAROLE** oppure solo **FRASI**;
+   - **quanti elementi** (da 1 a 30);
+   - **quante volte ripetere** ogni elemento (da 2 a 4);
+   - la **velocità** della voce: lenta, normale o veloce;
+   - le **pause per scrivere**, impostabili separatamente per sillabe, parole e
+     frasi.
+3. **▶️ INIZIA DETTATO** avvia la dettatura: la voce è quella preregistrata
+   (ElsaNeural) e, se un audio manca, la sintesi vocale italiana del dispositivo.
+   **Il testo dettato non compare mai sullo schermo**: il bambino ascolta e
+   scrive sul foglio.
+4. Durante il dettato si vedono solo il **numero dell'elemento corrente e il
+   totale**, un orecchio animato e i controlli **⏸️ PAUSA**, **▶️ RIPRENDI**,
+   **🔁 RIPETI** e **⏹️ TERMINA**.
+5. Gli elementi sono generati **solo con vocali e consonanti attive**:
+   - le sillabe sono quelle consonante+vocale effettivamente studiate;
+   - le parole sono parole reali dell'archivio, già leggibili con le lettere
+     conosciute;
+   - le frasi sono frasi brevi (al massimo 6 parole) con le sole lettere attive.
+6. Alla fine compare un **riepilogo completo e ordinato** di ciò che è stato
+   dettato, per il confronto con il foglio, con **🔁 RIPETI TUTTO** per
+   risentire l'intero dettato e **✏️ NUOVO DETTATO** per ricominciare.
+
 ### ASCOLTA LENTO (codice pronto, nascosto per ora)
 > Temporaneamente disattivata su richiesta: né la voce nel menu né il pulsante
 > interno compaiono. Il codice resta integro; per riattivarla basta il flag.
@@ -380,6 +408,7 @@ IMPARO A LEGGERE/
 │   ├── ui/*.js             # schermate: home, lettura, leggi e guarda, area genitori, parole personalizzate
 │   ├── ui/blend.js         # UNISCI LE SILLABE (riquadri mescolati da toccare in ordine)
 │   ├── ui/sentences.js     # LEGGI LA FRASE + ASCOLTA LENTO (solo testo, evidenziatore)
+│   ├── ui/dictation.js     # DETTATO (sillabe, parole o frasi con le lettere attive)
 │   ├── ui/ocr.js           # lettura parole da FOTO (Tesseract.js, tutto in locale)
 │   └── app.js              # avvio
 ├── audio/w/                # 2325 MP3 parole (voce it-IT-ElsaNeural)
@@ -492,7 +521,9 @@ Checklist manuale consigliata (2 minuti):
   ElsaNeural. I file già presenti non vengono toccati; per forzarne alcuni:
   `python tools/generate_extra_audio.py --redo "PA,CHI E?"`.
 - **Funzionalità presenti**: pronuncia con audio preregistrato + sintesi vocale
-  come riserva. Il riconoscimento vocale della lettura (**DICO LA PAROLA**,
+  come riserva. La nuova sezione **DETTATO** detta sillabe, parole o frasi brevi
+  usando solo le lettere attive, con ripetizioni, pause e velocità regolabili.
+  Il riconoscimento vocale della lettura (**DICO LA PAROLA**,
   Web Speech API) resta nel codice ma la sezione è nascosta.
 - **Rigenerare le frasi** (dopo aver aggiunto parole): `python tools/generate_sentences.py`
   riscrive `js/data/sentences.js` e stampa i conteggi per livello e consonante.

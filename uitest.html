@@ -15,7 +15,7 @@
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=26"></script>
 <script src="js/ui/components.js?v=20"></script>
-<script src="js/ui/home.js?v=24"></script>
+<script src="js/ui/home.js?v=25"></script>
 <script src="js/ui/blend.js?v=5"></script>
 <script src="js/ui/reading.js?v=13"></script>
 <script src="js/ui/match.js?v=14"></script>
@@ -27,6 +27,7 @@
 <script src="js/ui/sentences.js?v=7"></script>
 <script src="js/ui/ocr.js?v=14"></script>
 <script src="js/ui/custom.js?v=16"></script>
+<script src="js/ui/dictation.js?v=1"></script>
 <script src="js/ui/parent.js?v=12"></script>
 <script src="js/app.js?v=9"></script>
 <script>
@@ -64,13 +65,13 @@
   nameInput.value = 'Sofia';
   startBtn.click();
   await wait(50);
-  check('Profilo creato → home con le modalità principali', body().indexOf('SOLO LETTURA') !== -1 && body().indexOf('LEGGI E GUARDA') !== -1 && body().indexOf('CON COSA INIZIA?') !== -1 && body().indexOf('DICO LA PAROLA') === -1);
+  check('Profilo creato → home con le modalità principali', body().indexOf('SOLO LETTURA') !== -1 && body().indexOf('LEGGI E GUARDA') !== -1 && body().indexOf('CON COSA INIZIA?') !== -1 && body().indexOf('DETTATO') !== -1 && body().indexOf('DICO LA PAROLA') === -1);
 
   // Home: ogni sezione ha un colore diverso
   const menuBtns = Array.from(document.querySelectorAll('.menu .btn'));
   const bgSet = new Set(menuBtns.map(b => getComputedStyle(b).backgroundColor));
   const cNames = menuBtns.map(b => (b.className.match(/btn-(\w+)/) || [])[1]).join(',');
-  check('Home: ' + menuBtns.length + ' sezioni, ognuna con colore unico [' + cNames + ']', menuBtns.length === 10 && bgSet.size === 10);
+  check('Home: ' + menuBtns.length + ' sezioni, ognuna con colore unico [' + cNames + ']', menuBtns.length === 11 && bgSet.size === 11);
 
   // Home: UNISCI LE SILLABE subito dopo SOLO LETTURA, poi PAROLE PERSONALIZZATE
   const homeOrder = Array.from(document.querySelectorAll('.menu .btn .txt')).map(t => (t.firstChild.textContent || '').trim());
@@ -81,11 +82,12 @@
   const iComplete = homeOrder.indexOf('COMPLETA LA PAROLA');
   const iLink = homeOrder.indexOf('COLLEGA L’IMMAGINE');
   const iSent = homeOrder.indexOf('LEGGI LA FRASE');
+  const iDict = homeOrder.indexOf('DETTATO');
   check('Home: ordine [' + homeOrder.join(' → ') + ']',
     iReading !== -1 && iBlend !== -1 && iCustom !== -1 && iListen !== -1 &&
-    iComplete !== -1 && iLink !== -1 && iSent !== -1 &&
+    iComplete !== -1 && iLink !== -1 && iSent !== -1 && iDict !== -1 &&
     iReading < iBlend && iBlend < iCustom && iCustom < iListen &&
-    iListen < iComplete && iComplete < iLink && iLink < iSent);
+    iListen < iComplete && iComplete < iLink && iLink < iSent && iSent < iDict);
 
   // Home: fumetto "NEW" solo sulle sezioni appena aggiunte
   const tagged = Array.from(document.querySelectorAll('.menu .btn')).filter(b => b.querySelector('.new-tag'));
@@ -125,6 +127,9 @@
     body().indexOf('COMPLETA LA PAROLA') !== -1);
   check('Home: nuova sezione COLLEGA L’IMMAGINE',
     body().indexOf('COLLEGA L’IMMAGINE') !== -1);
+  check('Home: nuova sezione DETTATO con colore dedicato',
+    body().indexOf('DETTATO') !== -1 &&
+    !!Array.from(document.querySelectorAll('.menu .btn')).find(b => b.classList.contains('btn-dict')));
   const homeChips = Array.from(document.querySelectorAll('.topbar .chip')).map(c => c.textContent);
   check('Home: nessun punteggio stelline in alto [' + homeChips.join(' | ') + ']',
     homeChips.length === 1 && !homeChips.some(t => t.indexOf('⭐') !== -1));
@@ -1025,6 +1030,156 @@
   check('Voce: la lettera E da sola resta e', IAL.UI.spokenText('E') === 'e');
   check('Voce: META diventa metà', IAL.UI.spokenText('META') === 'metà');
   delete IAL.PRONOUNCE_MAP;
+
+  // --- DETTATO ---
+  // Profilo minimo: vocali + P + M. Il dettato non deve mai usare altre lettere.
+  const dictP = IAL.Store.createProfile('Dettato', '🐻');
+  dictP.letters = { vowels: ['A','E','I','O','U'], consonants: ['P','M'] };
+  dictP.syllables = { P: ['PA','PE','PI','PO','PU'], M: ['MA','ME','MI','MO','MU'] };
+  dictP.flags = { doppie:false, gruppi:false, vc:false, sc:false, gn:false, gli:false };
+  const dictAllowed = ['A','E','I','O','U','P','M'];
+
+  const dictSyl = IAL.Dictation._poolFor('syllables', dictP);
+  check('Dettato: solo sillabe studiate con le lettere attive [' + dictSyl.join(',') + ']',
+    dictSyl.length === 10 &&
+    dictSyl.every(s => s.split('').every(ch => dictAllowed.indexOf(ch) !== -1)));
+
+  const dictWords = IAL.Dictation._poolFor('words', dictP);
+  check('Dettato: solo parole reali con le lettere attive (' + dictWords.length + ')',
+    dictWords.length > 0 &&
+    dictWords.every(w => !!IAL.WORDS_BY_KEY[w] &&
+      w.split('').every(ch => dictAllowed.indexOf(ch) !== -1)));
+
+  const dictRichCons = IAL.CONFIG.CONSONANTS.filter(c => c !== 'H');
+  const dictRichSyl = {};
+  dictRichCons.forEach(c => { dictRichSyl[c] = IAL.cvSyllables(c); });
+  const dictSentenceP = Object.assign({}, dictP, {
+    letters: { vowels: ['A','E','I','O','U'], consonants: dictRichCons },
+    syllables: dictRichSyl
+  });
+  const dictAllowedRich = ['A','E','I','O','U'].concat(dictRichCons);
+  const dictSent = IAL.Dictation._poolFor('sentences', dictSentenceP);
+  check('Dettato: frasi brevi con le sole lettere attive (' + dictSent.length + ')',
+    dictSent.length > 0 &&
+    dictSent.every(t => t.split(/\s+/).length <= 6 &&
+      t.toUpperCase().split('').every(ch => !/[A-Z]/.test(ch) || dictAllowedRich.indexOf(ch) !== -1)));
+
+  const origSpeakDict = window.speechSynthesis && window.speechSynthesis.speak;
+  const origCancelDict = window.speechSynthesis && window.speechSynthesis.cancel;
+  const dictSpoken = [];
+  if (window.speechSynthesis) {
+    window.speechSynthesis.cancel = function () {};
+    window.speechSynthesis.speak = function (u) {
+      if (!u) return;
+      dictSpoken.push(String(u.text || '').toUpperCase());
+      setTimeout(function () { if (u.onend) u.onend(); }, 5);
+    };
+  }
+
+  IAL.Dictation.show();
+  await wait(50);
+  check('Dettato: schermata semplice con scelta tipo e quantità',
+    !!document.getElementById('dict-qty') && !!document.getElementById('dict-reps') &&
+    body().indexOf('INIZIA DETTATO') !== -1 &&
+    body().indexOf('SILLABE') !== -1 && body().indexOf('PAROLE') !== -1 && body().indexOf('FRASI') !== -1);
+  check('Dettato: pause separate per sillabe, parole e frasi',
+    !!document.getElementById('dict-pause-syllables') &&
+    !!document.getElementById('dict-pause-words') &&
+    !!document.getElementById('dict-pause-sentences'));
+
+  const dictSetVal = (id, val) => {
+    const inp = document.getElementById(id);
+    inp.value = String(val);
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const dictPick = (label) => {
+    const b = Array.from(document.querySelectorAll('#app .opt-chip'))
+      .find(x => x.textContent.indexOf(label) !== -1);
+    if (b) b.click();
+  };
+  dictPick('PAROLE');
+  await wait(30);
+  dictSetVal('dict-qty', 3);
+  dictSetVal('dict-reps', 2);
+  dictSetVal('dict-pause-syllables', 0);
+  dictSetVal('dict-pause-words', 0);
+  dictSetVal('dict-pause-sentences', 0);
+  btnWith('INIZIA DETTATO').click();
+
+  const dictSession = IAL.Dictation._currentForTest();
+  check('Dettato: elemento corrente e totale mostrati',
+    !!dictSession && dictSession.list.length === 3 &&
+    document.getElementById('dict-progress').textContent.indexOf('di 3') !== -1);
+  check('Dettato: controlli PAUSA, RIPRENDI, RIPETI e TERMINA presenti',
+    !!document.querySelector('#dict-pause') && !!document.querySelector('#dict-resume') &&
+    !!document.querySelector('#dict-repeat') && !!document.querySelector('#dict-terminate') &&
+    !!btnWith('PAUSA') && !!btnWith('RIPRENDI') && !!btnWith('RIPETI') && !!btnWith('TERMINA'));
+  check('Dettato: il testo dettato non è mai mostrato al bambino',
+    !!dictSession && dictSession.list.every(w => body().indexOf(w) === -1));
+
+  let dictSummaryReady = false;
+  for (let i = 0; i < 60; i++) {
+    if (document.querySelector('.dict-summary')) { dictSummaryReady = true; break; }
+    await wait(30);
+  }
+  const dictExpected = [];
+  dictSpoken.forEach(t => { if (dictExpected.indexOf(t) === -1) dictExpected.push(t); });
+  const dictSummary = Array.from(document.querySelectorAll('.dict-summary li'))
+    .map(li => li.textContent.replace(/^\s*\d+\.\s*/, '').trim());
+  check('Dettato: riepilogo completo e ordinato',
+    dictSummaryReady && dictSummary.length === 3 &&
+    dictSummary.join('|') === dictExpected.join('|'));
+  check('Dettato: ogni elemento pronunciato almeno due volte',
+    dictExpected.length === 3 && dictExpected.every(t =>
+      dictSpoken.filter(x => x === t).length >= 2));
+  check('Dettato: dal riepilogo si può ripetere tutto',
+    !!btnWith('RIPETI TUTTO') && !!btnWith('NUOVO DETTATO'));
+
+  btnWith('RIPETI TUTTO').click();
+  const dictRestarted = IAL.Dictation._currentForTest();
+  check('Dettato: RIPETI TUTTO riparte dall’inizio',
+    !!dictRestarted &&
+    document.getElementById('dict-progress').textContent.indexOf('Elemento 1 di 3') !== -1);
+  btnWith('TERMINA').click();
+  await wait(30);
+  check('Dettato: TERMINA mostra il riepilogo',
+    body().indexOf('RIEPILOGO') !== -1 &&
+    (!!document.querySelector('.dict-summary') || body().indexOf('Nessun elemento pronunciato') !== -1));
+
+  // Controlli con una pausa lunga: PAUSA e RIPRENDI si attivano/disattivano.
+  btnWith('NUOVO DETTATO').click();
+  await wait(30);
+  dictSetVal('dict-qty', 1);
+  dictSetVal('dict-reps', 2);
+  dictSetVal('dict-pause-words', 10);
+  btnWith('INIZIA DETTATO').click();
+  await wait(40);
+  check('Dettato: progressione 1 di 1, PAUSA attiva e RIPRENDI in attesa',
+    document.getElementById('dict-progress').textContent.indexOf('1 di 1') !== -1 &&
+    !document.getElementById('dict-pause').disabled &&
+    document.getElementById('dict-resume').disabled);
+  document.getElementById('dict-pause').click();
+  await wait(20);
+  check('Dettato: PAUSA ferma il dettato, abilita RIPRENDI e disabilita PAUSA',
+    document.getElementById('dict-pause').disabled &&
+    !document.getElementById('dict-resume').disabled &&
+    document.getElementById('dict-status').textContent.indexOf('pausa') !== -1);
+  document.getElementById('dict-resume').click();
+  await wait(20);
+  check('Dettato: RIPRENDI riprende, abilita PAUSA e disabilita RIPRENDI',
+    !document.getElementById('dict-pause').disabled &&
+    document.getElementById('dict-resume').disabled);
+  btnWith('TERMINA').click();
+  await wait(30);
+  check('Dettato: il testo resta nascosto anche nei controlli',
+    body().indexOf('RIEPILOGO') !== -1);
+
+  if (window.speechSynthesis) {
+    window.speechSynthesis.speak = origSpeakDict;
+    window.speechSynthesis.cancel = origCancelDict;
+  }
+  IAL.Home.show();
+  await wait(30);
 
   out.push('');
   out.push(fail === 0 ? 'UI TEST SUPERATI (' + pass + ')' : 'UI TEST FALLITI: ' + fail + ' su ' + (pass + fail));
