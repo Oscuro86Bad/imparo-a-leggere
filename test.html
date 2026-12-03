@@ -14,11 +14,11 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=12"></script>
-<script src="js/data/words.js?v=34"></script>
-<script src="js/data/sentences.js?v=8"></script>
+<script src="js/data/words.js?v=35"></script>
+<script src="js/data/sentences.js?v=9"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=7"></script>
-<script src="js/data/audio-extra.js?v=7"></script>
+<script src="js/data/audio-extra.js?v=8"></script>
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=26"></script>
 <script>
@@ -632,7 +632,7 @@
 
   // 19. LEGGI LA FRASE: frasi compiute, TUTTE le lettere, H consonante, progressività
   const S = IAL.SENTENCES || [];
-  check('Frasi: archivio di 1863 frasi (attuali: ' + S.length + ')', S.length === 1863);
+  check('Frasi: archivio di 2104 frasi (attuali: ' + S.length + ')', S.length === 2104);
 
   const consAll = IAL.CONFIG.CONSONANTS.slice();          // H compresa
   const allLetters = consAll.concat(IAL.CONFIG.VOWELS);
@@ -668,7 +668,14 @@
     'IMITA','IMITI','IMITIAMO','IMITATE','IMITANO',
     'TIENE','TIENI','TENIAMO','TENETE','TENGONO',
     'PETTINA','PETTINI','PETTINIAMO','PETTINATE','PETTINANO',
-    'MENTE','PONE','METTO',
+    'MENTE','PONE','METTO','TEMO','MENTO',
+    'PALPA','PALPI','PALPIAMO','PALPATE','PALPANO',
+    'TUTELA','TUTELI','TUTELIAMO','TUTELATE','TUTELANO',
+    'ABITA','ABITI','ABITIAMO','ABITATE','ABITANO',
+    'BUTTA','BUTTI','BUTTIAMO','BUTTATE','BUTTANO',
+    'MUTA','MUTI','MUTIAMO','MUTATE','MUTANO',
+    'NOTA','NOTI','NOTIAMO','NOTATE','NOTANO',
+    'AIUTA','AIUTI','AIUTIAMO','AIUTATE','AIUTANO',
     'PREPARA','PREPARI','PREPARIAMO','PREPARATE','PREPARANO',
     'PORTA','PORTI','PORTIAMO','PORTATE','PORTANO'
   ]);
@@ -702,7 +709,7 @@
   check('Frasi: solo lettere dell alfabeto', letterOk);
   check('Frasi: campo c = consonanti del testo, H inclusa', cOk);
   check('Frasi: nessun campo immagine/emoji', noImageOk);
-  const targets = { 1: 421, 2: 730, 3: 461, 4: 251 };
+  const targets = { 1: 473, 2: 835, 3: 545, 4: 251 };
   check('Frasi: conteggi esatti per livello [' +
     [1,2,3,4].map(function (d) { return 'd' + d + ':' + (byD[d] || 0); }).join(' ') + ']',
     [1,2,3,4].every(function (d) { return (byD[d] || 0) === targets[d]; }));
@@ -762,6 +769,43 @@
     capMany.maxWords >= 6 && capMany.maxDiff === 4);
   check('H: conta come consonante nella progressione',
     capH.maxWords === 3 && capH.maxDiff === 1);
+
+  // 19b. Varietà della B: sillabe, parole e frasi disponibili appena
+  //      vengono attivate B + L M N T P (le consonanti già studiate).
+  const pB = sentenceProfile(['B','L','M','N','T','P']);
+  const pBOn = sentenceProfile(['B','L','M','N','T','P']);
+  pBOn.flags = { doppie:true, gruppi:true, vc:true, sc:true, gn:true, gli:true };
+  const bLetters = ['A','B','E','I','L','M','N','O','P','T','U'];
+  const bSentences = S.filter(function (s) {
+    return /B/.test(s.t) && s.t.split('').every(function (ch) {
+      return !/[A-Z]/.test(ch) || bLetters.indexOf(ch) !== -1;
+    });
+  });
+  check('B: almeno 250 frasi con le sole lettere di B+LMNTP (attuali: ' + bSentences.length + ')',
+    bSentences.length >= 250);
+  const bVisible = E.sentencePool(pB).filter(function (s) { return /B/.test(s.t); });
+  check('B: almeno 250 frasi giocabili con B+LMNTP (attuali: ' + bVisible.length + ')',
+    bVisible.length >= 250);
+  const rwOffB = E.realWords(pB, null, true).filter(function (e) { return /B/.test(e.w); });
+  const rwOnB = E.realWords(pBOn, null, true).filter(function (e) { return /B/.test(e.w); });
+  check('B: parole reali senza flag doppie/gruppi (attuali: ' + rwOffB.length + ')',
+    rwOffB.length >= 22);
+  check('B: parole reali con flag doppie/gruppi (attuali: ' + rwOnB.length + ')',
+    rwOnB.length >= 60);
+  const bNewOff = ['BIBITA','BAULE','ABITO','ABETE','NUBE','BOBINE','EBANO'];
+  const bNewOn = ['BIMBO','BALLO','BOLLA','BULBO'];
+  check('B: nuove parole CV visibili senza flag',
+    bNewOff.every(function (w) { return rwOffB.some(function (e) { return e.w === w; }); }));
+  check('B: nuove parole con doppie/gruppi visibili con le flag',
+    bNewOn.every(function (w) { return rwOnB.some(function (e) { return e.w === w; }); }));
+  const bLong = E.realWords(pBOn, null, true).map(function (e) { return e.w; });
+  check('B: parole lunghe visibili in LEGGI E GUARDA con le flag',
+    ['BETULLA','BATTELLO','BALLATA','BOLLETTA','BOLLETTINO','BAMBOLINA','BOTTONI','BULLONI']
+      .every(function (w) { return bLong.indexOf(w) !== -1; }));
+  check('B: parole nuove illustrate',
+    ['BIBITA','BOA','BAULE','ABITO','ABETE','NUBE','BIMBO','BALLO','BOLLA','BULBO',
+     'BETULLA','BATTELLO','BALLATA','BOLLETTA','BAMBOLINA']
+      .every(function (w) { return !!IAL.WORDS_BY_KEY[w] && !!IAL.WORDS_BY_KEY[w].img; }));
 
   const poolFew = E.sentencePool(pfew), poolMed = E.sentencePool(pmedium), poolMany = E.sentencePool(pmany);
   check('Frasi: il bacino cresce con le consonanti apprese (' +

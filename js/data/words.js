@@ -2147,6 +2147,40 @@ IAL.WORDS = [
   { w: 'TETTI',     s: ['TE', 'TTI'],       img: '🏠',  diff: 2 },
   { w: 'TUTTI',     s: ['TU', 'TTI'],       img: '👥',  diff: 1 },
 
+  // --- Varietà con la B: sole vocali + B, M, N, L, T, P ---
+  // Parole reali e concrete che diventano leggibili appena la B è attiva
+  // insieme alle consonanti già studiate. Le prime usano solo sillabe CV
+  // (visibili anche senza le flag doppie/gruppi); le altre richiedono le
+  // flag già presenti nel pannello genitore.
+  { w: 'BIBITA',    s: ['BI', 'BI', 'TA'],      img: '🥤', diff: 1 },
+  { w: 'BIBITE',    s: ['BI', 'BI', 'TE'],      img: '🥤🥤', diff: 1 },
+  { w: 'BOA',       s: ['BO', 'A'],             img: '🐍', diff: 1 },
+  { w: 'BAULE',     s: ['BA', 'U', 'LE'],       img: '🧳', diff: 1 },
+  { w: 'ABITO',     s: ['A', 'BI', 'TO'],       img: '👗', diff: 1 },
+  { w: 'ABITI',     s: ['A', 'BI', 'TI'],       img: '👗👕', diff: 1 },
+  { w: 'ABETE',     s: ['A', 'BE', 'TE'],       img: '🌲', diff: 2 },
+  { w: 'ABETI',     s: ['A', 'BE', 'TI'],       img: '🌲🌲', diff: 2 },
+  { w: 'NUBE',      s: ['NU', 'BE'],            img: '☁️', diff: 1 },
+  { w: 'NUBI',      s: ['NU', 'BI'],            img: '☁️☁️', diff: 1 },
+  { w: 'BOBINE',    s: ['BO', 'BI', 'NE'],      img: '🧵🧵', diff: 1 },
+  { w: 'EBANO',     s: ['E', 'BA', 'NO'],       img: '🪵', diff: 2 },
+  { w: 'BIMBO',     s: ['BIM', 'BO'],           img: '👦', diff: 1 },
+  { w: 'BIMBI',     s: ['BIM', 'BI'],           img: '👦👦', diff: 1 },
+  { w: 'BIMBE',     s: ['BIM', 'BE'],           img: '👧👧', diff: 1 },
+  { w: 'BALLO',     s: ['BAL', 'LO'],           img: '💃', diff: 1 },
+  { w: 'BOLLA',     s: ['BOL', 'LA'],           img: '🫧', diff: 1 },
+  { w: 'BULBO',     s: ['BUL', 'BO'],           img: '🌱', diff: 2 },
+  { w: 'BULBI',     s: ['BUL', 'BI'],           img: '🌱🌱', diff: 2 },
+  { w: 'BETULLA',   s: ['BE', 'TUL', 'LA'],     img: '🌳', diff: 2 },
+  { w: 'BETULLE',   s: ['BE', 'TUL', 'LE'],     img: '🌳🌳', diff: 2 },
+  { w: 'BATTELLO',  s: ['BAT', 'TEL', 'LO'],    img: '🚢', diff: 2 },
+  { w: 'BALLATA',   s: ['BAL', 'LA', 'TA'],     img: '🎵', diff: 2 },
+  { w: 'BOLLETTA',  s: ['BOL', 'LET', 'TA'],    img: '🧾', diff: 2 },
+  { w: 'BOLLETTINO', s: ['BOL', 'LET', 'TI', 'NO'], img: '📰', diff: 2 },
+  { w: 'BAMBOLINA', s: ['BAM', 'BO', 'LI', 'NA'], img: '🪆', diff: 2 },
+  { w: 'BOTTONI',   s: ['BOT', 'TO', 'NI'],     img: '🔘🔘', diff: 2 },
+  { w: 'BULLONI',   s: ['BUL', 'LO', 'NI'],     img: '🔩🔩', diff: 2 },
+
   // --- lista sillabica fornita dall'utente ---
   // Solo le parole con un'immagine di riferimento: le forme femminili,
   // i plurali e i termini astratti della lista non vengono inseriti.
