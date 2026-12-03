@@ -103,11 +103,37 @@ IAL.Dictation = (function () {
     return uniq(out);
   }
 
+  // ---------- sillabe semplici e parole reali ----------
+  function isSingleVowel(syl) {
+    return IAL.isSingleVowel(syl.toUpperCase());
+  }
+
+  // Sillaba CV semplice (es. PA, TO, MA: consonante+vocale di due lettere)
+  // o vocale singola: niente dittonghi, gruppi, doppie, VC, QUA…
+  function isSimpleSyllable(syl) {
+    const s = syl.toUpperCase();
+    if (isSingleVowel(s)) return true;
+    if (s.length !== 2) return false;
+    if (IAL.lettersOf(s).length !== 2) return false;
+    return !IAL.isVowel(s[0]) && IAL.isVowel(s[1]);
+  }
+
+  function isSimpleRealWord(entry) {
+    if (!entry || !entry.w) return false;
+    const w = entry.w.toUpperCase();
+    if (w.length < 2 || w.length > 6) return false;
+    if ((entry.diff || 1) > 1) return false;        // solo parole semplici
+    const syllables = entry.s || [];
+    if (!syllables.length) return false;
+    if (syllables.join('') !== w) return false;     // sillabazione coerente
+    return syllables.every(isSimpleSyllable);        // solo sillabe CV/V
+  }
+
   function wordPool(p) {
-    // Parole reali complete: valgono solo le lettere/sillabe conosciute,
-    // senza i limiti di lunghezza e categoria delle altre sezioni.
+    // Parole reali semplici complete: valgono solo le lettere/sillabe
+    // conosciute, senza limiti di categoria, e senza vocali ambigue.
     return uniq(IAL.Engine.realWords(p, null, true)
-      .filter(function (e) { return e.w && e.w.length >= 2; })
+      .filter(isSimpleRealWord)
       .map(function (e) { return e.w; }));
   }
 
@@ -221,7 +247,14 @@ IAL.Dictation = (function () {
 
     activeSpeech = { stop: stop };
     try {
-      const u = new SpeechSynthesisUtterance(String(text).toUpperCase());
+      // Sulle voci di sistema il testo TUTTO MAIUSCOLO si sente spesso lettera
+      // per lettera; e le vocali ambigue (E→è, PAPA→papà…) si sbagliano.
+      // Usiamo la stessa normalizzazione di IAL.UI.say, senza alterare la
+      // pronuncia degli MP3 preregistrati.
+      const spoken = (window.IAL && IAL.UI && IAL.UI.spokenText)
+        ? IAL.UI.spokenText(text)
+        : String(text);
+      const u = new SpeechSynthesisUtterance(spoken);
       u.lang = 'it-IT';
       u.rate = TTS_RATE[speed] || 0.9;
       u.pitch = 1;

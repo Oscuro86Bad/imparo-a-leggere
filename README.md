@@ -236,6 +236,8 @@ In alternativa basta l'estensione *Live Server* di VS Code.
      frasi.
 3. **▶️ INIZIA DETTATO** avvia la dettatura: la voce è quella preregistrata
    (ElsaNeural) e, se un audio manca, la sintesi vocale italiana del dispositivo.
+   La sintesi di sistema riceve testo minuscolo con le vocali normalizzate
+   (`IAL.UI.spokenText`: PAPA→papà, E→è…) per non sbagliare le vocali.
    **Il testo dettato non compare mai sullo schermo**: il bambino ascolta e
    scrive sul foglio.
 4. Durante il dettato si vedono solo il **numero dell'elemento corrente e il
@@ -243,8 +245,9 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    **🔁 RIPETI** e **⏹️ TERMINA**.
 5. Gli elementi sono generati **solo con vocali e consonanti attive**:
    - le sillabe sono quelle consonante+vocale effettivamente studiate;
-   - le parole sono parole reali dell'archivio, già leggibili con le lettere
-     conosciute;
+   - le parole sono parole **reali e semplici** dell'archivio (sillabe CV
+     semplici, lunghezza max 6, difficoltà minima), già leggibili con le
+     lettere conosciute e senza vocali ambigue;
    - le frasi sono frasi brevi (al massimo 6 parole) con le sole lettere attive.
 6. Alla fine compare un **riepilogo completo e ordinato** di ciò che è stato
    dettato, per il confronto con il foglio, con **🔁 RIPETI TUTTO** per
