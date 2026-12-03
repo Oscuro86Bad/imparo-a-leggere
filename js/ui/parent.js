@@ -365,7 +365,7 @@ IAL.Parent = (function () {
       el('h2', {}, ['Impostazioni esercizi']),
       el('p', { class: 'hint' }, [
         'Le scelte valgono per TUTTE le sezioni dell’app (SOLO LETTURA, LEGGI E GUARDA, ',
-        'DICO LA PAROLA, VEDI E SCEGLI) e si salvano automaticamente.'
+        'CON COSA INIZIA?) e si salvano automaticamente.'
       ]),
 
       el('h3', {}, ['Tipo di parole']),

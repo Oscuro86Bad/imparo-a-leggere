@@ -8,14 +8,14 @@
 <div id="overlay" class="overlay hidden"></div>
 <script>try { localStorage.clear(); } catch (e) { /* storage non disponibile */ }</script>
 <script>window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push((e.message || 'errore') + ' @ riga ' + e.lineno + ' | ' + ((e.error && e.error.stack) || '').replace(/\n/g, ' ¦ ')); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push('PROMISE: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });</script>
-<script src="js/config.js?v=12"></script>
+<script src="js/config.js?v=13"></script>
 <script src="js/data/words.js?v=35"></script>
 <script src="js/data/sentences.js?v=9"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=26"></script>
 <script src="js/ui/components.js?v=20"></script>
-<script src="js/ui/home.js?v=23"></script>
+<script src="js/ui/home.js?v=24"></script>
 <script src="js/ui/blend.js?v=5"></script>
 <script src="js/ui/reading.js?v=13"></script>
 <script src="js/ui/match.js?v=14"></script>
@@ -27,7 +27,7 @@
 <script src="js/ui/sentences.js?v=7"></script>
 <script src="js/ui/ocr.js?v=14"></script>
 <script src="js/ui/custom.js?v=16"></script>
-<script src="js/ui/parent.js?v=10"></script>
+<script src="js/ui/parent.js?v=12"></script>
 <script src="js/app.js?v=9"></script>
 <script>
 (async function () {
@@ -64,13 +64,13 @@
   nameInput.value = 'Sofia';
   startBtn.click();
   await wait(50);
-  check('Profilo creato → home con le quattro modalità', body().indexOf('SOLO LETTURA') !== -1 && body().indexOf('LEGGI E GUARDA') !== -1 && body().indexOf('DICO LA PAROLA') !== -1 && body().indexOf('CON COSA INIZIA?') !== -1);
+  check('Profilo creato → home con le modalità principali', body().indexOf('SOLO LETTURA') !== -1 && body().indexOf('LEGGI E GUARDA') !== -1 && body().indexOf('CON COSA INIZIA?') !== -1 && body().indexOf('DICO LA PAROLA') === -1);
 
   // Home: ogni sezione ha un colore diverso
   const menuBtns = Array.from(document.querySelectorAll('.menu .btn'));
   const bgSet = new Set(menuBtns.map(b => getComputedStyle(b).backgroundColor));
   const cNames = menuBtns.map(b => (b.className.match(/btn-(\w+)/) || [])[1]).join(',');
-  check('Home: ' + menuBtns.length + ' sezioni, ognuna con colore unico [' + cNames + ']', menuBtns.length === 11 && bgSet.size === 11);
+  check('Home: ' + menuBtns.length + ' sezioni, ognuna con colore unico [' + cNames + ']', menuBtns.length === 10 && bgSet.size === 10);
 
   // Home: UNISCI LE SILLABE subito dopo SOLO LETTURA, poi PAROLE PERSONALIZZATE
   const homeOrder = Array.from(document.querySelectorAll('.menu .btn .txt')).map(t => (t.firstChild.textContent || '').trim());
@@ -116,6 +116,9 @@
   check('ASCOLTA LENTO: sezione nascosta nel menu per il momento',
     body().indexOf('ASCOLTA LENTO') === -1 &&
     !Array.from(document.querySelectorAll('.menu .btn')).some(b => b.classList.contains('btn-coral')));
+  check('DICO LA PAROLA: sezione nascosta nel menu',
+    body().indexOf('DICO LA PAROLA') === -1 &&
+    !Array.from(document.querySelectorAll('.menu .btn')).some(b => b.classList.contains('btn-orange')));
   check('Home: nuova sezione ASCOLTA E SELEZIONA',
     body().indexOf('ASCOLTA E SELEZIONA') !== -1);
   check('Home: nuova sezione COMPLETA LA PAROLA',

@@ -27,11 +27,13 @@ inventate, associazione parola-immagine.
 4. Ogni consonante attivata in **Lettere** porta con sé **automaticamente** le sue
    sillabe (PA, PE, PI…): se serve, in **Combinazioni** togli quelle non ancora
    studiate o attiva strutture speciali (doppie, gruppi, GN, GLI…).
-5. Il bambino usa **SOLO LETTURA**, **UNISCI LE SILLABE**, **LEGGI E GUARDA**, **DICO LA PAROLA**,
+5. Il bambino usa **SOLO LETTURA**, **UNISCI LE SILLABE**, **LEGGI E GUARDA**,
    **CON COSA INIZIA?**, **ASCOLTA E SELEZIONA**, **COMPLETA LA PAROLA**,
    **COLLEGA L'IMMAGINE** e **LEGGI LA FRASE** (cinque sezioni con etichetta NEW).
    **ASCOLTA LENTO** è temporaneamente nascosta: il codice è pronto e basta
-   `IAL.CONFIG.SHOW_SLOW_LISTEN = true` per farla ricomparire.
+   `IAL.CONFIG.SHOW_SLOW_LISTEN = true` per farla ricomparire. Anche **DICO LA
+   PAROLA** è nascosta (il riconoscimento vocale funziona male): per riattivarla
+   basta `IAL.CONFIG.SHOW_SPEAK_GAME = true`.
 
 > Nota: per l'installazione come PWA e l'offline completo serve servire l'app via `http(s)`
 > (GitHub Pages, o un mini-server locale, vedi sotto). Aprendo il file direttamente
@@ -96,30 +98,19 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 7. Le parole lunghe si **rimpiccioliscono automaticamente** per restare dentro
    lo schermo anche su smartphone.
 
-### DICO LA PAROLA
-1. Compare **una parola completa reale** (mai sillabe) → il bambino la legge
-   a voce alta quando è pronto.
-2. Il microfono **non** è attivo in automatico: il bambino preme il pulsante
-   **🎤 VERIFICA** e l'app ascolta (riconoscimento vocale in italiano). Se non
-   sente bene, **ri-ascolta da solo** (fino a 3 volte) senza che il bambino
-   debba ripremere.
-3. Feedback immediato: la parola si **illumina di VERDE** se pronunciata bene
-   (passaggio automatico alla successiva), di **ROSSO** se sbagliata.
-4. In caso di errore **nessuna voce rivela la parola**: parte solo un breve
-   **segnale acustico di errore** (due note discendenti, generato dall'app,
-   funziona anche offline), il messaggio dice «Ho sentito: …» e torna il
-   pulsante **🎤 VERIFICA** per riprovare sulla stessa parola — a pronunciarla
-   bene pensa il genitore leggendola a schermo.
-5. La valutazione è **tollerante con le voci infantili**: usa tutte le
-   alternative del riconoscitore e un confronto "fuzzy" (distanza di
-   Levenshtein), così piccoli errori di trascrizione (P/B, T/D…) non fanno
-   segnare sbagliate parole pronunciate bene; il messaggio dice sempre
-   «Ho sentito: …». Il riconoscimento richiede internet.
-6. Se il microfono non è disponibile (es. iPhone/iPad con Safari), il genitore
-   conferma con i pulsanti ✅ / ❌.
-7. Sezione **svincolata dalla lunghezza** selezionata nell'Area Genitori: valgono
-   solo le lettere e le sillabe conosciute. Le parole lunghe si adattano
-   automaticamente alla larghezza dello schermo.
+### DICO LA PAROLA (temporaneamente nascosta)
+> Su richiesta la sezione non compare più nel menu: il riconoscimento vocale
+> funziona male. Il codice resta integro; per riattivarla basta
+> `IAL.CONFIG.SHOW_SPEAK_GAME = true`.
+
+1. Compariva **una parola completa reale** (mai sillabe) → il bambino la leggeva
+   a voce alta quando era pronto.
+2. Il microfono **non** era attivo in automatico: il bambino premeva il pulsante
+   **🎤 VERIFICA** e l'app ascoltava (riconoscimento vocale in italiano).
+3. La valutazione era **tollerante con le voci infantili**, ma il servizio si è
+   dimostrato poco affidabile: per questo la sezione è ora nascosta.
+4. Se il microfono non è disponibile (es. iPhone/iPad con Safari), il genitore
+   può sempre usare le altre sezioni, che non richiedono riconoscimento vocale.
 
 ### CON COSA INIZIA?
 1. Compare **solo l'immagine** della parola (senza scriverla), es. ⚽.
@@ -318,8 +309,8 @@ In alternativa basta l'estensione *Live Server* di VS Code.
   (ER, OR, AL), SC, GN, GLI.
 - **Esercizi**: tipo di parole, lunghezze, categorie e 6 livelli di progressione che limitano
   automaticamente lunghezza e difficoltà degli esercizi (sempre sotto controllo del genitore,
-  niente avanzamento automatico). **LEGGI E GUARDA** e **DICO LA PAROLA** usano solo parole
-  complete reali con le lettere conosciute e sono svincolate da lunghezze e categorie.
+  niente avanzamento automatico). **LEGGI E GUARDA** usa solo parole
+  complete reali con le lettere conosciute ed è svincolata da lunghezze e categorie.
 - **Progressi**: stelline, corretti, da ripetere, statistiche
   per lettera e per giorno.
 - **Sicurezza**: PIN opzionale a 4 cifre per proteggere l'Area Genitori.
@@ -501,8 +492,8 @@ Checklist manuale consigliata (2 minuti):
   ElsaNeural. I file già presenti non vengono toccati; per forzarne alcuni:
   `python tools/generate_extra_audio.py --redo "PA,CHI E?"`.
 - **Funzionalità presenti**: pronuncia con audio preregistrato + sintesi vocale
-  come riserva, riconoscimento vocale della lettura in **DICO LA PAROLA**
-  (Web Speech API).
+  come riserva. Il riconoscimento vocale della lettura (**DICO LA PAROLA**,
+  Web Speech API) resta nel codice ma la sezione è nascosta.
 - **Rigenerare le frasi** (dopo aver aggiunto parole): `python tools/generate_sentences.py`
   riscrive `js/data/sentences.js` e stampa i conteggi per livello e consonante.
 - **Funzionalità future predisposte**: esercizi personalizzati sugli errori.

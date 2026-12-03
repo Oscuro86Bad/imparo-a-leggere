@@ -33,10 +33,10 @@ IAL.Home = (function () {
         el('span', { class: 'emoji' }, ['🖼️']),
         el('span', { class: 'txt' }, ['LEGGI E GUARDA', el('span', { class: 'small' }, ['Leggi la parola e l’immagine'])])
       ]),
-      el('button', { class: 'btn btn-orange btn-block', onclick: function () { IAL.Speech.show(); } }, [
+      IAL.CONFIG.SHOW_SPEAK_GAME ? el('button', { class: 'btn btn-orange btn-block', onclick: function () { IAL.Speech.show(); } }, [
         el('span', { class: 'emoji' }, ['🎤']),
         el('span', { class: 'txt' }, ['DICO LA PAROLA', el('span', { class: 'small' }, ['Pronuncia: l’app ti ascolta'])])
-      ]),
+      ]) : null,
       el('button', { class: 'btn btn-teal btn-block', onclick: function () { IAL.Choice.show(); } }, [
         el('span', { class: 'emoji' }, ['🔍']),
         el('span', { class: 'txt' }, ['CON COSA INIZIA?', el('span', { class: 'small' }, ['Indovina l’inizio'])])

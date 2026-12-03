@@ -19,6 +19,11 @@ IAL.CONFIG = {
   // dentro LEGGI LA FRASE, senza toccare altro.
   SHOW_SLOW_LISTEN: false,
 
+  // Sezione "DICO LA PAROLA" (microfono): nascosta su richiesta perché il
+  // riconoscimento vocale funziona male. Il codice resta pronto: basta
+  // mettere true per far ricomparire la voce nel menu.
+  SHOW_SPEAK_GAME: false,
+
   // Strutture ortografiche che NON sono semplici combinazioni consonante+vocale.
   // Ogni parola dell'archivio può richiedere una di queste per essere proposta.
   FLAGS: {
