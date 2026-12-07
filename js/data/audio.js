@@ -2344,6 +2344,7 @@ IAL.PRONOUNCE_MAP = {
   "LOCALITA": "località",
   "MAMMUT": "màmmut",
   "META": "metà",
+  "NA": "nà",
   "NIPOTI": "nipóti",
   "PAPA": "papà",
   "PRINCIPI": "prìncipi",
