@@ -208,15 +208,17 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 4. **Lunghezza e difficoltà crescono con le consonanti conosciute**: con 1
    consonante fino a 3 parole (livello 1); con 2–3 consonanti fino a 4 parole;
    con 4–5 fino a 5; con 6 fino a 6; con 7 o più fino a 9 parole e livello 4.
-5. L'archivio contiene **2104 frasi** (`js/data/sentences.js`): 473 brevi
-   (livello 1), 835 facili (livello 2), 545 più lunghe (livello 3) e 251
+5. L'archivio contiene **2269 frasi** (`js/data/sentences.js`): 490 brevi
+   (livello 1), 894 facili (livello 2), 634 più lunghe (livello 3) e 251
    ricche (livello 4). Le 1400 frasi storiche sono state conservate e si
-   aggiungono 704 frasi chieste dall'utente in cinque blocchi (55 + 142 + 178 + 88 + 241
+   aggiungono 869 frasi chieste dall'utente in sei blocchi (55 + 142 + 178 + 88 + 241 + 165
    nuove). 80 del terzo blocco usano solo vocali + L/M/T/P: con queste
    consonanti attive sono leggibili 116 frasi in totale. Le 241 frasi del
    quinto blocco usano solo le lettere **A B E I L M N O P T U**: sono **257**
    in totale le frasi con la B leggibili appena si attiva la B insieme a
-   L M N T P, senza immagini e senza suoni nuovi.
+   L M N T P, senza immagini e senza suoni nuovi. Il sesto blocco aggiunge
+   **165 frasi** con le sole vocali + **B L M N P T**, complete e adatte alla
+   scuola primaria; la **B è la consonante nuova**.
    Ogni consonante, H e Q comprese, compare in almeno
    60 frasi. Niente virgole tra le parole, nessuna vignetta e nessun campo
    `e`/immagine nei dati. Le frasi sono generate da lessico e modelli
@@ -306,7 +308,7 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 - Ogni sezione con le parole ha anche il pulsante **🔊 SENTI** per riascoltare.
 - **Tutti i testi dell'app usano un audio preregistrato con un'unica voce**,
   `it-IT-ElsaNeural` alla velocità `-30%`: 2325 parole in `audio/w/` (manifest
-  `js/data/audio.js`) più 3182 fra sillabe, coppie di vocali, frasi e parole degli
+  `js/data/audio.js`) più 3546 fra sillabe, coppie di vocali, frasi e parole degli
   esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
   da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
   spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
@@ -360,16 +362,16 @@ Nessuna parola casuale: il motore verifica **prima** di proporre qualunque eserc
    **solo con sillabe studiate** e se per caso coincidono con una parola reale
    dell'archivio vengono classificate come reali (es. PUMA).
 
-Archivio incluso: **2492 parole italiane reali**, di cui **2257 con immagine**, più 172 parole
-aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Un blocco curato di 20 parole
+Archivio incluso: **2696 parole italiane reali**, di cui **2257 con immagine**, più 172 parole
+aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Un blocco curato di **204 parole reali e semplici**
+aggiunge varietà con le sole vocali + **B L M N P T**; la **B è la consonante nuova**. Un blocco curato di 20 parole
 (OLIO, PIANO, MULINO, NATALE, TANA, LINEA, UMANO, LUMI, TOPINI, PINI, NIPOTI,
 MANINA, TOPOLINA, PANINI, OMINO, PULITI, TONNO, LETTI, TETTI, TUTTI) dà più varietà
 quando sono attivate solo le vocali e le consonanti **M, N, L, T, P**. Un blocco
 gemello con la **B** (BIBITA, BAULE, ABITO, ABETE, NUBE, BOBINE, EBANO, BIMBO,
 BALLO, BOLLA, BULBO, BETULLA, BATTELLO, BALLATA, BOLLETTA, BAMBOLINA…) rende subito
-giocabili **23 parole reali con la B senza le flag** doppie/gruppi e **67 con le
-flag**: le prime usano solo sillabe CV, le altre doppie e gruppi già previsti dal
-pannello genitore. Tutte le **74 combinazioni
+giocabili **51 parole reali con la B** senza le flag; con le flag già previsti dal
+pannello genitore salgono a **118**: le prime usano solo sillabe CV, le altre doppie e gruppi. Tutte le **74 combinazioni
 consonante+vocale** (Q incluso) hanno almeno una parola illustrata e una parola che inizia
 con quella sillaba. Le combinazioni più rare sono coperte da
 parole concrete: QUOTA (QUO), QUI (QUI), QUESTO (QUE), VULCANO (VU), ZIA/ZIO/ZIBIBBO (ZI).
@@ -381,9 +383,9 @@ Ogni parola illustrata ha il suo **MP3 preregistrato** (2324 voci nel manifesto
 `js/data/audio.js`; 2325 MP3 in `audio/w/`): la voce neurale è sempre disponibile anche offline, senza ricorrere alla
 sintesi vocale del dispositivo.
 
-Per **LEGGI LA FRASE** l'archivio aggiunge **2104 frasi italiane compiute** in
-`js/data/sentences.js`: 473 brevi (livello 1), 835 facili (livello 2),
-545 più lunghe (livello 3) e 251 ricche (livello 4). Ogni frase richiede solo
+Per **LEGGI LA FRASE** l'archivio aggiunge **2269 frasi italiane compiute** in
+`js/data/sentences.js`: 490 brevi (livello 1), 894 facili (livello 2),
+634 più lunghe (livello 3) e 251 ricche (livello 4). Ogni frase richiede solo
 lettere già attivate, vocali comprese (H come consonante), e non contiene
 immagini. Anche le frasi hanno il loro **MP3 preregistrato** in `audio/extra/`
 (manifesto `js/data/audio-extra.js`): la voce è la stessa Elsa, quindi la
@@ -402,7 +404,7 @@ IMPARO A LEGGERE/
 ├── js/
 │   ├── config.js           # alfabeto, sillabe, livelli, messaggi
 │   ├── data/words.js       # archivio parole reali (con immagini)
-│   ├── data/sentences.js   # 2104 frasi compiute, senza immagini
+│   ├── data/sentences.js   # 2269 frasi compiute, senza immagini
 │   ├── data/associations.js# associazioni sillaba→parola→immagine
 │   ├── data/audio.js       # elenco parole → audio preregistrato
 │   ├── data/audio-extra.js # sillabe, frasi e testi aggiuntivi → audio preregistrato

@@ -14,11 +14,11 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=13"></script>
-<script src="js/data/words.js?v=35"></script>
-<script src="js/data/sentences.js?v=9"></script>
+<script src="js/data/words.js?v=36"></script>
+<script src="js/data/sentences.js?v=10"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/data/audio.js?v=8"></script>
-<script src="js/data/audio-extra.js?v=9"></script>
+<script src="js/data/audio-extra.js?v=10"></script>
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=26"></script>
 <script>
@@ -632,7 +632,7 @@
 
   // 19. LEGGI LA FRASE: frasi compiute, TUTTE le lettere, H consonante, progressività
   const S = IAL.SENTENCES || [];
-  check('Frasi: archivio di 2104 frasi (attuali: ' + S.length + ')', S.length === 2104);
+  check('Frasi: archivio di 2269 frasi (attuali: ' + S.length + ')', S.length === 2269);
 
   const consAll = IAL.CONFIG.CONSONANTS.slice();          // H compresa
   const allLetters = consAll.concat(IAL.CONFIG.VOWELS);
@@ -709,7 +709,7 @@
   check('Frasi: solo lettere dell alfabeto', letterOk);
   check('Frasi: campo c = consonanti del testo, H inclusa', cOk);
   check('Frasi: nessun campo immagine/emoji', noImageOk);
-  const targets = { 1: 473, 2: 835, 3: 545, 4: 251 };
+  const targets = { 1: 490, 2: 894, 3: 634, 4: 251 };
   check('Frasi: conteggi esatti per livello [' +
     [1,2,3,4].map(function (d) { return 'd' + d + ':' + (byD[d] || 0); }).join(' ') + ']',
     [1,2,3,4].every(function (d) { return (byD[d] || 0) === targets[d]; }));
