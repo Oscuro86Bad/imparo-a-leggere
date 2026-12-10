@@ -9,7 +9,7 @@
 <script>try { localStorage.clear(); } catch (e) { /* storage non disponibile */ }</script>
 <script>window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push((e.message || 'errore') + ' @ riga ' + e.lineno + ' | ' + ((e.error && e.error.stack) || '').replace(/\n/g, ' ¦ ')); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push('PROMISE: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });</script>
 <script src="js/config.js?v=13"></script>
-<script src="js/data/words.js?v=36"></script>
+<script src="js/data/words.js?v=37"></script>
 <script src="js/data/sentences.js?v=10"></script>
 <script src="js/data/associations.js?v=9"></script>
 <script src="js/state/store.js?v=8"></script>
@@ -23,7 +23,7 @@
 <script src="js/ui/choice.js?v=14"></script>
 <script src="js/ui/listen.js?v=3"></script>
 <script src="js/ui/complete.js?v=11"></script>
-<script src="js/ui/link.js?v=1"></script>
+<script src="js/ui/link.js?v=2"></script>
 <script src="js/ui/sentences.js?v=7"></script>
 <script src="js/ui/ocr.js?v=14"></script>
 <script src="js/ui/custom.js?v=16"></script>
@@ -678,9 +678,12 @@
   const linkImgWrong = imgTiles.find(t => !t.classList.contains('gone') &&
     t.dataset.key !== linkLetter1.dataset.key);
   const linkStarsWrong = IAL.Store.active().stats.stars;
+  saidLink.length = 0;
   lkDrag(linkLetter1, linkImgWrong);
   check('Collega l’immagine: coppia sbagliata → rosso subito',
     linkLetter1.classList.contains('ko') && linkImgWrong.classList.contains('ko'));
+  check('Collega l’immagine: anche l’immagine sbagliata viene annunciata',
+    saidLink[0] === linkImgWrong.dataset.word);
   await wait(650);
   check('Collega l’immagine: coppia sbagliata → torna al suo posto, non sparisce',
     !linkLetter1.classList.contains('gone') && !linkImgWrong.classList.contains('gone') &&
@@ -693,7 +696,10 @@
   lkTap(linkLetter1);
   check('Collega l’immagine: con un tocco l’inizio resta selezionato',
     linkLetter1.classList.contains('sel'));
+  saidLink.length = 0;
   lkTap(linkImg1);
+  check('Collega l’immagine: immagine scelta → pronuncia la parola corrispondente',
+    saidLink[0] === linkImg1.dataset.word);
   await wait(420);
   check('Collega l’immagine: tocco inizio + immagine → coppia collegata',
     linkLetter1.classList.contains('gone') && linkImg1.classList.contains('gone') &&

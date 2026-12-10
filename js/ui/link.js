@@ -202,6 +202,10 @@ IAL.Link = (function () {
       setMsg('Riprova! 🤔', 'try');
       return;
     }
+    // L'immagine scelta viene annunciata anche se il collegamento è sbagliato:
+    // serve a capire cosa rappresenta quando il disegno non è chiaro.
+    const image = tile.kind === 'img' ? tile : (target.kind === 'img' ? target : null);
+    if (image) speakImage(image);
     attempt(tile, target, tile);
   }
 
@@ -248,6 +252,10 @@ IAL.Link = (function () {
   // ---------- Tocco (alternativa al trascinamento) ----------
   function handleTap(tile) {
     if (!sessionOn || tile.done) return;
+    // Toccando una foto, l'app pronuncia la parola corrispondente.
+    // Così si può riascoltarla quando l'immagine non è chiara;
+    // toccando di nuovo l'immagine la si può ripetere.
+    if (tile.kind === 'img') speakImage(tile);
     if (!selected) { select(tile); return; }
     if (selected === tile) { clearSelection(); return; }
     if (selected.kind === tile.kind) { clearSelection(); select(tile); return; }
@@ -266,6 +274,11 @@ IAL.Link = (function () {
   function clearSelection() {
     if (selected && selected.node) selected.node.classList.remove('sel');
     selected = null;
+  }
+
+  function speakImage(tile) {
+    if (!sessionOn || !tile || tile.kind !== 'img' || !tile.word) return;
+    if (window.IAL && IAL.UI && typeof IAL.UI.say === 'function') IAL.UI.say(tile.word);
   }
 
   // ---------- Giusto / sbagliato ----------
@@ -288,11 +301,10 @@ IAL.Link = (function () {
     IAL.Store.record(p, { text: letter.word }, true);
     IAL.UI.starBurst('⭐');
 
-    const word = letter.word;
     const rest = round.pairs.length - matchedCount - 1;
     const myRound = round;
     setMsg(rest > 0 ? IAL.UI.praise() : 'Bravo! Hai collegato tutte le parole 🎉', '');
-    IAL.UI.say(word);
+    // La pronuncia è già stata emessa quando l'immagine è stata scelta.
 
     setTimeout(function () {
       if (!sessionOn || round !== myRound) return;
@@ -314,7 +326,7 @@ IAL.Link = (function () {
     IAL.Store.record(p, { text: letter.word }, false);
     clearSelection();
 
-    // Rosso per un attimo; la voce NON rivela la parola.
+    // Rosso per un attimo; la parola viene annunciata quando si sceglie l'immagine.
     [flashed, image, letter].forEach(function (t) {
       if (!t || t.done || !t.node) return;
       t.node.classList.add('ko');

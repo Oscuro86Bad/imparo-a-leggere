@@ -43,19 +43,31 @@ SPOKEN = {
     "BAMBU": "bambù",
     "BEBE": "bebè",
     "CAFFE": "caffè",
+    "CITTA": "città",
     "COMPITI": "cómpiti",
     "CONTABILITA": "contabilità",
     "DODICI": "dódici",
+    "ENTITA": "entità",
     "FELICITA": "felicità",
     "FESTIVAL": "festivàl",
     "GRAVITA": "gravità",
+    "LIBERTA": "libertà",
     "LOCALITA": "località",
+    "LUNEDI": "lunedì",
     "MAMMUT": "màmmut",
+    "MARTEDI": "martedì",
     "META": "metà",
+    "MERCOLEDI": "mercoledì",
+    "NA": "nà",
+    "NATALITA": "natalità",
     "NIPOTI": "nipóti",
+    "PIETA": "pietà",
     "PRINCIPI": "prìncipi",
     "SERENITA": "serenità",
+    "TONALITA": "tonalità",
     "TUTU": "tutù",
+    "VENERDI": "venerdì",
+    "VELOCITA": "velocità",
     "ZOCCOLO": "zòccolo",
 }
 
@@ -111,7 +123,7 @@ async def make_one(word: str, voice: str, rate: str, sem: asyncio.Semaphore, err
     async with sem:
         for attempt in range(3):
             try:
-                await edge_tts.Communicate(text, voice, rate=rate).save(str(path))
+                await edge_tts.Communicate(text, voice, rate=rate, volume="+0%").save(str(path))
                 if is_ready(word):
                     if existed:
                         remember_version(word)

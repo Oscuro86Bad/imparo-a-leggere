@@ -14,11 +14,11 @@
 <h1>🧪 Collaudo automatico del motore</h1>
 <pre id="out">In corso…</pre>
 <script src="js/config.js?v=13"></script>
-<script src="js/data/words.js?v=36"></script>
+<script src="js/data/words.js?v=37"></script>
 <script src="js/data/sentences.js?v=10"></script>
 <script src="js/data/associations.js?v=9"></script>
-<script src="js/data/audio.js?v=8"></script>
-<script src="js/data/audio-extra.js?v=10"></script>
+<script src="js/data/audio.js?v=9"></script>
+<script src="js/data/audio-extra.js?v=11"></script>
 <script src="js/state/store.js?v=8"></script>
 <script src="js/engine/generator.js?v=26"></script>
 <script>
@@ -972,6 +972,13 @@
     imgOf('CILIEGIA') === 'img/ciliegia.svg' &&
     imgOf('MIRTILLO') === 'img/mirtillo.svg' &&
     imgOf('MONETE') === '🪙🪙');
+  check('Immagini plurali: CALAMITA/CALAMITE, BANANA/BANANE, BOMBA/BOMBE, NUVOLA/NUVOLE, CALZA/CALZE, PALLONE/PALLONI',
+    imgOf('CALAMITA') === '🧲' && imgOf('CALAMITE') === '🧲🧲' &&
+    imgOf('BANANA') === '🍌' && imgOf('BANANE') === '🍌🍌' &&
+    imgOf('BOMBA') === '💣' && imgOf('BOMBE') === '💣💣' &&
+    imgOf('NUVOLA') === '☁️' && imgOf('NUVOLE') === '☁️☁️' &&
+    imgOf('CALZA') === '🧦' && imgOf('CALZE') === '🧦🧦' &&
+    imgOf('PALLONE') === '⚽' && imgOf('PALLONI') === '⚽⚽');
 
   out.push('');
   out.push(fail === 0 ? 'TUTTI I TEST SUPERATI (' + pass + ')' : 'TEST FALLITI: ' + fail + ' su ' + (pass + fail));

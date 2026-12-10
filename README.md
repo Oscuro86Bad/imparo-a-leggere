@@ -179,10 +179,13 @@ In alternativa basta l'estensione *Live Server* di VS Code.
    i loro **inizi (prime due lettere)** dentro riquadri bianchi.
 2. Si **trascina** l'inizio sopra la sua immagine (dito o mouse). In alternativa
    si può **toccare** l'inizio e poi l'immagine: più facile per le dita piccole.
+   **Quando si sceglie un’immagine, l’app pronuncia la parola corrispondente**;
+   basta toccarla o trascinarla di nuovo per riascoltarla quando il disegno non è chiaro.
 3. Coppia giusta → i due riquadri diventano **verdi**, arriva una **stellina**,
    la parola viene **pronunciata** e i due riquadri **spariscono**.
 4. Coppia sbagliata → i riquadri diventano **rossi** per un attimo e quello
-   trascinato **torna al suo posto**; nessuna voce rivela la parola.
+   trascinato **torna al suo posto**; la parola dell’immagine scelta è stata annunciata
+   quando l’immagine è stata selezionata.
 5. Quando tutte le coppie sono collegate, il pulsante **🔄 RICOMINCIA** in
    basso prepara **parole nuove** (si può usare anche prima di finire).
 6. Solo **parole reali con immagine**, interamente leggibili con le lettere e le

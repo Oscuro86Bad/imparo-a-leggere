@@ -212,7 +212,7 @@ async def make_one(key: str, text: str, voice: str, rate: str, sem: asyncio.Sema
     async with sem:
         for attempt in range(3):
             try:
-                await edge_tts.Communicate(text, voice, rate=rate).save(str(path))
+                await edge_tts.Communicate(text, voice, rate=rate, volume="+0%").save(str(path))
                 if is_ready(key):
                     return True
             except Exception as exc:  # rete instabile o servizio occupato
