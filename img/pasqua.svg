@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Pasqua">
+  <defs>
+    <linearGradient id="egg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5cc"/>
+      <stop offset="1" stop-color="#ffe08a"/>
+    </linearGradient>
+    <clipPath id="eggClip">
+      <path d="M100 18 C136 18 160 66 160 104 C160 136 134 154 100 154 C66 154 40 136 40 104 C40 66 64 18 100 18 Z"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="100" cy="158" rx="52" ry="6" fill="#000" opacity="0.1"/>
+  <path d="M100 18 C136 18 160 66 160 104 C160 136 134 154 100 154 C66 154 40 136 40 104 C40 66 64 18 100 18 Z" fill="url(#egg)" stroke="#d9a93a" stroke-width="4"/>
+  <g clip-path="url(#eggClip)">
+    <path d="M30 64 Q65 82 100 64 T170 64 V82 Q135 100 100 82 T30 82 Z" fill="#f28aa0"/>
+    <path d="M30 102 Q65 120 100 102 T170 102 V120 Q135 138 100 120 T30 120 Z" fill="#7ec8e3"/>
+    <g fill="#ffffff" opacity="0.92">
+      <circle cx="66" cy="54" r="5"/><circle cx="100" cy="46" r="5"/><circle cx="134" cy="54" r="5"/>
+      <circle cx="58" cy="94" r="4"/><circle cx="100" cy="110" r="4.5"/><circle cx="142" cy="94" r="4"/>
+      <circle cx="72" cy="138" r="4"/><circle cx="128" cy="138" r="4"/>
+    </g>
+    <path d="M30 132 Q65 148 100 132 T170 132 V160 H30 Z" fill="#8fce6a"/>
+  </g>
+  <path d="M54 160 C52 151 59 147 63 151 C66 145 74 145 76 151 C81 147 88 151 86 160 Z" fill="#f06b8a"/>
+  <path d="M114 160 C112 151 119 147 123 151 C126 145 134 145 136 151 C141 147 148 151 146 160 Z" fill="#f06b8a"/>
+</svg>

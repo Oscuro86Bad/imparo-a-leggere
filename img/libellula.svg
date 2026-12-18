@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Libellula">
+  <defs>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eefaff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#9ed8f0" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="156" rx="58" ry="6" fill="#000" opacity="0.07"/>
+  <g fill="url(#wing)" stroke="#5aa9c9" stroke-width="3">
+    <ellipse cx="64" cy="68" rx="42" ry="12" transform="rotate(-28 64 68)"/>
+    <ellipse cx="136" cy="68" rx="42" ry="12" transform="rotate(28 136 68)"/>
+    <ellipse cx="68" cy="92" rx="38" ry="10" transform="rotate(18 68 92)"/>
+    <ellipse cx="132" cy="92" rx="38" ry="10" transform="rotate(-18 132 92)"/>
+  </g>
+  <g fill="none" stroke="#bfe6f5" stroke-width="1.8" opacity="0.9">
+    <path d="M46 56 L92 74 M52 50 L88 64"/><path d="M154 56 L108 74 M148 50 L112 64"/>
+    <path d="M48 98 L96 88 M50 104 L94 94"/><path d="M152 98 L104 88 M150 104 L106 94"/>
+  </g>
+  <path d="M100 48 C108 48 114 56 114 66 L112 90 C116 114 110 142 100 150 C90 142 84 114 88 90 L86 66 C86 56 92 48 100 48 Z" fill="#2e9e8f" stroke="#1f6f65" stroke-width="3"/>
+  <path d="M90 98 H110 M91 112 H109 M93 126 H107" stroke="#1f6f65" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="92" cy="42" r="9" fill="#d7f0ee" stroke="#1f6f65" stroke-width="2.5"/>
+  <circle cx="108" cy="42" r="9" fill="#d7f0ee" stroke="#1f6f65" stroke-width="2.5"/>
+  <circle cx="92" cy="42" r="3.5" fill="#1f2d33"/><circle cx="108" cy="42" r="3.5" fill="#1f2d33"/>
+  <path d="M94 30 L90 20 M106 30 L110 20" stroke="#1f6f65" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

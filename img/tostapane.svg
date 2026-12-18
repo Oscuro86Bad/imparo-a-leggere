@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Tostapane">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3eaf1"/>
+      <stop offset="1" stop-color="#9fb0c2"/>
+    </linearGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4cd8b"/>
+      <stop offset="1" stop-color="#d99a52"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="150" rx="70" ry="8" fill="#000" opacity="0.09"/>
+  <rect x="52" y="26" width="40" height="50" rx="9" fill="url(#crust)" stroke="#a86a2c" stroke-width="4"/>
+  <rect x="108" y="26" width="40" height="50" rx="9" fill="url(#crust)" stroke="#a86a2c" stroke-width="4"/>
+  <path d="M62 38 C68 34 76 36 82 38 M118 38 C124 34 132 36 138 38" stroke="#c98b45" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <rect x="36" y="56" width="128" height="86" rx="18" fill="url(#body)" stroke="#7f93a6" stroke-width="4"/>
+  <rect x="56" y="56" width="42" height="10" rx="5" fill="#4b5b6b"/>
+  <rect x="102" y="56" width="42" height="10" rx="5" fill="#4b5b6b"/>
+  <rect x="42" y="126" width="116" height="16" rx="8" fill="#6d8094"/>
+  <rect x="160" y="88" width="7" height="30" rx="3.5" fill="#4b5b6b"/>
+  <rect x="156" y="82" width="15" height="11" rx="4" fill="#6d8094"/>
+  <circle cx="148" cy="112" r="7" fill="#f0b24a" stroke="#a86a2c" stroke-width="2.5"/>
+  <circle cx="58" cy="142" r="4" fill="#3f4c59"/><circle cx="142" cy="142" r="4" fill="#3f4c59"/>
+</svg>

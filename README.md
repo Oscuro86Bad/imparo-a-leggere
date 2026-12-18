@@ -320,12 +320,13 @@ In alternativa basta l'estensione *Live Server* di VS Code.
   esercizi laterali in `audio/extra/` (manifesto `js/data/audio-extra.js`, generato
   da `tools/generate_extra_audio.py`). Anche su iPhone/iPad, dove Safari espone
   spesso solo voci "compact" robotiche, la voce resta sempre la stessa.
-- **Parole con l'accento**: l'app scrive tutto in maiuscolo, ma alcune parole
-  vanno pronunciate con l'accento (PAPA → papà, META → metà, CAFFE → caffè,
-  PRINCIPI → prìncipi, COMPITI → cómpiti…). La tabella `SPOKEN` in
-  `tools/generate_audio.py` registra la forma corretta; `IAL.PRONOUNCE_MAP` in
-  `js/data/audio.js` viene applicata anche alle frasi preregistrate, così `PAPA`,
-  `BEBE` e la `E` del verbo (→ è) suonano giusti.
+- **Parole con l'accento e parole inglesi**: l'app scrive tutto in maiuscolo, ma
+  alcune parole vanno pronunciate diversamente (PAPA → papà, META → metà,
+  CAFFE → caffè, PRINCIPI → prìncipi, COMPITI → cómpiti, PESCA → pèsca,
+  BOTTE → bótte, FILE → fàil, CLUB → clàb, SKATE → schéit…). La tabella
+  `SPOKEN` in `tools/generate_audio.py` registra la forma corretta;
+  `IAL.PRONOUNCE_MAP` in `js/data/audio.js` viene applicata anche alle frasi
+  preregistrate, così `PAPA`, `BEBE` e la `E` del verbo (→ è) suonano giusti.
 - **Cache busting**: ogni audio rigenerato ha un `?v=<hash>` nel manifesto: il
   browser scarica solo i file cambiati, senza invalidare tutta la cache audio.
 - **Fallback**: se un audio manca (per esempio una parola personalizzata appena
@@ -370,7 +371,7 @@ Nessuna parola casuale: il motore verifica **prima** di proporre qualunque eserc
    **solo con sillabe studiate** e se per caso coincidono con una parola reale
    dell'archivio vengono classificate come reali (es. PUMA).
 
-Archivio incluso: **2774 parole italiane reali**, di cui **2335 con immagine**, più 172 parole
+Archivio incluso: **2774 parole italiane reali**, di cui **2329 con immagine**, più 172 parole
 aggiuntive per COMPLETA LA PAROLA (`js/data/words.js`). Un blocco curato di **204 parole reali e semplici**
 aggiunge varietà con le sole vocali + **B L M N P T**; la **B è la consonante nuova**. Un blocco curato di 20 parole
 (OLIO, PIANO, MULINO, NATALE, TANA, LINEA, UMANO, LUMI, TOPINI, PINI, NIPOTI,

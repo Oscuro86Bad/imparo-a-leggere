@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Lucciola">
+  <defs>
+    <radialGradient id="night" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#2f4370"/>
+      <stop offset="1" stop-color="#17233f"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff8b0" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffe45c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="180" height="150" rx="28" fill="url(#night)"/>
+  <g fill="#fff8c4" opacity="0.8">
+    <circle cx="38" cy="36" r="2"/><circle cx="62" cy="24" r="1.5"/><circle cx="162" cy="40" r="2"/>
+    <circle cx="152" cy="132" r="1.5"/><circle cx="34" cy="120" r="1.5"/><circle cx="140" cy="26" r="1.5"/>
+  </g>
+  <circle cx="112" cy="98" r="46" fill="url(#glow)"/>
+  <ellipse cx="88" cy="68" rx="28" ry="13" transform="rotate(-28 88 68)" fill="#dbeafe" opacity="0.8" stroke="#93c5fd" stroke-width="2.5"/>
+  <ellipse cx="122" cy="66" rx="28" ry="13" transform="rotate(24 122 66)" fill="#dbeafe" opacity="0.7" stroke="#93c5fd" stroke-width="2.5"/>
+  <path d="M74 90 C74 82 82 76 92 78 L98 84 L88 98 Z" fill="#4b3628" stroke="#2f2018" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="72" cy="88" r="10" fill="#5c4433" stroke="#2f2018" stroke-width="2.5"/>
+  <circle cx="68" cy="86" r="2.5" fill="#fff8c4"/>
+  <path d="M68 79 C62 72 56 70 50 70 M70 79 C68 70 64 64 58 60" fill="none" stroke="#5c4433" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="112" cy="100" rx="22" ry="17" fill="#ffe45c" stroke="#c9a227" stroke-width="3"/>
+  <path d="M98 94 C104 88 116 88 124 94 M96 102 C104 96 118 96 128 102 M100 110 C108 104 118 104 124 110" fill="none" stroke="#c9a227" stroke-width="1.8" opacity="0.75"/>
+  <g stroke="#5c4433" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M96 84 L102 107 M90 92 L100 116 M102 82 L106 104"/>
+  </g>
+</svg>

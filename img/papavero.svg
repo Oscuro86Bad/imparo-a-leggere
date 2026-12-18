@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Papavero">
+  <ellipse cx="100" cy="156" rx="58" ry="6" fill="#000" opacity="0.07"/>
+  <path d="M100 152 C102 118 98 90 100 62" fill="none" stroke="#3f8f33" stroke-width="7" stroke-linecap="round"/>
+  <path d="M100 124 C80 114 64 116 52 126 C68 132 86 132 100 128 Z" fill="#5fb34d" stroke="#3f8f33" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M100 110 C120 98 138 100 150 110 C134 118 114 118 100 114 Z" fill="#5fb34d" stroke="#3f8f33" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="36" rx="24" ry="20" fill="#ef4b4b" stroke="#b82f2f" stroke-width="3"/>
+  <ellipse cx="74" cy="54" rx="24" ry="20" transform="rotate(-20 74 54)" fill="#e84141" stroke="#b82f2f" stroke-width="3"/>
+  <ellipse cx="126" cy="54" rx="24" ry="20" transform="rotate(20 126 54)" fill="#e84141" stroke="#b82f2f" stroke-width="3"/>
+  <ellipse cx="84" cy="72" rx="22" ry="17" transform="rotate(-8 84 72)" fill="#f25c5c" stroke="#b82f2f" stroke-width="3"/>
+  <ellipse cx="116" cy="72" rx="22" ry="17" transform="rotate(8 116 72)" fill="#f25c5c" stroke="#b82f2f" stroke-width="3"/>
+  <circle cx="100" cy="58" r="16" fill="#2f2a33" stroke="#1b181f" stroke-width="3"/>
+  <g fill="#f7d43a" opacity="0.9">
+    <circle cx="100" cy="49" r="1.8"/><circle cx="108" cy="53" r="1.8"/><circle cx="110" cy="61" r="1.8"/>
+    <circle cx="103" cy="67" r="1.8"/><circle cx="94" cy="67" r="1.8"/><circle cx="90" cy="60" r="1.8"/><circle cx="92" cy="52" r="1.8"/>
+  </g>
+</svg>

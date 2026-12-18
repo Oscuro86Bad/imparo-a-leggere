@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Ramo">
+  <ellipse cx="100" cy="154" rx="68" ry="6" fill="#000" opacity="0.07"/>
+  <path d="M24 140 C56 122 78 104 98 84 C118 64 138 48 174 30" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M96 86 C86 68 70 56 50 50" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M124 60 C126 42 118 26 108 16" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#6fbf5a" stroke="#3f8f33" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M50 50 C34 44 20 48 10 60 C28 66 42 62 50 50 Z"/>
+    <path d="M72 62 C76 46 92 38 108 40 C100 56 86 66 72 62 Z"/>
+    <path d="M108 16 C96 8 78 10 68 20 C82 28 98 26 108 16 Z"/>
+    <path d="M132 50 C148 38 166 38 182 48 C166 58 146 58 132 50 Z"/>
+    <path d="M154 38 C160 24 172 18 186 18 C180 32 168 38 154 38 Z"/>
+    <path d="M78 106 C60 102 46 108 36 120 C54 126 68 120 78 106 Z"/>
+    <path d="M112 78 C130 76 146 84 154 98 C136 100 120 94 112 78 Z"/>
+  </g>
+  <g fill="none" stroke="#3f8f33" stroke-width="1.8" opacity="0.7">
+    <path d="M14 59 C26 56 38 52 48 50"/><path d="M74 62 C86 56 96 48 106 40"/>
+    <path d="M70 20 C82 16 94 14 106 16"/><path d="M134 50 C148 46 164 44 180 48"/>
+    <path d="M38 120 C52 116 64 108 76 106"/>
+  </g>
+</svg>

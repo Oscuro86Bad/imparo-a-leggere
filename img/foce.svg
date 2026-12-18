@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Foce">
+  <rect x="0" y="0" width="200" height="170" fill="#e9f6ff"/>
+  <path d="M0 0 H200 V52 C160 62 140 48 110 54 C80 60 52 82 0 74 Z" fill="#8fc86b"/>
+  <rect x="0" y="122" width="200" height="48" fill="#4aa8e0"/>
+  <path d="M96 48 C108 58 98 70 104 84 C110 98 142 104 150 122 H50 C64 104 88 100 90 84 C92 68 84 58 96 48 Z" fill="#4aa8e0"/>
+  <path d="M96 48 C108 58 98 70 104 84 C110 98 142 104 150 122 M96 48 C84 58 92 68 90 84 C88 100 64 104 50 122" fill="none" stroke="#2f86bd" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 136 C44 130 62 142 86 136 M114 136 C138 130 158 142 180 136 M40 152 C62 146 82 158 104 152 M122 152 C142 146 160 156 178 152" fill="none" stroke="#e8f7ff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <g stroke="#3f7a34" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M30 112 C30 96 28 84 24 74"/><path d="M40 112 C42 98 46 88 52 80"/>
+    <path d="M170 112 C170 98 172 86 176 76"/><path d="M160 112 C158 100 154 90 148 82"/>
+  </g>
+  <g fill="#6b4320">
+    <rect x="22" y="66" width="8" height="18" rx="4" transform="rotate(-10 26 75)"/>
+    <rect x="172" y="68" width="8" height="18" rx="4" transform="rotate(10 176 77)"/>
+  </g>
+</svg>

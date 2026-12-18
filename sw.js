@@ -4,7 +4,7 @@
  *   una sola ricarica della pagina basta per vedere gli aggiornamenti.
  * - OFFLINE: usa la copia salvata in cache.
  */
-const CACHE_NAME = 'imparo-a-leggere-v73';
+const CACHE_NAME = 'imparo-a-leggere-v74';
 // Cache separata per i file del motore OCR (CDN): non vengono cancellati
 // a ogni aggiornamento dell'app, così la lettura da foto resta offline.
 const VENDOR_CACHE = 'imparo-a-leggere-vendor-v1';
@@ -63,6 +63,31 @@ const ASSETS = [
   './img/susina.svg',
   './img/zufolo.svg',
   './img/zip.svg',
+  './img/pelle.svg',
+  './img/molla.svg',
+  './img/girino.svg',
+  './img/capelli.svg',
+  './img/club.svg',
+  './img/foce.svg',
+  './img/pasqua.svg',
+  './img/mulino.svg',
+  './img/papaia.svg',
+  './img/tappeto.svg',
+  './img/frigorifero.svg',
+  './img/zolfo.svg',
+  './img/gabbiano.svg',
+  './img/gnomo.svg',
+  './img/lavagna.svg',
+  './img/lucciola.svg',
+  './img/libellula.svg',
+  './img/nocciola.svg',
+  './img/papavero.svg',
+  './img/ramo.svg',
+  './img/rimorchio.svg',
+  './img/tostapane.svg',
+  './img/triciclo.svg',
+  './img/zattera.svg',
+  './img/zoccolo.svg',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];

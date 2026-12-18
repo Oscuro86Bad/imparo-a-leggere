@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Papaia">
+  <defs>
+    <linearGradient id="rind" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd35c"/>
+      <stop offset="1" stop-color="#5fa83a"/>
+    </linearGradient>
+    <linearGradient id="flesh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffab4a"/>
+      <stop offset="1" stop-color="#f2762e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="154" rx="62" ry="7" fill="#000" opacity="0.09"/>
+  <ellipse cx="100" cy="86" rx="66" ry="62" fill="url(#rind)" stroke="#4f8f2f" stroke-width="5"/>
+  <ellipse cx="100" cy="88" rx="52" ry="48" fill="url(#flesh)" stroke="#d96a26" stroke-width="3"/>
+  <ellipse cx="100" cy="92" rx="22" ry="30" fill="#f9b46a" stroke="#e08e3e" stroke-width="2" opacity="0.85"/>
+  <g fill="#2f2a33" stroke="#1b181f" stroke-width="1.5">
+    <circle cx="94" cy="72" r="4.5"/><circle cx="106" cy="72" r="4.5"/>
+    <circle cx="88" cy="84" r="5"/><circle cx="100" cy="84" r="5"/><circle cx="112" cy="84" r="5"/>
+    <circle cx="92" cy="97" r="5"/><circle cx="104" cy="97" r="5"/>
+    <circle cx="98" cy="110" r="4.5"/><circle cx="109" cy="109" r="4"/>
+  </g>
+  <path d="M66 50 C74 38 88 30 100 28" fill="none" stroke="#d9f0a8" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+  <path d="M44 60 C52 38 68 24 88 16" fill="none" stroke="#6b4320" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M66 32 C78 16 98 12 116 16 C100 28 84 36 66 32 Z" fill="#6fbf5a" stroke="#3f8f33" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Zoccolo">
+  <ellipse cx="100" cy="148" rx="54" ry="8" fill="#000" opacity="0.1"/>
+  <path d="M78 16 C74 38 80 60 76 86 L124 86 C120 60 126 38 122 16 Z" fill="#a9713b" stroke="#7a4d26" stroke-width="4"/>
+  <path d="M88 26 C86 46 90 64 88 84 M112 26 C114 46 110 64 112 84" stroke="#c9935a" stroke-width="3" opacity="0.7" fill="none"/>
+  <path d="M76 82 L124 82 L128 104 L72 104 Z" fill="#8c5a2f" opacity="0.9"/>
+  <path d="M70 102 C70 96 130 96 130 102 L146 132 C149 142 140 148 130 148 L70 148 C60 148 51 142 54 132 Z" fill="#4b3a2f" stroke="#2f241d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 126 C84 120 116 120 136 126" fill="none" stroke="#7b6656" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 112 C92 108 108 108 122 112" fill="none" stroke="#8d7765" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+</svg>

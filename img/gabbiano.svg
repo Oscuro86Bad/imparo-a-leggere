@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Gabbiano">
+  <ellipse cx="100" cy="150" rx="70" ry="7" fill="#000" opacity="0.06"/>
+  <path d="M100 82 C78 60 50 44 22 46 C42 60 58 76 68 92 C58 88 46 88 34 92 C56 98 76 98 100 94 Z" fill="#f4f7fa" stroke="#8fa3b5" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 84 C118 58 144 40 174 40 C154 58 138 78 126 94 C138 90 148 90 160 94 C138 100 116 98 100 96 Z" fill="#e3ebf2" stroke="#8fa3b5" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 62 C56 74 68 84 82 90 M66 86 C76 90 88 92 96 92" fill="none" stroke="#b9c8d6" stroke-width="2"/>
+  <path d="M58 98 C70 86 98 84 118 92 C130 96 142 106 150 116 C136 120 122 118 108 114 C90 120 68 116 56 108 Z" fill="#ffffff" stroke="#8fa3b5" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 116 C162 114 172 108 178 100 C176 112 166 122 152 124 Z" fill="#b9c8d6" stroke="#8fa3b5" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="62" cy="92" r="15" fill="#ffffff" stroke="#8fa3b5" stroke-width="3"/>
+  <path d="M48 92 L26 98 L48 102 Z" fill="#f0b24a" stroke="#b47d2a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="58" cy="88" r="2.8" fill="#2f3b52"/>
+  <path d="M56 106 C62 110 72 112 82 110" fill="none" stroke="#c9d5e0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

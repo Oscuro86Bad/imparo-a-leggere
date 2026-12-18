@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Club">
+  <ellipse cx="100" cy="150" rx="82" ry="8" fill="#000" opacity="0.08"/>
+  <rect x="34" y="72" width="132" height="72" rx="8" fill="#f4e3c8" stroke="#a67c52" stroke-width="4"/>
+  <path d="M22 76 L100 30 L178 76 Z" fill="#c0564a" stroke="#8a372b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="86" y="102" width="28" height="42" rx="4" fill="#8a5a2b" stroke="#5f3c1a" stroke-width="3"/>
+  <circle cx="108" cy="124" r="2.5" fill="#f0b24a"/>
+  <rect x="50" y="94" width="24" height="22" rx="4" fill="#9ed3e8" stroke="#5b8fa8" stroke-width="3"/>
+  <rect x="126" y="94" width="24" height="22" rx="4" fill="#9ed3e8" stroke="#5b8fa8" stroke-width="3"/>
+  <rect x="62" y="62" width="76" height="24" rx="6" fill="#2f5d8a" stroke="#1f3f61" stroke-width="3"/>
+  <text x="100" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">CLUB</text>
+  <path d="M100 30 V10" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 10 L132 18 L100 26 Z" fill="#f0b24a" stroke="#b47d2a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M28 144 C36 132 54 132 60 140 M140 140 C146 132 164 132 172 144" fill="none" stroke="#6fbf5a" stroke-width="5" stroke-linecap="round"/>
+</svg>

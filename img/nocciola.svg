@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Nocciola">
+  <defs>
+    <linearGradient id="nut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98b52"/>
+      <stop offset="1" stop-color="#8c5a2f"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="152" rx="52" ry="7" fill="#000" opacity="0.09"/>
+  <path d="M100 28 C128 28 154 58 153 94 C152 126 128 146 100 146 C72 146 48 126 47 94 C46 58 72 28 100 28 Z" fill="url(#nut)" stroke="#704321" stroke-width="4"/>
+  <path d="M58 112 C76 128 124 128 142 112 C138 132 120 146 100 146 C80 146 62 132 58 112 Z" fill="#e2ba85" stroke="#b98d58" stroke-width="2.5"/>
+  <path d="M72 60 C80 46 92 38 100 36" stroke="#e0ad74" stroke-width="4" opacity="0.6" stroke-linecap="round" fill="none"/>
+  <path d="M100 28 C100 20 104 14 112 10" stroke="#6b4320" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M108 18 C126 8 150 14 162 28 C144 28 128 36 118 48 Z" fill="#6fbf5a" stroke="#3f8f33" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

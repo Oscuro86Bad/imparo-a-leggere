@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Lavagna">
+  <rect x="14" y="18" width="172" height="124" rx="10" fill="#b9773f" stroke="#835024" stroke-width="4"/>
+  <rect x="26" y="30" width="148" height="96" rx="4" fill="#2f5d50" stroke="#24483e" stroke-width="3"/>
+  <rect x="26" y="30" width="148" height="10" rx="4" fill="#3d7162" opacity="0.6"/>
+  <text x="100" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#f7faf8">A B C</text>
+  <text x="100" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffe08a">1+1=2</text>
+  <rect x="44" y="139" width="112" height="10" rx="4" fill="#9a5f2c"/>
+  <rect x="60" y="133" width="28" height="6" rx="3" fill="#ffffff" transform="rotate(-3 74 136)"/>
+  <rect x="98" y="133" width="22" height="6" rx="3" fill="#ffe08a" transform="rotate(2 109 136)"/>
+</svg>
