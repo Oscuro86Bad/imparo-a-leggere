@@ -211,6 +211,9 @@ In alternativa basta l'estensione *Live Server* di VS Code.
 4. **Lunghezza e difficoltà crescono con le consonanti conosciute**: con 1
    consonante fino a 3 parole (livello 1); con 2–3 consonanti fino a 4 parole;
    con 4–5 fino a 5; con 6 fino a 6; con 7 o più fino a 9 parole e livello 4.
+   La scelta pesa le frasi per difficoltà (peso = livello²): con molte
+   consonanti note dominano le frasi ricche di senso compiuto e quelle
+   minime ("BEBE CORRE.") restano rare, riservate ai primi passi.
 5. L'archivio contiene **2624 frasi** (`js/data/sentences.js`): 496 brevi
    (livello 1), 954 facili (livello 2), 816 più lunghe (livello 3) e 358
    ricche (livello 4). Le 1400 frasi storiche sono state conservate e si

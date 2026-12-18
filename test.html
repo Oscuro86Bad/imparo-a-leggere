@@ -20,7 +20,7 @@
 <script src="js/data/audio.js?v=10"></script>
 <script src="js/data/audio-extra.js?v=12"></script>
 <script src="js/state/store.js?v=8"></script>
-<script src="js/engine/generator.js?v=27"></script>
+<script src="js/engine/generator.js?v=28"></script>
 <script>
 (function () {
   const out = [];
@@ -794,6 +794,21 @@
     capMany.maxWords >= 6 && capMany.maxDiff === 4);
   check('H: conta come consonante nella progressione',
     capH.maxWords === 3 && capH.maxDiff === 1);
+
+  // 19a-bis. Le frasi ricche devono pesare più delle facili: con molte
+  // consonanti note il livello 1 ("BEBE CORRE.") resta una minoranza.
+  check('Frasi: il peso cresce con la difficoltà (livello 4 >> livello 1)',
+    E.sentenceWeight({ d: 1 }) === 1 && E.sentenceWeight({ d: 4 }) === 16);
+  const weightedMany = E.sentencePool(pmany);
+  let weightTotal = 0, weightEasy = 0;
+  weightedMany.forEach(function (s) {
+    const wgt = E.sentenceWeight(s);
+    weightTotal += wgt;
+    if (s.d === 1) weightEasy += wgt;
+  });
+  check('Frasi: con tutte le consonanti il livello 1 pesa meno del 5% (' +
+    (weightTotal ? Math.round(1000 * weightEasy / weightTotal) / 10 : 0) + '%)',
+    weightTotal > 0 && weightEasy / weightTotal < 0.05);
 
   // 19b. Varietà della B: sillabe, parole e frasi disponibili appena
   //      vengono attivate B + L M N T P (le consonanti già studiate).

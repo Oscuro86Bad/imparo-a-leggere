@@ -682,12 +682,27 @@ IAL.Engine = (function () {
 
   const recentSentences = [];
 
+  // Con molte consonanti conosciute le frasi ricche devono dominare: il
+  // livello 1 ("BEBE CORRE.") serve ai primi passi. Il peso cresce col
+  // quadrato della difficoltà, così resta comunque un po' di varietà.
+  function sentenceWeight(entry) {
+    const d = entry && entry.d ? entry.d : 1;
+    return d * d;
+  }
+
   function nextSentence(p) {
     const pool = sentencePool(p);
     if (!pool.length) return null;
     const fresh = pool.filter(function (s) { return recentSentences.indexOf(s.t) === -1; });
     const list = fresh.length ? fresh : pool;
-    const entry = list[Math.floor(Math.random() * list.length)];
+    let total = 0;
+    list.forEach(function (s) { total += sentenceWeight(s); });
+    let roll = Math.random() * total;
+    let entry = list[list.length - 1];
+    for (let i = 0; i < list.length; i++) {
+      roll -= sentenceWeight(list[i]);
+      if (roll < 0) { entry = list[i]; break; }
+    }
     recentSentences.push(entry.t);
     if (recentSentences.length > 12) recentSentences.shift();
     return entry;
@@ -797,6 +812,7 @@ IAL.Engine = (function () {
     sentenceCap: sentenceCap,
     canShowSentence: canShowSentence,
     sentencePool: sentencePool,
+    sentenceWeight: sentenceWeight,
     nextSentence: nextSentence,
     blendPool: blendPool,
     complexBlendPool: complexBlendPool,
